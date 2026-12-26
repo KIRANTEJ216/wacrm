@@ -24,6 +24,7 @@
     "notifications": "Notificaciones",
     "contacts": "Contactos",
     "pipelines": "Pipelines",
+    "followUps": "Seguimientos",
     "broadcasts": "Difusiones",
     "automations": "Automatizaciones",
     "flows": "Flujos",
@@ -49,6 +50,7 @@
     "notifications": "Notificaciones",
     "contacts": "Contactos",
     "pipelines": "Pipelines",
+    "followUps": "Seguimientos",
     "broadcasts": "Difusiones",
     "automations": "Automatizaciones",
     "flows": "Flujos",
@@ -2413,7 +2415,10 @@
     "retry": "Reintentar",
     "emptyTitle": "Aún no hay notificaciones",
     "emptyDesc": "Verás una alerta aquí cuando alguien te asigne una conversación.",
-    "unread": "Sin leer"
+    "unread": "Sin leer",
+    "followUpTitle": "Seguimiento pendiente",
+    "followUpBody": "Toca hacer seguimiento a {contact}",
+    "followUpBodyTopic": "Toca hacer seguimiento a {contact} sobre {topic}"
   },
   "Agents": {
     "title": "Agentes de IA",
@@ -2450,7 +2455,8 @@
       "tokensPerDay": "Tokens por día",
       "byModel": "Por modelo",
       "modelCalls": "{tokens} tok · {count, plural, =1 {# llamada} other {# llamadas}}",
-      "partialWindow": "Se muestra una ventana parcial: el uso es tan alto que aquí solo se resumen los registros más recientes."
+      "partialWindow": "Se muestra una ventana parcial: el uso es tan alto que aquí solo se resumen los registros más recientes.",
+      "followUps": "Seguimientos"
     }
   },
   "Interactive": {
@@ -3043,6 +3049,128 @@
       "submitFailed": "Error al enviar la plantilla.",
       "metaApiStatus": "Error de la API de Meta: {status}",
       "syncFailed": "Error al sincronizar las plantillas"
+    }
+  },
+  "FollowUps": {
+    "subtitle": "Fechas que prometieron tus clientes potenciales y los mensajes de seguimiento. Una respuesta, un negocio ganado o perdido, o una baja detiene el mensaje.",
+    "new": "Nuevo seguimiento",
+    "turnOn": "Activar",
+    "offNotice": "Los seguimientos están desactivados. No se detecta ni se envía nada hasta que los actives.",
+    "noTemplateNotice": "No hay plantilla de seguimiento. WhatsApp solo acepta plantillas aprobadas pasadas 24 horas desde el último mensaje del cliente, así que los seguimientos posteriores volverán aquí para que los gestiones.",
+    "reportFailedNotice": "El informe del propietario del {date} no se envió. {error}",
+    "loadFailed": "No se pudieron cargar los seguimientos.",
+    "retry": "Reintentar",
+    "saveFailed": "No se pudo guardar. Inténtalo de nuevo.",
+    "contactsFailed": "No se pudieron cargar los contactos.",
+    "unknownContact": "Contacto desconocido",
+    "approve": "Revisar y programar",
+    "edit": "Editar",
+    "markDone": "Hecho",
+    "cancel": "Cancelar",
+    "late": "Atrasado",
+    "quote": "«{text}»",
+    "scheduledToast": "Seguimiento programado",
+    "stats": {
+      "waiting": "Clientes esperando más de una hora",
+      "missed": "Promesas vencidas",
+      "atRisk": "Valor de negocios en riesgo"
+    },
+    "tabs": {
+      "review": "Requieren atención",
+      "scheduled": "Programados",
+      "history": "Historial"
+    },
+    "empty": {
+      "review": "Nada requiere tu atención. Cuando un cliente mencione una fecha, aparecerá aquí.",
+      "scheduled": "No hay seguimientos programados.",
+      "history": "Aquí aparecen los seguimientos enviados, terminados y cancelados."
+    },
+    "kinds": {
+      "callback": "Llamar",
+      "payment": "Pago",
+      "decision": "Decisión",
+      "visit": "Visita",
+      "other": "Otro"
+    },
+    "statuses": {
+      "suggested": "Requiere atención",
+      "scheduled": "Programado",
+      "sending": "Enviando",
+      "sent": "Enviado",
+      "done": "Hecho",
+      "cancelled": "Cancelado",
+      "failed": "No enviado"
+    },
+    "reasons": {
+      "replied": "El cliente respondió, así que se detuvo el mensaje automático.",
+      "deal_closed": "El negocio se ganó o se perdió.",
+      "opted_out": "El cliente pidió no recibir más mensajes.",
+      "replaced": "Reemplazado por un seguimiento más reciente.",
+      "manual": "Cancelado por tu equipo.",
+      "overdue": "La hora pasó hace mucho, así que no se envió.",
+      "interrupted": "El envío se interrumpió. Revisa el chat antes de enviar de nuevo.",
+      "no_template": "Pasaron 24 horas y no hay plantilla aprobada elegida.",
+      "send_failed": "WhatsApp no aceptó el mensaje."
+    },
+    "form": {
+      "editTitle": "Programar seguimiento",
+      "description": "El mensaje se envía a esta hora salvo que el cliente responda antes.",
+      "contact": "Cliente",
+      "searchContact": "Buscar por nombre o número",
+      "chooseContact": "Elige un cliente",
+      "kind": "Tipo",
+      "topic": "Sobre",
+      "topicPlaceholder": "presupuesto del piso",
+      "due": "Fecha y hora",
+      "message": "Mensaje",
+      "windowHint": "Se envía tal cual dentro de las 24 horas desde el último mensaje del cliente. Después se envía tu plantilla aprobada.",
+      "schedule": "Programar",
+      "close": "Cerrar"
+    },
+    "settings": {
+      "open": "Configuración",
+      "title": "Configuración de seguimientos",
+      "description": "Esta configuración se aplica a todo el equipo.",
+      "adminOnly": "Solo los propietarios y administradores pueden cambiar esta configuración.",
+      "saved": "Configuración guardada",
+      "save": "Guardar",
+      "templatesFailed": "No se pudieron cargar las plantillas.",
+      "is_enabled": "Activar seguimientos",
+      "is_enabled_hint": "La bandeja, las automatizaciones, los flujos y las difusiones siguen igual.",
+      "detect_promises": "Detectar fechas prometidas con IA",
+      "detect_promises_hint": "Usa una llamada breve de IA por cada mensaje de texto del cliente, con tu propia clave. La IA debe estar configurada en Agentes de IA.",
+      "auto_send": "Enviar sin preguntar",
+      "auto_send_hint": "Desactivado: una persona aprueba cada promesa. Actívalo cuando las fechas sean correctas.",
+      "report_enabled": "Enviar un informe diario al propietario",
+      "report_enabled_hint": "Un mensaje de WhatsApp al día: clientes esperando, promesas vencidas y valor en riesgo. Meta lo cobra como cualquier plantilla.",
+      "sendTime": "Hora de envío si no se indicó ninguna",
+      "timezone": "Zona horaria",
+      "message": "Mensaje",
+      "messageHint": "{name} se cambia por el nombre del cliente y {topic} por el tema.",
+      "noTemplate": "Sin plantilla",
+      "template_message": "Plantilla después de 24 horas",
+      "template_message_hint": "Plantillas aprobadas con hasta dos variables. {v1} es el nombre del cliente y {v2} el tema.",
+      "reportPhone": "Número de WhatsApp del propietario",
+      "reportTime": "Hora del informe",
+      "template_report": "Plantilla del informe",
+      "template_report_hint": "Una plantilla aprobada con exactamente tres variables: {v1} clientes esperando, {v2} promesas vencidas, {v3} valor en riesgo."
+    },
+    "errors": {
+      "contactRequired": "Elige un cliente.",
+      "messageInvalid": "Escribe un mensaje de hasta 1.000 caracteres.",
+      "dateInvalid": "Elige una fecha dentro de los próximos 180 días.",
+      "settingsInvalid": "No se pudo leer la configuración.",
+      "timezoneInvalid": "Elige una zona horaria válida.",
+      "timeInvalid": "Introduce horas válidas.",
+      "phoneInvalid": "Introduce el número del propietario con el código de país, como +919876543210.",
+      "reportIncomplete": "El informe diario necesita un número y una plantilla.",
+      "templateUnfit": "Elige una plantilla de seguimiento aprobada con hasta dos variables.",
+      "reportTemplateUnfit": "Elige una plantilla de informe aprobada con exactamente tres variables.",
+      "noConversation": "Este contacto aún no tiene chat de WhatsApp. Inícialo primero desde la bandeja.",
+      "notAllowed": "Este cliente pidió no recibir más mensajes, o se está enviando un seguimiento ahora mismo.",
+      "anotherOpen": "Este cliente ya tiene un seguimiento más reciente.",
+      "actionInvalid": "Acción desconocida.",
+      "changed": "Este seguimiento ha cambiado. Actualiza e inténtalo de nuevo."
     }
   }
 }

@@ -28,6 +28,7 @@ import { resumeAwaitingReply, runAutomationsForTrigger } from '@/lib/automations
 import { dispatchInboundToFlows } from '@/lib/flows/engine'
 import { dispatchInboundToAiReply } from '@/lib/ai/auto-reply'
 import { dispatchWebhookEvent } from '@/lib/webhooks/deliver'
+import { handleInboundForFollowUps } from '@/lib/follow-ups/inbound'
 import {
   applyBroadcastRecipientStatus,
   flagBroadcastReply,
@@ -982,6 +983,16 @@ async function processMessage(
     whatsapp_message_id: message.id,
     content_type: contentType,
     text: contentText,
+  })
+
+  // Follow-ups run last so they can't delay anything above. Never throws,
+  // and does nothing until the account switches the feature on.
+  await handleInboundForFollowUps({
+    accountId,
+    contactId: contactRecord.id,
+    conversationId: conversation.id,
+    text: inboundText,
+    receivedAt,
   })
 }
 

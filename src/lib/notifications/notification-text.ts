@@ -7,6 +7,15 @@ export function notificationText(
   names: { actor?: string | null; contact?: string | null },
   t: Translate
 ): { title: string; body: string | undefined } {
+  if (notification.type === 'follow_up_due') {
+    const contact = names.contact || t('unknownContact');
+    return {
+      title: t('followUpTitle'),
+      body: notification.body
+        ? t('followUpBodyTopic', { contact, topic: notification.body })
+        : t('followUpBody', { contact }),
+    };
+  }
   if (notification.type !== 'conversation_assigned') {
     return { title: notification.title, body: notification.body };
   }

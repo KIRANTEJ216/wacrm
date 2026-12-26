@@ -24,6 +24,7 @@
     "notifications": "Notifications",
     "contacts": "Contacts",
     "pipelines": "Pipelines",
+    "followUps": "Follow-ups",
     "broadcasts": "Broadcasts",
     "automations": "Automations",
     "flows": "Flows",
@@ -49,6 +50,7 @@
     "notifications": "Notifications",
     "contacts": "Contacts",
     "pipelines": "Pipelines",
+    "followUps": "Follow-ups",
     "broadcasts": "Broadcasts",
     "automations": "Automations",
     "flows": "Flows",
@@ -2413,7 +2415,10 @@
     "retry": "Retry",
     "emptyTitle": "No notifications yet",
     "emptyDesc": "You'll see an alert here when someone assigns you a conversation.",
-    "unread": "Unread"
+    "unread": "Unread",
+    "followUpTitle": "Follow-up due",
+    "followUpBody": "{contact} is due a follow-up",
+    "followUpBodyTopic": "{contact} is due a follow-up about {topic}"
   },
   "Agents": {
     "title": "AI Agents",
@@ -2450,7 +2455,8 @@
       "tokensPerDay": "Tokens per day",
       "byModel": "By model",
       "modelCalls": "{tokens} tok · {count, plural, =1 {# call} other {# calls}}",
-      "partialWindow": "Showing a partial window — usage is high enough that only the most recent records are summarized here."
+      "partialWindow": "Showing a partial window — usage is high enough that only the most recent records are summarized here.",
+      "followUps": "Follow-ups"
     }
   },
   "Interactive": {
@@ -3043,6 +3049,128 @@
       "submitFailed": "Failed to submit template.",
       "metaApiStatus": "Meta API error: {status}",
       "syncFailed": "Failed to sync templates"
+    }
+  },
+  "FollowUps": {
+    "subtitle": "Dates your leads promised, and the messages that follow up on them. A reply, a won or lost deal, or an opt-out stops the message.",
+    "new": "New follow-up",
+    "turnOn": "Turn on",
+    "offNotice": "Follow-ups are off. Nothing is detected or sent until you turn them on.",
+    "noTemplateNotice": "No follow-up template is chosen. WhatsApp only accepts approved templates once 24 hours have passed since the lead's last message, so later follow-ups will come back here for you to handle.",
+    "reportFailedNotice": "The owner's report for {date} was not sent. {error}",
+    "loadFailed": "Follow-ups could not be loaded.",
+    "retry": "Try again",
+    "saveFailed": "That could not be saved. Try again.",
+    "contactsFailed": "Contacts could not be loaded.",
+    "unknownContact": "Unknown contact",
+    "approve": "Review and schedule",
+    "edit": "Edit",
+    "markDone": "Done",
+    "cancel": "Cancel",
+    "late": "Late",
+    "quote": "“{text}”",
+    "scheduledToast": "Follow-up scheduled",
+    "stats": {
+      "waiting": "Leads waiting over an hour",
+      "missed": "Promises missed",
+      "atRisk": "Deal value at risk"
+    },
+    "tabs": {
+      "review": "Needs you",
+      "scheduled": "Scheduled",
+      "history": "History"
+    },
+    "empty": {
+      "review": "Nothing needs you right now. When a lead names a date, it appears here.",
+      "scheduled": "No follow-ups are scheduled.",
+      "history": "Sent, finished and cancelled follow-ups appear here."
+    },
+    "kinds": {
+      "callback": "Call back",
+      "payment": "Payment",
+      "decision": "Decision",
+      "visit": "Visit",
+      "other": "Other"
+    },
+    "statuses": {
+      "suggested": "Needs you",
+      "scheduled": "Scheduled",
+      "sending": "Sending",
+      "sent": "Sent",
+      "done": "Done",
+      "cancelled": "Cancelled",
+      "failed": "Not sent"
+    },
+    "reasons": {
+      "replied": "The lead replied, so the automatic message was stopped.",
+      "deal_closed": "The deal was won or lost.",
+      "opted_out": "The lead asked for no more messages.",
+      "replaced": "Replaced by a newer follow-up.",
+      "manual": "Cancelled by your team.",
+      "overdue": "The time passed long ago, so it was not sent.",
+      "interrupted": "Sending was interrupted. Check the chat before sending again.",
+      "no_template": "24 hours have passed and no approved template is chosen.",
+      "send_failed": "WhatsApp did not accept the message."
+    },
+    "form": {
+      "editTitle": "Schedule follow-up",
+      "description": "The message is sent at this time unless the lead replies first.",
+      "contact": "Lead",
+      "searchContact": "Search by name or number",
+      "chooseContact": "Choose a lead",
+      "kind": "Type",
+      "topic": "About",
+      "topicPlaceholder": "3BHK quotation",
+      "due": "Date and time",
+      "message": "Message",
+      "windowHint": "Sent as written within 24 hours of the lead's last message. After that, your approved template is sent instead.",
+      "schedule": "Schedule",
+      "close": "Close"
+    },
+    "settings": {
+      "open": "Settings",
+      "title": "Follow-up settings",
+      "description": "These settings apply to the whole team.",
+      "adminOnly": "Only owners and admins can change these settings.",
+      "saved": "Settings saved",
+      "save": "Save",
+      "templatesFailed": "Templates could not be loaded.",
+      "is_enabled": "Turn on follow-ups",
+      "is_enabled_hint": "Your inbox, automations, flows and broadcasts keep working as before.",
+      "detect_promises": "Find promised dates with AI",
+      "detect_promises_hint": "Uses one short AI call for each customer text message, on your own AI key. AI must be set up under AI Agents.",
+      "auto_send": "Send without asking",
+      "auto_send_hint": "Off: a person approves each promise first. Turn on once the dates look right.",
+      "report_enabled": "Send the owner a daily report",
+      "report_enabled_hint": "One WhatsApp message a day: leads waiting, promises missed and deal value at risk. Meta charges for it like any template.",
+      "sendTime": "Send time when no time was named",
+      "timezone": "Time zone",
+      "message": "Message",
+      "messageHint": "{name} becomes the lead's name and {topic} what it is about.",
+      "noTemplate": "No template",
+      "template_message": "Template after 24 hours",
+      "template_message_hint": "Approved templates with up to two variables. {v1} is the lead's name and {v2} the topic.",
+      "reportPhone": "Owner's WhatsApp number",
+      "reportTime": "Report time",
+      "template_report": "Report template",
+      "template_report_hint": "An approved template with exactly three variables: {v1} leads waiting, {v2} promises missed, {v3} value at risk."
+    },
+    "errors": {
+      "contactRequired": "Choose a lead.",
+      "messageInvalid": "Write a message of up to 1,000 characters.",
+      "dateInvalid": "Choose a date within the next 180 days.",
+      "settingsInvalid": "These settings could not be read.",
+      "timezoneInvalid": "Choose a valid time zone.",
+      "timeInvalid": "Enter valid times.",
+      "phoneInvalid": "Enter the owner's number with its country code, such as +919876543210.",
+      "reportIncomplete": "The daily report needs a phone number and a template.",
+      "templateUnfit": "Choose an approved follow-up template with up to two variables.",
+      "reportTemplateUnfit": "Choose an approved report template with exactly three variables.",
+      "noConversation": "This contact has no WhatsApp chat yet. Start one from the inbox first.",
+      "notAllowed": "This lead asked for no more messages, or a follow-up is being sent right now.",
+      "anotherOpen": "This lead already has a newer follow-up.",
+      "actionInvalid": "Unknown action.",
+      "changed": "This follow-up has changed. Refresh and try again."
     }
   }
 }

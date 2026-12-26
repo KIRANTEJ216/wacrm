@@ -24,6 +24,7 @@
     "notifications": "알림",
     "contacts": "연락처",
     "pipelines": "파이프라인",
+    "followUps": "후속 연락",
     "broadcasts": "브로드캐스트",
     "automations": "자동화",
     "flows": "플로우",
@@ -49,6 +50,7 @@
     "notifications": "알림",
     "contacts": "연락처",
     "pipelines": "파이프라인",
+    "followUps": "후속 연락",
     "broadcasts": "브로드캐스트",
     "automations": "자동화",
     "flows": "플로우",
@@ -2413,7 +2415,10 @@
     "retry": "다시 시도",
     "emptyTitle": "아직 알림이 없습니다",
     "emptyDesc": "누군가 대화를 배정하면 여기에 알림이 표시됩니다.",
-    "unread": "읽지 않음"
+    "unread": "읽지 않음",
+    "followUpTitle": "후속 연락 예정",
+    "followUpBody": "{contact}님에게 후속 연락할 시간입니다",
+    "followUpBodyTopic": "{contact}님에게 후속 연락할 시간입니다: {topic}"
   },
   "Agents": {
     "title": "AI 에이전트",
@@ -2450,7 +2455,8 @@
       "tokensPerDay": "일별 토큰",
       "byModel": "모델별",
       "modelCalls": "{tokens} 토큰 · 호출 {count}회",
-      "partialWindow": "일부 기간만 표시 중 — 사용량이 많아 최근 기록만 요약되었습니다."
+      "partialWindow": "일부 기간만 표시 중 — 사용량이 많아 최근 기록만 요약되었습니다.",
+      "followUps": "후속 연락"
     }
   },
   "Interactive": {
@@ -3043,6 +3049,128 @@
       "submitFailed": "템플릿을 제출하지 못했습니다.",
       "metaApiStatus": "Meta API 오류: {status}",
       "syncFailed": "템플릿을 동기화하지 못했습니다"
+    }
+  },
+  "FollowUps": {
+    "subtitle": "리드가 약속한 날짜와 후속 메시지입니다. 답장, 거래 성사 또는 실패, 수신 거부가 있으면 메시지가 중단됩니다.",
+    "new": "새 후속 연락",
+    "turnOn": "켜기",
+    "offNotice": "후속 연락이 꺼져 있습니다. 켜기 전에는 아무것도 감지하거나 보내지 않습니다.",
+    "noTemplateNotice": "후속 연락 템플릿이 선택되지 않았습니다. 리드의 마지막 메시지 후 24시간이 지나면 WhatsApp은 승인된 템플릿만 허용하므로, 이후의 후속 연락은 직접 처리하도록 여기로 돌아옵니다.",
+    "reportFailedNotice": "{date} 소유자 보고서가 전송되지 않았습니다. {error}",
+    "loadFailed": "후속 연락을 불러오지 못했습니다.",
+    "retry": "다시 시도",
+    "saveFailed": "저장하지 못했습니다. 다시 시도하세요.",
+    "contactsFailed": "연락처를 불러오지 못했습니다.",
+    "unknownContact": "알 수 없는 연락처",
+    "approve": "검토 후 예약",
+    "edit": "수정",
+    "markDone": "완료",
+    "cancel": "취소",
+    "late": "지연됨",
+    "quote": "“{text}”",
+    "scheduledToast": "후속 연락이 예약되었습니다",
+    "stats": {
+      "waiting": "1시간 넘게 기다리는 리드",
+      "missed": "놓친 약속",
+      "atRisk": "위험한 거래 금액"
+    },
+    "tabs": {
+      "review": "확인 필요",
+      "scheduled": "예약됨",
+      "history": "기록"
+    },
+    "empty": {
+      "review": "지금 확인할 항목이 없습니다. 리드가 날짜를 말하면 여기에 표시됩니다.",
+      "scheduled": "예약된 후속 연락이 없습니다.",
+      "history": "전송, 완료, 취소된 후속 연락이 여기에 표시됩니다."
+    },
+    "kinds": {
+      "callback": "전화",
+      "payment": "결제",
+      "decision": "결정",
+      "visit": "방문",
+      "other": "기타"
+    },
+    "statuses": {
+      "suggested": "확인 필요",
+      "scheduled": "예약됨",
+      "sending": "전송 중",
+      "sent": "전송됨",
+      "done": "완료",
+      "cancelled": "취소됨",
+      "failed": "전송 안 됨"
+    },
+    "reasons": {
+      "replied": "리드가 답장하여 자동 메시지를 중단했습니다.",
+      "deal_closed": "거래가 성사되었거나 실패했습니다.",
+      "opted_out": "리드가 메시지 수신을 거부했습니다.",
+      "replaced": "더 최근의 후속 연락으로 대체되었습니다.",
+      "manual": "팀에서 취소했습니다.",
+      "overdue": "예정 시간이 오래 지나 전송하지 않았습니다.",
+      "interrupted": "전송이 중단되었습니다. 다시 보내기 전에 대화를 확인하세요.",
+      "no_template": "24시간이 지났고 승인된 템플릿이 선택되지 않았습니다.",
+      "send_failed": "WhatsApp이 메시지를 받지 않았습니다."
+    },
+    "form": {
+      "editTitle": "후속 연락 예약",
+      "description": "리드가 먼저 답장하지 않으면 이 시간에 메시지가 전송됩니다.",
+      "contact": "리드",
+      "searchContact": "이름 또는 번호로 검색",
+      "chooseContact": "리드 선택",
+      "kind": "유형",
+      "topic": "주제",
+      "topicPlaceholder": "아파트 견적",
+      "due": "날짜 및 시간",
+      "message": "메시지",
+      "windowHint": "리드의 마지막 메시지 후 24시간 이내에는 작성한 그대로 전송됩니다. 이후에는 승인된 템플릿이 전송됩니다.",
+      "schedule": "예약",
+      "close": "닫기"
+    },
+    "settings": {
+      "open": "설정",
+      "title": "후속 연락 설정",
+      "description": "이 설정은 팀 전체에 적용됩니다.",
+      "adminOnly": "소유자와 관리자만 이 설정을 변경할 수 있습니다.",
+      "saved": "설정이 저장되었습니다",
+      "save": "저장",
+      "templatesFailed": "템플릿을 불러오지 못했습니다.",
+      "is_enabled": "후속 연락 켜기",
+      "is_enabled_hint": "인박스, 자동화, 플로우, 브로드캐스트는 이전과 같이 작동합니다.",
+      "detect_promises": "AI로 약속 날짜 찾기",
+      "detect_promises_hint": "고객 텍스트 메시지마다 본인의 AI 키로 짧은 AI 호출을 한 번 사용합니다. AI 에이전트에서 AI를 설정해야 합니다.",
+      "auto_send": "확인 없이 보내기",
+      "auto_send_hint": "끄면 담당자가 각 약속을 먼저 승인합니다. 날짜가 정확해 보이면 켜세요.",
+      "report_enabled": "소유자에게 일일 보고서 보내기",
+      "report_enabled_hint": "하루에 한 번 WhatsApp으로 기다리는 리드, 놓친 약속, 위험한 거래 금액을 보냅니다. Meta는 일반 템플릿처럼 요금을 부과합니다.",
+      "sendTime": "시간을 말하지 않았을 때의 전송 시간",
+      "timezone": "시간대",
+      "message": "메시지",
+      "messageHint": "{name}은 리드 이름으로, {topic}은 주제로 바뀝니다.",
+      "noTemplate": "템플릿 없음",
+      "template_message": "24시간 이후 템플릿",
+      "template_message_hint": "변수가 최대 두 개인 승인된 템플릿입니다. {v1}은 리드 이름, {v2}는 주제입니다.",
+      "reportPhone": "소유자의 WhatsApp 번호",
+      "reportTime": "보고 시간",
+      "template_report": "보고서 템플릿",
+      "template_report_hint": "변수가 정확히 세 개인 승인된 템플릿입니다. {v1} 기다리는 리드, {v2} 놓친 약속, {v3} 위험한 금액."
+    },
+    "errors": {
+      "contactRequired": "리드를 선택하세요.",
+      "messageInvalid": "1,000자 이하의 메시지를 작성하세요.",
+      "dateInvalid": "앞으로 180일 이내의 날짜를 선택하세요.",
+      "settingsInvalid": "설정을 읽을 수 없습니다.",
+      "timezoneInvalid": "올바른 시간대를 선택하세요.",
+      "timeInvalid": "올바른 시간을 입력하세요.",
+      "phoneInvalid": "+919876543210처럼 국가 코드를 포함한 소유자 번호를 입력하세요.",
+      "reportIncomplete": "일일 보고서에는 전화번호와 템플릿이 필요합니다.",
+      "templateUnfit": "변수가 최대 두 개인 승인된 후속 연락 템플릿을 선택하세요.",
+      "reportTemplateUnfit": "변수가 정확히 세 개인 승인된 보고서 템플릿을 선택하세요.",
+      "noConversation": "이 연락처와의 WhatsApp 대화가 아직 없습니다. 먼저 인박스에서 시작하세요.",
+      "notAllowed": "이 리드가 메시지를 거부했거나 후속 연락이 지금 전송 중입니다.",
+      "anotherOpen": "이 리드에게 더 최근의 후속 연락이 있습니다.",
+      "actionInvalid": "알 수 없는 작업입니다.",
+      "changed": "이 후속 연락이 변경되었습니다. 새로고침 후 다시 시도하세요."
     }
   }
 }
