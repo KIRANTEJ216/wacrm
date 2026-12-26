@@ -118,4 +118,37 @@ BEGIN
 END
 $$;
 
+INSERT INTO public.catalog_categories (id, account_id, kind, name) VALUES
+  ('ca000000-0000-4000-8000-0000000000a1', current_setting('ci.account_a')::UUID, 'service', 'Hair'),
+  ('ca000000-0000-4000-8000-0000000000b1', current_setting('ci.account_b')::UUID, 'service', 'Skin');
+INSERT INTO public.catalog_items (account_id, category_id, name) VALUES
+  (current_setting('ci.account_a')::UUID, 'ca000000-0000-4000-8000-0000000000a1', 'Haircut'),
+  (current_setting('ci.account_b')::UUID, 'ca000000-0000-4000-8000-0000000000b1', 'Facial');
+
+DO $$
+BEGIN
+  INSERT INTO public.catalog_items (account_id, category_id, name)
+  VALUES (current_setting('ci.account_a')::UUID, 'ca000000-0000-4000-8000-0000000000b1', 'Stray');
+  RAISE EXCEPTION 'a catalog item was allowed in another account''s category';
+EXCEPTION WHEN foreign_key_violation THEN NULL;
+END
+$$;
+
+SELECT set_config('request.jwt.claims', '{"sub":"a0000000-0000-4000-8000-000000000051","role":"authenticated"}', true);
+SET LOCAL ROLE authenticated;
+DO $$
+BEGIN
+  IF (SELECT array_agg(name) FROM public.catalog_items) IS DISTINCT FROM ARRAY['Haircut'] THEN
+    RAISE EXCEPTION 'a member does not see exactly their own account''s catalog';
+  END IF;
+  BEGIN
+    INSERT INTO public.catalog_categories (account_id, kind, name)
+    VALUES (current_setting('ci.account_a')::UUID, 'service', 'Direct');
+    RAISE EXCEPTION 'the catalog can be written without going through the API';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+END
+$$;
+RESET ROLE;
+
 ROLLBACK;

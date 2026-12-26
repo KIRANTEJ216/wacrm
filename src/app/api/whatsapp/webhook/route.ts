@@ -27,6 +27,7 @@ import { readCappedBody } from '@/lib/whatsapp/webhook-body'
 import { resumeAwaitingReply, runAutomationsForTrigger } from '@/lib/automations/engine'
 import { dispatchInboundToFlows } from '@/lib/flows/engine'
 import { dispatchInboundToAiReply } from '@/lib/ai/auto-reply'
+import { dispatchCatalogTap, dispatchTextToCatalog } from '@/lib/catalog/auto-reply'
 import { dispatchWebhookEvent } from '@/lib/webhooks/deliver'
 import { handleInboundForFollowUps } from '@/lib/follow-ups/inbound'
 import {
@@ -853,7 +854,21 @@ async function processMessage(
   // no active flows take the runner's early-exit "no_match" path
   // basically for free (one indexed SELECT for the active run).
   // ============================================================
-  const flowResult = await dispatchInboundToFlows({
+  //
+  // A tap on the catalog menu goes to the catalog first. Its ids are
+  // reserved, so no Flow could use the reply, and an active run would
+  // answer it with a "please choose an option" re-prompt.
+  const catalogRecipient = {
+    accountId,
+    userId: configOwnerUserId,
+    contactId: contactRecord.id,
+    conversationId: conversation.id,
+  }
+  const catalogTapConsumed = await dispatchCatalogTap({
+    ...catalogRecipient,
+    replyId: interactiveReplyId,
+  })
+  const flowConsumed = catalogTapConsumed || (await dispatchInboundToFlows({
     accountId,
     userId: configOwnerUserId,
     contactId: contactRecord.id,
@@ -872,8 +887,7 @@ async function processMessage(
             meta_message_id: message.id,
           },
     isFirstInboundMessage,
-  })
-  const flowConsumed = flowResult.consumed
+  })).consumed
 
   // Fire any automations that react to this webhook event. All dispatches
   // run here (not earlier) so the contact, conversation, and inbound
@@ -953,12 +967,25 @@ async function processMessage(
     }).catch((err) => console.error('[automations] dispatch failed:', err))
   }
 
+  // Services / products menu. After the automations, so it can tell that
+  // one of them has already answered; before the AI, so only one of the
+  // two replies.
+  const catalogConsumed =
+    !contentConsumed && !interactiveReplyId
+      ? await dispatchTextToCatalog({
+          ...catalogRecipient,
+          text: inboundText,
+          isFirstInboundMessage,
+          receivedAt,
+        })
+      : false
+
   // AI auto-reply. Runs only for plain-text inbound the deterministic
   // flow runner did NOT consume (flows win over the LLM), and only when
   // the account has enabled it. Awaited inside `after()` (same reason as
   // the webhook dispatch below); `dispatchInboundToAiReply` owns its
   // eligibility gates + try/catch and never throws.
-  if (!contentConsumed && !interactiveReplyId && inboundText.trim()) {
+  if (!contentConsumed && !catalogConsumed && !interactiveReplyId && inboundText.trim()) {
     await dispatchInboundToAiReply({
       accountId,
       conversationId: conversation.id,

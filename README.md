@@ -18,6 +18,9 @@ official WhatsApp Business API.
 - **No-code automations** — triggers on inbound messages, new
   contacts, keywords, or schedule; conditional branches, waits,
   tags, webhooks. Visual builder.
+- **Catalog auto-replies** — list your services and products once, and
+  customers browse categories, prices and photos inside WhatsApp by
+  tapping.
 - **AI reply assistant** — bring your own OpenAI or Anthropic key
   (stored encrypted; no per-seat AI fee, your data stays yours).
   One-click AI-drafted replies in the inbox, plus an optional
