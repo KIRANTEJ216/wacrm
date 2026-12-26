@@ -141,10 +141,10 @@ html[data-mode="light"] {
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
-  --chart-2: oklch(0.6 0.1 260);
-  --chart-3: oklch(0.7 0.06 260);
-  --chart-4: oklch(0.8 0.04 260);
-  --chart-5: oklch(0.87 0.03 260);
+  --chart-2: oklch(0.6 0 0);
+  --chart-3: oklch(0.7 0 0);
+  --chart-4: oklch(0.8 0 0);
+  --chart-5: oklch(0.87 0 0);
   --radius: 0.625rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: #111111;
@@ -184,6 +184,13 @@ html[data-mode="light"][data-theme="flologix"] {
   --primary-hover: oklch(0.32 0 0);
   --sidebar-primary: #111111;
   --sidebar-primary-foreground: #ffffff;
+}
+
+/* Dark mode: a whole thread of solid green bubbles would drown the
+ * highlights, so sent messages use a deep tint of it instead. */
+html[data-mode="dark"][data-theme="flologix"] .outgoing-bubble {
+  --primary: color-mix(in srgb, #12b886 35%, #111111);
+  --primary-foreground: #ffffff;
 }
 
 html[data-theme="violet"] {
