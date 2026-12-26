@@ -1,7 +1,10 @@
 import { describe, it, expect, vi } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { findOptedOutPhones } from '@/lib/contacts/opt-out';
+import { sendTemplateMessage } from '@/lib/whatsapp/meta-api';
 import {
   createBroadcast,
+  deliverBroadcast,
   finalizeBroadcastStatus,
   BroadcastError,
 } from './broadcast-core';
@@ -14,6 +17,9 @@ vi.mock('@/lib/whatsapp/encryption', () => ({
 vi.mock('@/lib/api/v1/contacts', () => ({
   findOrCreateContact: vi.fn(async () => ({ id: 'c1' })),
 }));
+
+vi.mock('@/lib/contacts/opt-out', () => ({ findOptedOutPhones: vi.fn(async () => new Set()) }));
+vi.mock('@/lib/whatsapp/meta-api', () => ({ sendTemplateMessage: vi.fn(async () => ({ messageId: 'm1' })) }));
 
 // These assertions all fire in the pure validation prologue, before
 // any Supabase call — a bare stub is enough.
@@ -291,5 +297,65 @@ describe('finalizeBroadcastStatus', () => {
       'b-1',
     );
     expect(writes.update?.status).toBe('sent');
+  });
+});
+
+describe('deliverBroadcast and STOP', () => {
+  function plan(count: number) {
+    return {
+      broadcastId: 'b1',
+      accountId: 'a1',
+      templateName: 'offer',
+      templateLanguage: 'en',
+      phoneNumberId: 'pn',
+      accessToken: 'tok',
+      templateRow: null,
+      planned: Array.from({ length: count }, (_, i) => ({
+        recipientRowId: `r${i}`,
+        phone: `9198765432${String(i).padStart(2, '0')}`,
+        params: [],
+      })),
+      rejected: 0,
+    };
+  }
+  function recordingDb() {
+    const rows: Record<string, unknown> = {};
+    const db = {
+      from() {
+        let patch: unknown;
+        const b: Record<string, unknown> = {
+          select: () => b,
+          update: (value: unknown) => ((patch = value), b),
+          eq: (_col: string, id: string) => {
+            if (patch) rows[id] = patch;
+            return b;
+          },
+          then: (resolve: (r: unknown) => unknown) => resolve({ count: 0, error: null }),
+        };
+        return b;
+      },
+    } as unknown as SupabaseClient;
+    return { db, rows };
+  }
+
+  it('skips customers who opted out, including part-way through a send', async () => {
+    vi.mocked(sendTemplateMessage).mockClear();
+    vi.mocked(findOptedOutPhones)
+      .mockResolvedValueOnce(new Set(['919876543201']))
+      .mockResolvedValueOnce(new Set(['919876543229']));
+    const { db, rows } = recordingDb();
+    await deliverBroadcast(db, plan(30));
+    expect(sendTemplateMessage).toHaveBeenCalledTimes(28);
+    for (const id of ['r1', 'r29']) {
+      expect(rows[id]).toMatchObject({ status: 'failed', error_message: expect.stringContaining('STOP') });
+    }
+    expect(rows.r0).toMatchObject({ status: 'sent' });
+  });
+
+  it('sends nothing when opt-outs cannot be read', async () => {
+    vi.mocked(sendTemplateMessage).mockClear();
+    vi.mocked(findOptedOutPhones).mockRejectedValueOnce(new Error('db down'));
+    await expect(deliverBroadcast(recordingDb().db, plan(2))).rejects.toThrow('db down');
+    expect(sendTemplateMessage).not.toHaveBeenCalled();
   });
 });

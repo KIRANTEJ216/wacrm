@@ -24,6 +24,7 @@
     "notifications": "Notifications",
     "contacts": "Contacts",
     "pipelines": "Pipelines",
+    "leadSources": "Lead sources",
     "followUps": "Follow-ups",
     "broadcasts": "Broadcasts",
     "catalog": "Catalog",
@@ -51,6 +52,7 @@
     "notifications": "Notifications",
     "contacts": "Contacts",
     "pipelines": "Pipelines",
+    "leadSources": "Lead sources",
     "followUps": "Follow-ups",
     "broadcasts": "Broadcasts",
     "catalog": "Catalog",
@@ -2573,7 +2575,8 @@
       "createFlows": "create flows",
       "createPipelines": "create pipelines",
       "createDeals": "create deals",
-      "sendMessages": "send messages"
+      "sendMessages": "send messages",
+      "setUpLeadSources": "connect lead sources"
     }
   },
   "Presence": {
@@ -3071,7 +3074,8 @@
       "recipientsRequired": "Provide either `recipients` (preferred) or `phone_numbers` — must be a non-empty array",
       "templateNameRequired": "template_name is required",
       "templateMalformed": "Template row is malformed locally — run \"Sync from Meta\" in Settings to repair it before broadcasting.",
-      "invalidPhoneFormat": "Invalid phone number format"
+      "invalidPhoneFormat": "Invalid phone number format",
+      "optedOut": "The customer replied STOP, so nothing was sent."
     },
     "whatsappConfig": {
       "fetchFailed": "Failed to fetch configuration",
@@ -3261,6 +3265,142 @@
       "anotherOpen": "This lead already has a newer follow-up.",
       "actionInvalid": "Unknown action.",
       "changed": "This follow-up has changed. Refresh and try again."
+    }
+  },
+  "LeadSources": {
+    "subtitle": "Every IndiaMART and JustDial enquiry becomes a contact with a chat here, and can get one WhatsApp greeting straight away.",
+    "loadFailed": "Leads could not be loaded.",
+    "retry": "Try again",
+    "saveFailed": "That could not be saved. Try again.",
+    "close": "Close",
+    "unknownBuyer": "Unknown buyer",
+    "markHandled": "Mark as handled",
+    "lastLead": "Last lead {ago}.",
+    "noLeadYet": "No lead has arrived yet. Finish the setup below, then wait for the first one.",
+    "setup": "How to connect {site}",
+    "status": {
+      "notConnected": "Not connected",
+      "repliesOn": "Greeting on",
+      "repliesOff": "Greeting off"
+    },
+    "intro": {
+      "indiamart": "Needs a paid IndiaMART seller account. Create a private link and paste it into IndiaMART Lead Manager.",
+      "justdial": "Needs a JustDial listing that receives leads. Create a private link and give it to your JustDial account manager."
+    },
+    "quiet": {
+      "indiamart": "No lead for over 3 days. If you got enquiries on IndiaMART, check that its Push API is still on: IndiaMART switches it off when a link stops answering.",
+      "justdial": "No lead for over 3 days. If you got enquiries on JustDial, ask your account manager whether the link is still active."
+    },
+    "steps": {
+      "indiamart": {
+        "one": "In IndiaMART, open Lead Manager and choose Import/Export Leads from the three-dot menu.",
+        "two": "Choose Push API, then Other as the platform.",
+        "three": "Paste the link above and confirm with the code IndiaMART sends you.",
+        "four": "When the first enquiry comes in, check that it appears on this page."
+      },
+      "justdial": {
+        "one": "Send the link above to your JustDial account manager and ask for leads to be sent to it.",
+        "two": "Tell them it accepts GET and POST and answers RECEIVED.",
+        "three": "Ask them to send one test lead.",
+        "four": "Compare the first real lead here with JustDial. JustDial does not publish its format, so check the name, number and category."
+      }
+    },
+    "link": {
+      "create": "Create private link",
+      "label": "Private link for {site}",
+      "copy": "Copy",
+      "copied": "Link copied",
+      "copyFailed": "The link could not be copied. Select it and copy it yourself.",
+      "secret": "Keep this link private. Anyone who has it can add leads.",
+      "noAddress": "The server can't tell its own address, so the link can't be shown. Set NEXT_PUBLIC_SITE_URL and restart the app.",
+      "replace": "Replace link",
+      "replaceTitle": "Replace this link?",
+      "replaceWarning": "The current link stops working at once. No {site} leads arrive until the new link is set up there."
+    },
+    "tabs": {
+      "open": "Needs you",
+      "recent": "Recent leads"
+    },
+    "empty": {
+      "open": "Nothing needs you right now.",
+      "recent": "Leads appear here as they arrive."
+    },
+    "types": {
+      "W": "Direct enquiry",
+      "B": "Buy lead",
+      "P": "Phone call",
+      "WA": "WhatsApp enquiry",
+      "BIZ": "Catalog view"
+    },
+    "statuses": {
+      "received": "Received",
+      "processing": "Processing",
+      "done": "Saved",
+      "needs_person": "Needs you",
+      "handled": "Handled"
+    },
+    "replies": {
+      "sending": "Sending greeting",
+      "sent": "Greeting sent",
+      "skipped": "No greeting",
+      "failed": "Greeting failed"
+    },
+    "reasons": {
+      "no_phone": "No usable mobile number came with this lead.",
+      "failed": "This lead could not be processed fully.",
+      "off": "The greeting is switched off.",
+      "no_template": "No approved template is chosen for the greeting.",
+      "do_not_disturb": "The buyer is marked as do not disturb.",
+      "type_off": "The greeting is off for this type of lead.",
+      "late": "The lead arrived more than 24 hours after the enquiry.",
+      "no_contact": "The contact was deleted.",
+      "interrupted": "Sending was interrupted. Check the chat before you write.",
+      "opted_out": "The buyer asked for no more messages.",
+      "recent_reply": "The buyer already got a greeting in the last 7 days.",
+      "in_conversation": "A chat with this buyer was already going on.",
+      "send_failed": "WhatsApp did not accept the message."
+    },
+    "settings": {
+      "open": "Settings",
+      "title": "{site} settings",
+      "description": "What happens when a lead arrives.",
+      "saved": "Settings saved",
+      "save": "Save",
+      "optionsFailed": "The choices could not be loaded.",
+      "autoReply": "Send a WhatsApp greeting",
+      "autoReplyHint": "One approved template for each new enquiry, at most once in 7 days per buyer. Meta charges for it.",
+      "template": "Greeting template",
+      "noTemplate": "No template",
+      "templateHint": "Approved templates with up to three variables: {v1} is the buyer's name, {v2} the product and {v3} the site.",
+      "replyTypes": "Greet these leads",
+      "people": "Share leads between",
+      "peopleHint": "New chats go to these people in turn. A chat someone already has stays with them. AI and catalog replies stay quiet in an assigned chat. Choose nobody to leave chats unassigned.",
+      "unnamed": "Unnamed teammate",
+      "deal": "Add a deal",
+      "noDeal": "Don't add a deal",
+      "consent": "Only message buyers who agreed to hear from you on WhatsApp. Anyone who replies STOP gets no more greetings."
+    },
+    "test": {
+      "open": "Send a test",
+      "title": "Test {site}",
+      "description": "Adds a test lead with your number and sends you the real greeting, even while greetings are off. It also adds a contact, and a deal if you chose a stage.",
+      "phone": "Your WhatsApp number",
+      "send": "Send test",
+      "sent": "Sent. Check WhatsApp on that phone.",
+      "notSent": "The test lead was saved, but no greeting was sent.",
+      "chip": "Test",
+      "leadName": "Test buyer",
+      "product": "Test product"
+    },
+    "errors": {
+      "sourceUnknown": "Unknown lead source.",
+      "settingsInvalid": "These settings could not be read.",
+      "stageRequired": "Choose a stage from one of your pipelines.",
+      "templateRequired": "Choose a template before you turn on the greeting.",
+      "templateUnfit": "Choose an approved template with up to three variables.",
+      "linkFirst": "Create the private link first.",
+      "phoneInvalid": "Enter a mobile number with its country code, such as +919876543210.",
+      "changed": "This lead has changed. Refresh and try again."
     }
   }
 }

@@ -142,14 +142,29 @@ async function fetchCountryFilter(
   return pattern ? fetchCountryContactIds(db, pattern) : null;
 }
 
+/** Customers who replied STOP. Row-level security limits this to the account. */
+function fetchOptedOutIds(db: SupabaseClient): Promise<Set<string>> {
+  return withContext('opt-outs', async () => {
+    const rows = await fetchAllPages<{ contact_id: string }>((from, to) =>
+      db
+        .from('follow_up_opt_outs')
+        .select('contact_id')
+        .order('contact_id')
+        .range(from, to),
+    );
+    return new Set(rows.map((row) => row.contact_id));
+  });
+}
+
 async function fetchExcludedIds(
   db: SupabaseClient,
   audience: AudienceConfig,
 ): Promise<Set<string>> {
-  if (!audience.excludeTagIds || audience.excludeTagIds.length === 0) {
-    return new Set();
+  const excluded = await fetchOptedOutIds(db);
+  if (audience.excludeTagIds && audience.excludeTagIds.length > 0) {
+    for (const id of await fetchTaggedContactIds(db, audience.excludeTagIds)) excluded.add(id);
   }
-  return fetchTaggedContactIds(db, audience.excludeTagIds);
+  return excluded;
 }
 
 function hasCustomFieldFilter(
@@ -177,21 +192,22 @@ export async function resolveAudienceContacts(
   resolveCsv: (rows: CsvAudienceRow[]) => Promise<Contact[]>,
 ): Promise<Contact[]> {
   if (hasUnknownCountry(audience)) return [];
-  const excluded = await fetchExcludedIds(db, audience);
-  const keep = (contact: Contact) => !excluded.has(contact.id);
 
   if (audience.type === 'all') {
+    const excluded = await fetchExcludedIds(db, audience);
     const pattern = phoneCountryLikePattern(audience.countryCode);
-    return (await fetchAllContacts(db, pattern)).filter(keep);
+    return (await fetchAllContacts(db, pattern)).filter((c) => !excluded.has(c.id));
   }
   if (audience.type === 'csv') {
     const rows = csvRowsInCountry(audience);
     if (rows.length === 0) return [];
-    return (await resolveCsv(rows)).filter(keep);
+    const excluded = await fetchExcludedIds(db, audience);
+    return (await resolveCsv(rows)).filter((c) => !excluded.has(c.id));
   }
 
   const ids = await fetchAudienceContactIds(db, audience);
   if (!ids) return [];
+  const excluded = await fetchExcludedIds(db, audience);
   const inCountry = await fetchCountryFilter(db, audience);
   const wanted = [...ids].filter(
     (id) => !excluded.has(id) && (!inCountry || inCountry.has(id)),

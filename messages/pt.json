@@ -24,6 +24,7 @@
     "notifications": "Notificações",
     "contacts": "Contatos",
     "pipelines": "Pipelines",
+    "leadSources": "Fontes de leads",
     "followUps": "Acompanhamentos",
     "broadcasts": "Disparos",
     "catalog": "Catálogo",
@@ -51,6 +52,7 @@
     "notifications": "Notificações",
     "contacts": "Contatos",
     "pipelines": "Pipelines",
+    "leadSources": "Fontes de leads",
     "followUps": "Acompanhamentos",
     "broadcasts": "Disparos",
     "catalog": "Catálogo",
@@ -2573,7 +2575,8 @@
       "createFlows": "criar fluxos",
       "createPipelines": "criar pipelines",
       "createDeals": "criar negócios",
-      "sendMessages": "enviar mensagens"
+      "sendMessages": "enviar mensagens",
+      "setUpLeadSources": "conectar fontes de leads"
     }
   },
   "Presence": {
@@ -3071,7 +3074,8 @@
       "recipientsRequired": "Informe `recipients` (preferencial) ou `phone_numbers` — deve ser uma lista não vazia",
       "templateNameRequired": "O nome do modelo é obrigatório",
       "templateMalformed": "O registro local do modelo está corrompido — use \"Sincronizar da Meta\" em Configurações para corrigi-lo antes de disparar.",
-      "invalidPhoneFormat": "Formato de número de telefone inválido"
+      "invalidPhoneFormat": "Formato de número de telefone inválido",
+      "optedOut": "O cliente respondeu STOP, então nada foi enviado."
     },
     "whatsappConfig": {
       "fetchFailed": "Falha ao buscar a configuração",
@@ -3261,6 +3265,142 @@
       "anotherOpen": "Este lead já tem um acompanhamento mais recente.",
       "actionInvalid": "Ação desconhecida.",
       "changed": "Este acompanhamento mudou. Atualize e tente novamente."
+    }
+  },
+  "LeadSources": {
+    "subtitle": "Cada consulta do IndiaMART e do JustDial vira aqui um contato com conversa e pode receber na hora uma saudação pelo WhatsApp.",
+    "loadFailed": "Não foi possível carregar os leads.",
+    "retry": "Tentar de novo",
+    "saveFailed": "Não foi possível salvar. Tente de novo.",
+    "close": "Fechar",
+    "unknownBuyer": "Comprador desconhecido",
+    "markHandled": "Marcar como atendido",
+    "lastLead": "Último lead {ago}.",
+    "noLeadYet": "Nenhum lead chegou ainda. Conclua a configuração abaixo e aguarde o primeiro.",
+    "setup": "Como conectar o {site}",
+    "status": {
+      "notConnected": "Não conectado",
+      "repliesOn": "Saudação ligada",
+      "repliesOff": "Saudação desligada"
+    },
+    "intro": {
+      "indiamart": "Exige uma conta paga de vendedor no IndiaMART. Crie um link privado e cole-o no Lead Manager do IndiaMART.",
+      "justdial": "Exige um cadastro no JustDial que receba leads. Crie um link privado e entregue-o ao seu gerente de conta do JustDial."
+    },
+    "quiet": {
+      "indiamart": "Nenhum lead há mais de 3 dias. Se você recebeu consultas no IndiaMART, verifique se a Push API continua ligada: o IndiaMART a desliga quando um link para de responder.",
+      "justdial": "Nenhum lead há mais de 3 dias. Se você recebeu consultas no JustDial, pergunte ao seu gerente de conta se o link continua ativo."
+    },
+    "steps": {
+      "indiamart": {
+        "one": "No IndiaMART, abra o Lead Manager e escolha Import/Export Leads no menu de três pontos.",
+        "two": "Escolha Push API e depois Other como plataforma.",
+        "three": "Cole o link acima e confirme com o código que o IndiaMART envia.",
+        "four": "Quando a primeira consulta chegar, confira se ela aparece nesta página."
+      },
+      "justdial": {
+        "one": "Envie o link acima ao seu gerente de conta do JustDial e peça que os leads sejam enviados para ele.",
+        "two": "Diga que ele aceita GET e POST e responde RECEIVED.",
+        "three": "Peça que enviem um lead de teste.",
+        "four": "Compare aqui o primeiro lead real com o JustDial. O JustDial não publica o formato, então confira o nome, o número e a categoria."
+      }
+    },
+    "link": {
+      "create": "Criar link privado",
+      "label": "Link privado do {site}",
+      "copy": "Copiar",
+      "copied": "Link copiado",
+      "copyFailed": "Não foi possível copiar o link. Selecione-o e copie manualmente.",
+      "secret": "Mantenha este link em segredo. Quem o tiver pode adicionar leads.",
+      "noAddress": "O servidor não sabe o próprio endereço, então o link não pode ser mostrado. Defina NEXT_PUBLIC_SITE_URL e reinicie o aplicativo.",
+      "replace": "Substituir link",
+      "replaceTitle": "Substituir este link?",
+      "replaceWarning": "O link atual para de funcionar na hora. Nenhum lead do {site} chega até o novo link ser configurado lá."
+    },
+    "tabs": {
+      "open": "Precisam de você",
+      "recent": "Leads recentes"
+    },
+    "empty": {
+      "open": "Nada precisa de você agora.",
+      "recent": "Os leads aparecem aqui conforme chegam."
+    },
+    "types": {
+      "W": "Consulta direta",
+      "B": "Lead comprado",
+      "P": "Ligação",
+      "WA": "Consulta pelo WhatsApp",
+      "BIZ": "Visita ao catálogo"
+    },
+    "statuses": {
+      "received": "Recebido",
+      "processing": "Processando",
+      "done": "Salvo",
+      "needs_person": "Precisa de você",
+      "handled": "Atendido"
+    },
+    "replies": {
+      "sending": "Enviando saudação",
+      "sent": "Saudação enviada",
+      "skipped": "Sem saudação",
+      "failed": "Saudação falhou"
+    },
+    "reasons": {
+      "no_phone": "Este lead não veio com um celular utilizável.",
+      "failed": "Este lead não pôde ser processado por completo.",
+      "off": "A saudação está desligada.",
+      "no_template": "Nenhum modelo aprovado foi escolhido para a saudação.",
+      "do_not_disturb": "O comprador está marcado como não perturbe.",
+      "type_off": "A saudação está desligada para este tipo de lead.",
+      "late": "O lead chegou mais de 24 horas depois da consulta.",
+      "no_contact": "O contato foi excluído.",
+      "interrupted": "O envio foi interrompido. Confira a conversa antes de escrever.",
+      "opted_out": "O comprador pediu para não receber mais mensagens.",
+      "recent_reply": "O comprador já recebeu uma saudação nos últimos 7 dias.",
+      "in_conversation": "Já havia uma conversa em andamento com este comprador.",
+      "send_failed": "O WhatsApp não aceitou a mensagem."
+    },
+    "settings": {
+      "open": "Configurações",
+      "title": "Configurações do {site}",
+      "description": "O que acontece quando um lead chega.",
+      "saved": "Configurações salvas",
+      "save": "Salvar",
+      "optionsFailed": "Não foi possível carregar as opções.",
+      "autoReply": "Enviar uma saudação pelo WhatsApp",
+      "autoReplyHint": "Um modelo aprovado para cada nova consulta, no máximo uma vez a cada 7 dias por comprador. A Meta cobra por ele.",
+      "template": "Modelo de saudação",
+      "noTemplate": "Sem modelo",
+      "templateHint": "Modelos aprovados com até três variáveis: {v1} é o nome do comprador, {v2} o produto e {v3} o site.",
+      "replyTypes": "Saudar estes leads",
+      "people": "Dividir leads entre",
+      "peopleHint": "As novas conversas vão para estas pessoas em rodízio. Uma conversa que já é de alguém continua com essa pessoa. As respostas da IA e do catálogo ficam em silêncio em conversas atribuídas. Não escolha ninguém para deixar as conversas sem responsável.",
+      "unnamed": "Membro sem nome",
+      "deal": "Adicionar um negócio",
+      "noDeal": "Não adicionar negócio",
+      "consent": "Envie mensagens só a compradores que aceitaram receber seu contato pelo WhatsApp. Quem responder STOP não recebe mais saudações."
+    },
+    "test": {
+      "open": "Enviar um teste",
+      "title": "Testar o {site}",
+      "description": "Adiciona um lead de teste com o seu número e envia a você a saudação real, mesmo com as saudações desligadas. Também adiciona um contato, e um negócio se você escolheu uma etapa.",
+      "phone": "Seu número de WhatsApp",
+      "send": "Enviar teste",
+      "sent": "Enviado. Veja o WhatsApp nesse telefone.",
+      "notSent": "O lead de teste foi salvo, mas nenhuma saudação foi enviada.",
+      "chip": "Teste",
+      "leadName": "Comprador de teste",
+      "product": "Produto de teste"
+    },
+    "errors": {
+      "sourceUnknown": "Origem de leads desconhecida.",
+      "settingsInvalid": "Não foi possível ler estas configurações.",
+      "stageRequired": "Escolha uma etapa de um dos seus funis.",
+      "templateRequired": "Escolha um modelo antes de ligar a saudação.",
+      "templateUnfit": "Escolha um modelo aprovado com até três variáveis.",
+      "linkFirst": "Crie primeiro o link privado.",
+      "phoneInvalid": "Digite um celular com o código do país, como +919876543210.",
+      "changed": "Este lead mudou. Atualize e tente de novo."
     }
   }
 }

@@ -189,7 +189,10 @@ import {
   triggerMatches,
 } from "./engine";
 import { engineSendInteractive, engineSendText } from "./meta-send";
+import { nextInRotation } from "@/lib/assignment/rotation";
 import type { Automation, KeywordMatchTriggerConfig } from "@/types";
+
+vi.mock("@/lib/assignment/rotation", () => ({ nextInRotation: vi.fn(async () => "agent-2") }));
 
 const ACCOUNT = "acct-1";
 
@@ -441,6 +444,34 @@ function webhookStep(url: string) {
     step_config: { url, headers: { "Metadata-Flavor": "Google" }, body_template: "{}" },
   };
 }
+
+describe("assign_conversation — round robin", () => {
+  async function run() {
+    h.state.owned = { id: "c1" };
+    h.state.automations = [automationWithUpdateStep()];
+    h.state.steps = [
+      { ...updateStep(), step_type: "assign_conversation", step_config: { mode: "round_robin" } },
+    ];
+    await runAutomationsForTrigger({
+      accountId: ACCOUNT,
+      triggerType: "new_message_received",
+      contactId: "c1",
+      context: {},
+    });
+    return JSON.stringify(h.state.logUpdates);
+  }
+
+  it("takes the next teammate in this automation's turn order", async () => {
+    expect(await run()).toContain("assigned to agent-2");
+    expect(nextInRotation).toHaveBeenCalledWith(expect.anything(), ACCOUNT, "automation:a1");
+  });
+
+  it("leaves a chat that already has someone with them", async () => {
+    h.state.ownedConversation = { id: "v1", assigned_agent_id: "agent-1" } as { id: string };
+    expect(await run()).toContain("already assigned to agent-1");
+    expect(nextInRotation).not.toHaveBeenCalled();
+  });
+});
 
 function automationWithUpdateStep() {
   return {

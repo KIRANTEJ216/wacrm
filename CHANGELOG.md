@@ -10,6 +10,33 @@ Versions follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Pre-1.0, `MINOR` bumps cover new modules; `PATCH` bumps cover bug fixes
 and polish.
 
+## [Unreleased] — Lead sources
+
+> **Migration required:** apply `supabase/migrations/091_lead_sources.sql`
+> after 090, then restart the app. Leads interrupted by a restart are
+> finished by `GET /api/follow-ups/cron`; there is no new job to set up.
+
+- New **Lead sources** page. Create a private link for IndiaMART or
+  JustDial, and each enquiry becomes a contact with a chat, a note and,
+  if you want, a deal. Leads can go to your salespeople in turn. A lead
+  sent twice is stored once.
+- **One WhatsApp greeting**, off until an owner or admin switches it on.
+  It uses your approved template, at most once in 7 days per buyer, and
+  stays quiet for buyers who said STOP, are marked do not disturb, or
+  are already chatting with you.
+- Leads that need a person, such as one without a mobile number, are
+  listed on the page.
+- JustDial does not publish its format. Check the first real lead by hand.
+
+### Changed
+
+- **Automations: round-robin now takes turns.** It used to give every
+  chat to the same person. A chat that already has someone stays with
+  them, and viewers are passed over.
+- **STOP now also covers broadcasts**, including those sent through the
+  API, and it is recorded even while Follow-ups are off. Customers who
+  replied STOP are left out of the audience; START lets them back in.
+
 ## [Unreleased] — Follow-ups
 
 A new **Follow-ups** page. It is off until an owner or admin turns it on,
@@ -25,8 +52,8 @@ and the inbox, automations, flows and broadcasts work as before.
   first, unless you choose to send without asking. It uses one short AI
   call for each customer text message, on the account's own AI key.
 - **Stops by itself.** A reply, a won or lost deal, or a message that
-  says only STOP stops the waiting message. STOP covers Follow-ups
-  only: existing broadcasts and automations don't read it.
+  says only STOP stops the waiting message. It also covers broadcasts
+  (see Lead sources above), but not messages your automations send.
 - **WhatsApp's 24-hour rule.** Later than that, your approved template is
   sent. With no template chosen, the follow-up goes back to a person.
 - **Owner's daily report.** One WhatsApp message a day with the leads
