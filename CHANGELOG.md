@@ -1,6 +1,7 @@
 # Changelog
 
-User-visible changes in `wacrm`. Self-hosters: when pulling an update,
+User-visible changes in FLA WhatsApp CRM. Entries below the rebrand come
+from the original `wacrm` project it is built on. Self-hosters: when pulling an update,
 check this file for any **migration required** notes and apply the
 matching SQL files from `supabase/migrations/` against your Supabase
 project before restarting the app.
@@ -9,7 +10,21 @@ Versions follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Pre-1.0, `MINOR` bumps cover new modules; `PATCH` bumps cover bug fixes
 and polish.
 
-## [Unreleased]
+## [Unreleased] — FLA WhatsApp CRM rebrand
+
+- New name, FLA logo and favicon, and a matte black and champagne gold
+  default theme. The other accent colours are still in Settings.
+- Invite links never fall back to a website we don't run. If the server
+  can't tell its own address, creating the invite fails with a message
+  to set `NEXT_PUBLIC_SITE_URL`.
+- API keys now start with `fla_live_`, webhook headers with `X-FLA-`,
+  and MCP server settings with `FLA_CRM_`. Keys that start with
+  `wacrm_live_` stop working: create new ones.
+- Warnings, errors and badges are readable in light mode.
+- Flows and AI Agents show their own page titles, and deals in the inbox
+  sidebar show the currency symbol.
+
+## [Unreleased] — original project
 
 Please install this update soon.
 

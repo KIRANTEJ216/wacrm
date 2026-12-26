@@ -1,17 +1,14 @@
 {
-  "name": "wacrm",
+  "name": "fla-whatsapp-crm",
   "version": "0.8.0",
   "private": true,
-  "description": "Self-hostable CRM template for WhatsApp built on Next.js and Supabase — shared inbox, contacts, sales pipelines, broadcasts, and no-code automations.",
+  "description": "FLA WhatsApp CRM by FloLogix Automations: shared WhatsApp inbox, contacts, sales pipelines, broadcasts, automations and AI agents.",
   "license": "MIT",
-  "author": "Arnas Donauskas",
-  "homepage": "https://github.com/ArnasDon/wacrm",
+  "author": "FloLogix Automations",
+  "homepage": "https://github.com/KIRANTEJ216/wacrm",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ArnasDon/wacrm.git"
-  },
-  "bugs": {
-    "url": "https://github.com/ArnasDon/wacrm/issues"
+    "url": "git+https://github.com/KIRANTEJ216/wacrm.git"
   },
   "keywords": [
     "crm",
@@ -21,8 +18,7 @@
     "supabase",
     "automation",
     "broadcast",
-    "self-hosted",
-    "template"
+    "self-hosted"
   ],
   "engines": {
     "node": ">=22.12.0"
@@ -95,5 +91,8 @@
     "undici": "^7.29.1",
     "source-map-js": "^1.2.2",
     "cross-spawn": "^7.1.2"
-  }
+  },
+  "contributors": [
+    "Arnas Donauskas (original wacrm author)"
+  ]
 }

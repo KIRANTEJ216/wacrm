@@ -1,20 +1,19 @@
 {
-  "name": "wacrm-mcp",
+  "name": "fla-whatsapp-crm-mcp",
   "version": "0.1.1",
-  "mcpName": "io.github.ArnasDon/wacrm-mcp",
-  "description": "Model Context Protocol (MCP) server for wacrm — drive your self-hosted WhatsApp CRM from Claude, Cursor, and other MCP clients.",
+  "description": "Model Context Protocol (MCP) server for FLA WhatsApp CRM — drive your self-hosted WhatsApp CRM from Claude, Cursor, and other MCP clients.",
   "license": "MIT",
-  "author": "Arnas Donauskas",
-  "homepage": "https://github.com/ArnasDon/wacrm",
+  "author": "FloLogix Automations",
+  "homepage": "https://github.com/KIRANTEJ216/wacrm",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ArnasDon/wacrm.git",
+    "url": "git+https://github.com/KIRANTEJ216/wacrm.git",
     "directory": "mcp-server"
   },
   "keywords": [
     "mcp",
     "model-context-protocol",
-    "wacrm",
+    "fla-whatsapp-crm",
     "whatsapp",
     "crm",
     "claude",
@@ -25,7 +24,7 @@
     "node": ">=22.0.0"
   },
   "bin": {
-    "wacrm-mcp": "./dist/index.js"
+    "fla-whatsapp-crm-mcp": "./dist/index.js"
   },
   "files": [
     "dist",
@@ -55,5 +54,9 @@
     "body-parser": "^2.4.0",
     "cross-spawn": "^7.1.2",
     "qs": "^6.16.1"
-  }
+  },
+  "contributors": [
+    "Arnas Donauskas (original wacrm author)"
+  ],
+  "private": true
 }
