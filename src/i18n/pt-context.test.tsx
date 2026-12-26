@@ -120,7 +120,7 @@ describe('Portuguese messages in their UI context', () => {
     expect(html).toContain('aria-label="Usar o modo escuro"');
     expect(html).toContain('Usar o tema Azul-cobalto');
     expect(html).toContain(
-      'O padrão da FloLogix: preto fosco e dourado.'
+      'O padrão da marca: tinta, branco e um verde de destaque.'
     );
     expect(html).not.toMatch(/Growth-coded|product-y|Use light|Use dark/);
   });

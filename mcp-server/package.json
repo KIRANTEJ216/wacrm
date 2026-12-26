@@ -3,7 +3,7 @@
   "version": "0.1.1",
   "description": "Model Context Protocol (MCP) server for FLA WhatsApp CRM — drive your self-hosted WhatsApp CRM from Claude, Cursor, and other MCP clients.",
   "license": "MIT",
-  "author": "FloLogix Automations",
+  "author": "Flologix Automations",
   "homepage": "https://github.com/KIRANTEJ216/wacrm",
   "repository": {
     "type": "git",

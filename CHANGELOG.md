@@ -12,8 +12,9 @@ and polish.
 
 ## [Unreleased] — FLA WhatsApp CRM rebrand
 
-- New name, FLA logo and favicon, and a matte black and champagne gold
-  default theme. The other accent colours are still in Settings.
+- New name, plus the logo, favicon, colours and DM Sans font from the
+  Flologix Brand Guidelines v1.0. The other accent colours are still in
+  Settings.
 - Invite links never fall back to a website we don't run. If the server
   can't tell its own address, creating the invite fails with a message
   to set `NEXT_PUBLIC_SITE_URL`.

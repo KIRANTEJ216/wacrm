@@ -2096,9 +2096,9 @@
         "dark": "oscuro"
       },
       "themes": {
-        "gold": {
-          "name": "Dorado champán",
-          "tagline": "El predeterminado de FloLogix: negro mate y dorado."
+        "flologix": {
+          "name": "Flologix",
+          "tagline": "El predeterminado de la marca: tinta, blanco y un verde de acento."
         },
         "violet": {
           "name": "Violeta",
