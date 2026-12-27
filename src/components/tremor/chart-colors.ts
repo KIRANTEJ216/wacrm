@@ -68,6 +68,26 @@ export const chartColors = {
     fill: "fill-fuchsia-500",
     text: "text-fuchsia-500",
   },
+  /** Follows the accent theme (--chart-1). */
+  brand: {
+    bg: "bg-chart-1",
+    stroke: "stroke-chart-1",
+    fill: "fill-chart-1",
+    text: "text-chart-1",
+  },
+  /** Second series beside `brand` (--chart-2). */
+  neutral: {
+    bg: "bg-chart-2",
+    stroke: "stroke-chart-2",
+    fill: "fill-chart-2",
+    text: "text-chart-2",
+  },
+  teal: {
+    bg: "bg-teal-600",
+    stroke: "stroke-teal-600",
+    fill: "fill-teal-600",
+    text: "text-teal-600",
+  },
 } as const satisfies {
   [color: string]: {
     [key in ColorUtility]: string

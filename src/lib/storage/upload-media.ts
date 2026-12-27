@@ -1,4 +1,8 @@
 import { createClient } from "@/lib/supabase/client";
+import { getT } from "@/lib/i18n/translate";
+import { mediaProxyUrl, type MediaBucket } from "./media-ref";
+
+const t = getT("LibErrors");
 
 /**
  * Shared media-upload helper for Supabase Storage buckets that use the
@@ -42,11 +46,22 @@ export const MEDIA_MAX_BYTES_BY_KIND = {
  *   "file" when empty).
  * - The timestamp + the original name keep collisions between two
  *   concurrent uploads astronomically unlikely.
+ *
+ * `now = null` omits the timestamp prefix entirely. That's for callers
+ * whose name is already unique AND who need the path to be *stable*
+ * across repeated calls — the inbound mirror (`@/lib/whatsapp/
+ * mirror-inbound-media`) keys on Meta's media id so a redelivered
+ * webhook rewrites one object instead of orphaning a second copy.
+ *
+ * `subfolder` inserts one level below `account-<id>`. The bucket's RLS
+ * write policies only match the FIRST path segment (migrations 020/023),
+ * so nesting below it is free.
  */
 export function buildMediaPath(
   accountId: string,
   fileName: string,
-  now: number = Date.now(),
+  now: number | null = Date.now(),
+  subfolder?: string,
 ): string {
   // Only treat the trailing segment as an extension when there's a real
   // one — a bare name like "README" has no extension and falls back to
@@ -58,26 +73,29 @@ export function buildMediaPath(
       .replace(/\.[^.]+$/, "")
       .replace(/[^a-zA-Z0-9_-]+/g, "_")
       .slice(0, 40) || "file";
-  return `account-${accountId}/${now}-${safeBase}.${ext}`;
+  const dir = subfolder
+    ? `account-${accountId}/${subfolder}`
+    : `account-${accountId}`;
+  const stamp = now === null ? "" : `${now}-`;
+  return `${dir}/${stamp}${safeBase}.${ext}`;
 }
 
 export interface UploadAccountMediaResult {
-  /** Public URL Meta can fetch at send time. */
-  publicUrl: string;
+  mediaUrl: string;
   /** Storage object path (account-scoped). */
   path: string;
 }
 
 /**
- * Upload a file to an account-scoped Storage bucket and return its public
- * URL. Throws with a user-facing message on auth / account-resolution /
- * upload failure — callers surface it via a toast.
+ * Upload a file to an account-scoped Storage bucket. Throws with a
+ * user-facing message on auth / account-resolution / upload failure —
+ * callers surface it via a toast.
  *
  * Size validation is the caller's responsibility (limits can differ per
  * feature); `MEDIA_MAX_BYTES` is exported for the common case.
  */
 export async function uploadAccountMedia(
-  bucket: string,
+  bucket: MediaBucket,
   file: File,
 ): Promise<UploadAccountMediaResult> {
   const supabase = createClient();
@@ -87,7 +105,7 @@ export async function uploadAccountMedia(
     error: userErr,
   } = await supabase.auth.getUser();
   if (userErr || !user) {
-    throw new Error("Not signed in.");
+    throw new Error(t("upload.notSignedIn"));
   }
 
   // Resolve account_id so the path is account-scoped (matches the
@@ -99,7 +117,7 @@ export async function uploadAccountMedia(
     .eq("user_id", user.id)
     .maybeSingle();
   if (profileErr || !profile?.account_id) {
-    throw new Error("Could not resolve your account.");
+    throw new Error(t("upload.accountUnresolved"));
   }
 
   const path = buildMediaPath(profile.account_id as string, file.name);
@@ -110,17 +128,13 @@ export async function uploadAccountMedia(
   });
   if (upErr) throw new Error(upErr.message);
 
-  const {
-    data: { publicUrl },
-  } = supabase.storage.from(bucket).getPublicUrl(path);
-
-  return { publicUrl, path };
+  return { mediaUrl: mediaProxyUrl(bucket, path), path };
 }
 
 /**
  * Delete a previously-uploaded object. Used to GC media that was staged
  * (uploaded) but never sent — a cancelled draft or a failed Meta send —
- * so abandoned attachments don't accumulate in the public bucket. The
+ * so abandoned attachments don't accumulate in the bucket. The
  * DELETE is gated by the same account-scoped RLS policy as the upload,
  * so a caller can only remove objects under their own account folder.
  *
