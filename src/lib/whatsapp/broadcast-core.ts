@@ -28,6 +28,8 @@ import {
 import { resolveTemplateRow } from '@/lib/whatsapp/template-body';
 import type { MessageTemplate } from '@/types';
 import { findOrCreateContact } from '@/lib/api/v1/contacts';
+import { findOptedOutPhones } from '@/lib/contacts/opt-out';
+import { getT } from '@/lib/i18n/translate';
 
 /** Thrown by createBroadcast on a caller-visible failure; route maps it. */
 export class BroadcastError extends Error {
@@ -79,6 +81,7 @@ export interface CreatedBroadcastPlan extends BroadcastPlan {
 }
 
 const MAX_RECIPIENTS = 1000;
+const OPT_OUT_BATCH = 25;
 
 /**
  * Validate + persist a broadcast, resolving each recipient to a
@@ -269,7 +272,25 @@ export async function deliverBroadcast(
   db: SupabaseClient,
   plan: BroadcastPlan
 ): Promise<void> {
-  for (const recipient of plan.planned) {
+  let optedOut = new Set<string>();
+  for (const [index, recipient] of plan.planned.entries()) {
+    // Looked up as the send goes along, so a STOP that arrives
+    // mid-campaign still counts.
+    if (index % OPT_OUT_BATCH === 0) {
+      optedOut = await findOptedOutPhones(
+        db,
+        plan.accountId,
+        plan.planned.slice(index, index + OPT_OUT_BATCH).map((r) => r.phone)
+      );
+    }
+    if (optedOut.has(recipient.phone)) {
+      await db
+        .from('broadcast_recipients')
+        .update({ status: 'failed', error_message: getT('Api')('broadcast.optedOut') })
+        .eq('id', recipient.recipientRowId);
+      continue;
+    }
+
     const variants = phoneVariants(recipient.phone);
     let sentMessageId: string | null = null;
     let lastError: string | null = null;

@@ -6,6 +6,8 @@ const h = vi.hoisted(() => ({
   resumeAwaitingReply: vi.fn(),
   dispatchInboundToFlows: vi.fn(),
   dispatchInboundToAiReply: vi.fn(),
+  dispatchCatalogTap: vi.fn(),
+  dispatchTextToCatalog: vi.fn(),
   dispatchWebhookEvent: vi.fn(),
   applyMessageStatus: vi.fn(),
   state: {
@@ -292,6 +294,10 @@ vi.mock('@/lib/flows/engine', () => ({
 vi.mock('@/lib/ai/auto-reply', () => ({
   dispatchInboundToAiReply: h.dispatchInboundToAiReply,
 }))
+vi.mock('@/lib/catalog/auto-reply', () => ({
+  dispatchCatalogTap: h.dispatchCatalogTap,
+  dispatchTextToCatalog: h.dispatchTextToCatalog,
+}))
 vi.mock('@/lib/webhooks/deliver', () => ({
   dispatchWebhookEvent: h.dispatchWebhookEvent,
 }))
@@ -422,6 +428,8 @@ beforeEach(() => {
   h.dispatchInboundToFlows.mockResolvedValue({ consumed: false })
   h.resumeAwaitingReply.mockResolvedValue(false)
   h.dispatchInboundToAiReply.mockResolvedValue(undefined)
+  h.dispatchCatalogTap.mockResolvedValue(false)
+  h.dispatchTextToCatalog.mockResolvedValue(false)
   h.dispatchWebhookEvent.mockResolvedValue(undefined)
   h.applyMessageStatus.mockResolvedValue([])
   h.runAutomationsForTrigger.mockImplementation(() => {
@@ -1284,6 +1292,51 @@ describe('inbound webhook: automation waiting for a reply', () => {
     await runWebhook()
 
     expect(h.resumeAwaitingReply).not.toHaveBeenCalled()
+  })
+})
+
+describe('inbound webhook: catalog menu', () => {
+  it('replies after the automations and instead of the AI', async () => {
+    let automationsDone = false
+    h.dispatchTextToCatalog.mockImplementation(async () => {
+      automationsDone = h.state.automationCompleted === h.state.automationStarted
+      return true
+    })
+
+    await runWebhook()
+
+    expect(h.state.automationStarted).toBeGreaterThan(0)
+    expect(automationsDone).toBe(true)
+    expect(h.dispatchInboundToAiReply).not.toHaveBeenCalled()
+    expect(h.dispatchWebhookEvent).toHaveBeenCalled()
+  })
+
+  it('leaves the AI to answer when the catalog has nothing to say', async () => {
+    await runWebhook()
+    expect(h.dispatchTextToCatalog).toHaveBeenCalledTimes(1)
+    expect(h.dispatchInboundToAiReply).toHaveBeenCalledTimes(1)
+  })
+
+  it('stays out of a message a flow took', async () => {
+    h.dispatchInboundToFlows.mockResolvedValue({ consumed: true })
+    await runWebhook()
+    expect(h.dispatchTextToCatalog).not.toHaveBeenCalled()
+  })
+
+  it('handles its own taps before flows see them', async () => {
+    h.dispatchCatalogTap.mockResolvedValue(true)
+    await runWebhook({
+      id: 'wamid.CAT1',
+      from: '15551230000',
+      timestamp: '1700000000',
+      type: 'interactive',
+      interactive: { type: 'list_reply', list_reply: { id: 'fla_catalog:home', title: 'Main menu' } },
+    })
+    expect(h.dispatchCatalogTap).toHaveBeenCalledWith(
+      expect.objectContaining({ replyId: 'fla_catalog:home', accountId: 'acc-1' }),
+    )
+    expect(h.dispatchInboundToFlows).not.toHaveBeenCalled()
+    expect(h.dispatchTextToCatalog).not.toHaveBeenCalled()
   })
 })
 

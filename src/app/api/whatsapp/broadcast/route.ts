@@ -16,6 +16,7 @@ import {
   rateLimitResponse,
   RATE_LIMITS,
 } from '@/lib/rate-limit'
+import { findOptedOutPhones } from '@/lib/contacts/opt-out'
 import { getT } from '@/lib/i18n/translate'
 
 const t = getT('Api')
@@ -164,6 +165,13 @@ export async function POST(request: Request) {
     }
     const templateRow = resolvedTemplate.row
 
+    // Checked per batch, so a STOP that arrives mid-campaign still counts.
+    const optedOut = await findOptedOutPhones(
+      supabaseAdmin(),
+      accountId,
+      recipients.map((r) => sanitizePhoneForMeta(r.phone)),
+    )
+
     const results: BroadcastResult[] = []
     let sentCount = 0
     let failedCount = 0
@@ -176,6 +184,15 @@ export async function POST(request: Request) {
           phone: recipient.phone,
           status: 'failed',
           error: t('broadcast.invalidPhoneFormat'),
+        })
+        failedCount++
+        continue
+      }
+      if (optedOut.has(sanitized)) {
+        results.push({
+          phone: recipient.phone,
+          status: 'failed',
+          error: t('broadcast.optedOut'),
         })
         failedCount++
         continue

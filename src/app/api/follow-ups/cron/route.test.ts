@@ -4,6 +4,7 @@ vi.mock('@/lib/follow-ups/dispatch', () => ({
   dispatchDueFollowUps: vi.fn(async () => ({ sent: 1, failed: 0 })),
   sendDueReports: vi.fn(async () => 1),
 }))
+vi.mock('@/lib/leads/process', () => ({ processUnfinishedLeads: vi.fn(async () => 3) }))
 const rpc = vi.hoisted(() => vi.fn(async () => ({ data: 2, error: null })))
 vi.mock('@/lib/automations/admin-client', () => ({ supabaseAdmin: () => ({ rpc }) }))
 
@@ -25,10 +26,10 @@ it('needs the secret', async () => {
   expect(dispatchDueFollowUps).not.toHaveBeenCalled()
 })
 
-it('runs all three jobs', async () => {
+it('runs every job', async () => {
   const res = await call('right')
   expect(res.status).toBe(200)
-  expect(await res.json()).toEqual({ sent: 1, failed: 0, reports: 1, reminders: 2 })
+  expect(await res.json()).toEqual({ sent: 1, failed: 0, reports: 1, reminders: 2, leads: 3 })
 })
 
 it('still sends reports and reminders when messages fail', async () => {
@@ -36,6 +37,6 @@ it('still sends reports and reminders when messages fail', async () => {
   vi.mocked(dispatchDueFollowUps).mockRejectedValueOnce(new Error('db down'))
   const res = await call('right')
   expect(res.status).toBe(500)
-  expect(await res.json()).toMatchObject({ reports: 1, reminders: 2 })
+  expect(await res.json()).toMatchObject({ reports: 1, reminders: 2, leads: 3 })
   expect(sendDueReports).toHaveBeenCalled()
 })

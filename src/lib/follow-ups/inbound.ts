@@ -28,15 +28,8 @@ export async function handleInboundForFollowUps(args: InboundArgs): Promise<void
   const text = args.text.trim()
   try {
     const db = supabaseAdmin()
-    const { data, error } = await db
-      .from('follow_up_settings')
-      .select('*')
-      .eq('account_id', accountId)
-      .maybeSingle()
-    if (error || !data) return
-    const settings = data as FollowUpSettings
-    if (!settings.is_enabled) return
-
+    // STOP also covers broadcasts and lead replies, so it counts even while
+    // Follow-ups are switched off.
     const intent = optOutIntent(text)
     if (intent === 'out') {
       const { error: optOutError } = await db
@@ -54,6 +47,15 @@ export async function handleInboundForFollowUps(args: InboundArgs): Promise<void
     if (intent === 'in') {
       await db.from('follow_up_opt_outs').delete().eq('account_id', accountId).eq('contact_id', contactId)
     }
+
+    const { data, error } = await db
+      .from('follow_up_settings')
+      .select('*')
+      .eq('account_id', accountId)
+      .maybeSingle()
+    if (error || !data) return
+    const settings = data as FollowUpSettings
+    if (!settings.is_enabled) return
 
     const { error: stopError } = await db.rpc('stop_follow_ups_on_reply', {
       p_contact: contactId,

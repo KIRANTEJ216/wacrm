@@ -24,8 +24,10 @@
     "notifications": "Notificaciones",
     "contacts": "Contactos",
     "pipelines": "Pipelines",
+    "leadSources": "Fuentes de leads",
     "followUps": "Seguimientos",
     "broadcasts": "Difusiones",
+    "catalog": "Catálogo",
     "automations": "Automatizaciones",
     "flows": "Flujos",
     "aiAgents": "Agentes de IA",
@@ -50,8 +52,10 @@
     "notifications": "Notificaciones",
     "contacts": "Contactos",
     "pipelines": "Pipelines",
+    "leadSources": "Fuentes de leads",
     "followUps": "Seguimientos",
     "broadcasts": "Difusiones",
+    "catalog": "Catálogo",
     "automations": "Automatizaciones",
     "flows": "Flujos",
     "agents": "Agentes de IA",
@@ -1145,6 +1149,77 @@
       "noPhoneOnContact": "El contacto no tiene número de teléfono",
       "unknownError": "Error desconocido"
     }
+  },
+  "Catalog": {
+    "title": "Catálogo",
+    "subtitle": "Tus servicios y productos. Los clientes que te escriben por WhatsApp pueden verlos por su cuenta.",
+    "loadError": "No se pudo cargar el catálogo.",
+    "retry": "Reintentar",
+    "autoReply": "Respuestas automáticas",
+    "statusOn": "Activadas. Los clientes nuevos reciben tu menú en cuanto te escriben.",
+    "statusOff": "Desactivadas. Los clientes aún no ven tu menú.",
+    "notConnected": "Todavía no hay ningún número de WhatsApp conectado, así que no se puede enviar nada.",
+    "connect": "Conectar un número",
+    "nothingToShow": "Añade al menos un elemento visible. Hasta entonces, los clientes no reciben ningún menú.",
+    "turnedOn": "Las respuestas automáticas están activadas.",
+    "turnedOff": "Las respuestas automáticas están desactivadas.",
+    "services": "Servicios",
+    "products": "Productos",
+    "addCategory": "Añadir categoría",
+    "addItem": "Añadir elemento",
+    "emptyServices": "Aún no hay servicios. Empieza con una categoría, como Consultoría o Reparaciones.",
+    "emptyProducts": "Aún no hay productos. Empieza con una categoría, como Novedades o Más vendidos.",
+    "emptyCategory": "Sin elementos. Los clientes no verán esta categoría hasta que añadas uno.",
+    "hidden": "Oculto",
+    "messagesTitle": "Lo que ven los clientes",
+    "welcomeMessage": "Mensaje de bienvenida",
+    "servicesLabel": "Botón de servicios",
+    "productsLabel": "Botón de productos",
+    "enquiryMessage": "Respuesta cuando alguien muestra interés",
+    "keywords": "Palabras que abren el menú",
+    "keywordsHint": "Sepáralas con comas. Debe coincidir el mensaje completo del cliente.",
+    "save": "Guardar",
+    "saved": "Guardado.",
+    "saveError": "No se pudo guardar. Inténtalo de nuevo.",
+    "newCategory": "Nueva categoría",
+    "editCategory": "Editar categoría",
+    "newItem": "Nuevo elemento",
+    "editItem": "Editar elemento",
+    "name": "Nombre",
+    "description": "Descripción",
+    "price": "Precio",
+    "pricePlaceholder": "500 €, desde 999 €",
+    "category": "Categoría",
+    "photo": "Foto",
+    "photoHint": "JPEG o PNG, hasta 5 MB.",
+    "choosePhoto": "Elegir foto",
+    "removePhoto": "Quitar foto",
+    "photoTooLarge": "Esa foto supera los 5 MB.",
+    "photoType": "Elige una foto JPEG o PNG.",
+    "uploadError": "No se pudo subir la foto.",
+    "visible": "Mostrar a los clientes",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "edit": "Editar {name}",
+    "deleteName": "Eliminar {name}",
+    "deleteTitle": "¿Eliminar {name}?",
+    "deleteCategoryDesc": "También se eliminan todos los elementos de esta categoría. No se puede deshacer.",
+    "deleteItemDesc": "No se puede deshacer.",
+    "deleteError": "No se pudo eliminar. Inténtalo de nuevo."
+  },
+  "CatalogBot": {
+    "mainMenu": "Menú principal",
+    "talkToUs": "Hablar con nosotros",
+    "viewOptions": "Ver opciones",
+    "more": "Más",
+    "interested": "Me interesa",
+    "seeMore": "Ver más",
+    "chooseItem": "Elige una opción para ver los detalles.",
+    "defaultWelcome": "¡Hola! Gracias por escribirnos. ¿Qué te gustaría ver?",
+    "defaultServices": "Servicios",
+    "defaultProducts": "Productos",
+    "defaultEnquiry": "¡Gracias! Nuestro equipo te escribirá por aquí en breve.",
+    "defaultKeywords": "hola, buenas, menú, catálogo, servicios, productos, precios"
   },
   "Automations": {
     "list": {
@@ -2500,7 +2575,8 @@
       "createFlows": "crear flujos",
       "createPipelines": "crear pipelines",
       "createDeals": "crear negocios",
-      "sendMessages": "enviar mensajes"
+      "sendMessages": "enviar mensajes",
+      "setUpLeadSources": "conectar fuentes de leads"
     }
   },
   "Presence": {
@@ -2976,12 +3052,30 @@
       "contentTextRequired": "El texto es obligatorio para las respuestas rápidas de texto",
       "titleRequired": "El título es obligatorio"
     },
+    "catalog": {
+      "required": "{field}: campo obligatorio.",
+      "tooLong": "{field}: máximo {max} caracteres.",
+      "tooManyKeywords": "Usa como máximo {max} palabras de menú.",
+      "categoryMissing": "Elige una categoría.",
+      "imageInvalid": "Vuelve a subir la foto.",
+      "fields": {
+        "name": "Nombre",
+        "description": "Descripción",
+        "price": "Precio",
+        "keyword": "Palabra de menú",
+        "welcomeMessage": "Mensaje de bienvenida",
+        "enquiryMessage": "Respuesta de interés",
+        "servicesLabel": "Botón de servicios",
+        "productsLabel": "Botón de productos"
+      }
+    },
     "broadcast": {
       "alreadyRunning": "Ya hay un envío en curso para esta difusión. Espera a que termine antes de reanudar de nuevo.",
       "recipientsRequired": "Proporciona `recipients` (preferido) o `phone_numbers`; debe ser una lista no vacía",
       "templateNameRequired": "El nombre de la plantilla es obligatorio",
       "templateMalformed": "El registro local de la plantilla está dañado: usa \"Sincronizar desde Meta\" en Configuración para repararlo antes de enviar la difusión.",
-      "invalidPhoneFormat": "Formato de número de teléfono no válido"
+      "invalidPhoneFormat": "Formato de número de teléfono no válido",
+      "optedOut": "El cliente respondió STOP, así que no se envió nada."
     },
     "whatsappConfig": {
       "fetchFailed": "Error al obtener la configuración",
@@ -3171,6 +3265,142 @@
       "anotherOpen": "Este cliente ya tiene un seguimiento más reciente.",
       "actionInvalid": "Acción desconocida.",
       "changed": "Este seguimiento ha cambiado. Actualiza e inténtalo de nuevo."
+    }
+  },
+  "LeadSources": {
+    "subtitle": "Cada consulta de IndiaMART y JustDial se convierte aquí en un contacto con su chat y puede recibir al instante un saludo por WhatsApp.",
+    "loadFailed": "No se pudieron cargar los leads.",
+    "retry": "Reintentar",
+    "saveFailed": "No se pudo guardar. Inténtalo de nuevo.",
+    "close": "Cerrar",
+    "unknownBuyer": "Comprador desconocido",
+    "markHandled": "Marcar como atendido",
+    "lastLead": "Último lead {ago}.",
+    "noLeadYet": "Todavía no ha llegado ningún lead. Completa la configuración de abajo y espera el primero.",
+    "setup": "Cómo conectar {site}",
+    "status": {
+      "notConnected": "Sin conectar",
+      "repliesOn": "Saludo activado",
+      "repliesOff": "Saludo desactivado"
+    },
+    "intro": {
+      "indiamart": "Requiere una cuenta de vendedor de pago en IndiaMART. Crea un enlace privado y pégalo en Lead Manager de IndiaMART.",
+      "justdial": "Requiere una ficha de JustDial que reciba leads. Crea un enlace privado y dáselo a tu gestor de cuenta de JustDial."
+    },
+    "quiet": {
+      "indiamart": "Ningún lead en más de 3 días. Si recibiste consultas en IndiaMART, comprueba que su Push API siga activa: IndiaMART la desactiva cuando un enlace deja de responder.",
+      "justdial": "Ningún lead en más de 3 días. Si recibiste consultas en JustDial, pregunta a tu gestor de cuenta si el enlace sigue activo."
+    },
+    "steps": {
+      "indiamart": {
+        "one": "En IndiaMART, abre Lead Manager y elige Import/Export Leads en el menú de tres puntos.",
+        "two": "Elige Push API y luego Other como plataforma.",
+        "three": "Pega el enlace de arriba y confirma con el código que te envía IndiaMART.",
+        "four": "Cuando llegue la primera consulta, comprueba que aparece en esta página."
+      },
+      "justdial": {
+        "one": "Envía el enlace de arriba a tu gestor de cuenta de JustDial y pide que los leads lleguen ahí.",
+        "two": "Dile que acepta GET y POST y responde RECEIVED.",
+        "three": "Pídele que envíe un lead de prueba.",
+        "four": "Compara aquí el primer lead real con JustDial. JustDial no publica su formato, así que revisa el nombre, el número y la categoría."
+      }
+    },
+    "link": {
+      "create": "Crear enlace privado",
+      "label": "Enlace privado de {site}",
+      "copy": "Copiar",
+      "copied": "Enlace copiado",
+      "copyFailed": "No se pudo copiar el enlace. Selecciónalo y cópialo a mano.",
+      "secret": "Mantén este enlace en privado. Quien lo tenga puede añadir leads.",
+      "noAddress": "El servidor no conoce su propia dirección, así que no se puede mostrar el enlace. Define NEXT_PUBLIC_SITE_URL y reinicia la aplicación.",
+      "replace": "Reemplazar enlace",
+      "replaceTitle": "¿Reemplazar este enlace?",
+      "replaceWarning": "El enlace actual deja de funcionar de inmediato. No llegarán leads de {site} hasta que configures allí el enlace nuevo."
+    },
+    "tabs": {
+      "open": "Te necesitan",
+      "recent": "Leads recientes"
+    },
+    "empty": {
+      "open": "Nada te necesita ahora mismo.",
+      "recent": "Los leads aparecen aquí a medida que llegan."
+    },
+    "types": {
+      "W": "Consulta directa",
+      "B": "Lead comprado",
+      "P": "Llamada",
+      "WA": "Consulta por WhatsApp",
+      "BIZ": "Visita al catálogo"
+    },
+    "statuses": {
+      "received": "Recibido",
+      "processing": "Procesando",
+      "done": "Guardado",
+      "needs_person": "Te necesita",
+      "handled": "Atendido"
+    },
+    "replies": {
+      "sending": "Enviando saludo",
+      "sent": "Saludo enviado",
+      "skipped": "Sin saludo",
+      "failed": "Saludo fallido"
+    },
+    "reasons": {
+      "no_phone": "Este lead no trae un número de móvil utilizable.",
+      "failed": "Este lead no se pudo procesar por completo.",
+      "off": "El saludo está desactivado.",
+      "no_template": "No hay una plantilla aprobada elegida para el saludo.",
+      "do_not_disturb": "El comprador está marcado como no molestar.",
+      "type_off": "El saludo está desactivado para este tipo de lead.",
+      "late": "El lead llegó más de 24 horas después de la consulta.",
+      "no_contact": "El contacto se eliminó.",
+      "interrupted": "El envío se interrumpió. Revisa el chat antes de escribir.",
+      "opted_out": "El comprador pidió no recibir más mensajes.",
+      "recent_reply": "El comprador ya recibió un saludo en los últimos 7 días.",
+      "in_conversation": "Ya había un chat en curso con este comprador.",
+      "send_failed": "WhatsApp no aceptó el mensaje."
+    },
+    "settings": {
+      "open": "Ajustes",
+      "title": "Ajustes de {site}",
+      "description": "Qué ocurre cuando llega un lead.",
+      "saved": "Ajustes guardados",
+      "save": "Guardar",
+      "optionsFailed": "No se pudieron cargar las opciones.",
+      "autoReply": "Enviar un saludo por WhatsApp",
+      "autoReplyHint": "Una plantilla aprobada por cada consulta nueva, como máximo una vez cada 7 días por comprador. Meta la cobra.",
+      "template": "Plantilla de saludo",
+      "noTemplate": "Sin plantilla",
+      "templateHint": "Plantillas aprobadas con hasta tres variables: {v1} es el nombre del comprador, {v2} el producto y {v3} el sitio.",
+      "replyTypes": "Saludar a estos leads",
+      "people": "Repartir leads entre",
+      "peopleHint": "Los chats nuevos van a estas personas por turnos. Un chat que ya tiene alguien sigue con esa persona. Las respuestas de IA y del catálogo no actúan en un chat asignado. No elijas a nadie para dejar los chats sin asignar.",
+      "unnamed": "Miembro sin nombre",
+      "deal": "Añadir un trato",
+      "noDeal": "No añadir un trato",
+      "consent": "Escribe solo a compradores que aceptaron recibir tus mensajes por WhatsApp. Quien responda STOP no recibe más saludos."
+    },
+    "test": {
+      "open": "Enviar una prueba",
+      "title": "Probar {site}",
+      "description": "Añade un lead de prueba con tu número y te envía el saludo real, aunque los saludos estén desactivados. También añade un contacto, y un trato si elegiste una etapa.",
+      "phone": "Tu número de WhatsApp",
+      "send": "Enviar prueba",
+      "sent": "Enviado. Mira WhatsApp en ese teléfono.",
+      "notSent": "El lead de prueba se guardó, pero no se envió ningún saludo.",
+      "chip": "Prueba",
+      "leadName": "Comprador de prueba",
+      "product": "Producto de prueba"
+    },
+    "errors": {
+      "sourceUnknown": "Origen de leads desconocido.",
+      "settingsInvalid": "No se pudieron leer estos ajustes.",
+      "stageRequired": "Elige una etapa de uno de tus embudos.",
+      "templateRequired": "Elige una plantilla antes de activar el saludo.",
+      "templateUnfit": "Elige una plantilla aprobada con hasta tres variables.",
+      "linkFirst": "Crea primero el enlace privado.",
+      "phoneInvalid": "Escribe un número de móvil con su código de país, como +919876543210.",
+      "changed": "Este lead ha cambiado. Actualiza e inténtalo de nuevo."
     }
   }
 }

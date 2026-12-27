@@ -82,6 +82,17 @@ it('STOP opts the lead out and cancels, with no AI call', async () => {
   expect(generateReply).not.toHaveBeenCalled()
 })
 
+it('records STOP and START even while the feature is off', async () => {
+  s.rows.follow_up_settings = { ...DEFAULT_SETTINGS }
+  await receive('STOP')
+  await receive('START')
+  expect(s.calls.map((c) => c.slice(0, 2))).toEqual([
+    ['follow_up_opt_outs', 'upsert'],
+    ['follow_ups', 'update'],
+    ['follow_up_opt_outs', 'delete'],
+  ])
+})
+
 it('still stops on reply when AI is not set up', async () => {
   s.config = null
   await receive('I will pay on Friday')
