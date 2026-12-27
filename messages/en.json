@@ -2098,9 +2098,9 @@
         "dark": "dark"
       },
       "themes": {
-        "gold": {
-          "name": "Champagne gold",
-          "tagline": "The FloLogix default: matte black and gold."
+        "flologix": {
+          "name": "Flologix",
+          "tagline": "The brand default: ink, white and one signal green."
         },
         "violet": {
           "name": "Violet",

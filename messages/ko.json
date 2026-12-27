@@ -2098,9 +2098,9 @@
         "dark": "다크"
       },
       "themes": {
-        "gold": {
-          "name": "샴페인 골드",
-          "tagline": "매트 블랙과 골드를 조합한 FloLogix 기본 테마입니다."
+        "flologix": {
+          "name": "Flologix",
+          "tagline": "잉크 블랙과 화이트에 그린 포인트를 더한 브랜드 기본 테마입니다."
         },
         "violet": {
           "name": "바이올렛",

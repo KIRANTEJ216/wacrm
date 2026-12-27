@@ -2098,9 +2098,9 @@
         "dark": "escuro"
       },
       "themes": {
-        "gold": {
-          "name": "Dourado champanhe",
-          "tagline": "O padrão da FloLogix: preto fosco e dourado."
+        "flologix": {
+          "name": "Flologix",
+          "tagline": "O padrão da marca: tinta, branco e um verde de destaque."
         },
         "violet": {
           "name": "Violeta",
