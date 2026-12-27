@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { databaseErrorResponse } from '@/lib/api/db-error'
 import { requireRole, toErrorResponse } from '@/lib/auth/account'
 import { supabaseAdmin } from '@/lib/automations/admin-client'
 import { isUuid } from '@/lib/api/v1/pagination'
@@ -22,7 +23,7 @@ function databaseError(error: { code?: string; message: string }) {
   if (error.code === '23503') {
     return NextResponse.json({ error: t('catalog.categoryMissing') }, { status: 400 })
   }
-  return NextResponse.json({ error: error.message }, { status: 500 })
+  return databaseErrorResponse('catalog/rows', error)
 }
 
 export function createHandler(table: Table, parse: Parse) {

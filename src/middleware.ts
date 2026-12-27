@@ -1,7 +1,24 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import { buildCsp, createNonce } from '@/lib/security/csp'
 
 export async function middleware(request: NextRequest) {
+  const nonce = createNonce()
+  const csp = buildCsp(nonce)
+  // Next.js takes the nonce for its own scripts from the request's policy;
+  // the root layout reads x-nonce.
+  request.headers.set('x-nonce', nonce)
+  request.headers.set('content-security-policy', csp)
+
+  const response = await route(request)
+  // API routes serve no pages, and the media proxy sets a stricter policy.
+  if (!request.nextUrl.pathname.startsWith('/api/')) {
+    response.headers.set('Content-Security-Policy', csp)
+  }
+  return response
+}
+
+async function route(request: NextRequest): Promise<NextResponse> {
   let supabaseResponse = NextResponse.next({ request })
 
   const supabase = createServerClient(

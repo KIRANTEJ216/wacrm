@@ -1,5 +1,7 @@
 BEGIN;
 
+UPDATE public.signup_settings SET invite_only = FALSE;
+
 INSERT INTO auth.users (id, email) VALUES
   ('c0000000-0000-4000-8000-000000000041', 'loops-owner@ci.test'),
   ('c0000000-0000-4000-8000-000000000042', 'loops-other@ci.test');

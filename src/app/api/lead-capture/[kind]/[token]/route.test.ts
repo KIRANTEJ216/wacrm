@@ -79,3 +79,18 @@ it('asks the site to send again when the lead could not be stored', async () => 
   expect((await GET(new Request(url('?leadid=1')), context())).status).toBe(500)
   expect(processLeads).not.toHaveBeenCalled()
 })
+
+it('stops reading an oversized body', async () => {
+  let pulled = 0
+  const body = new ReadableStream({
+    pull(controller) {
+      pulled += 1
+      if (pulled > 1000) controller.close()
+      else controller.enqueue(new Uint8Array(64 * 1024))
+    },
+  })
+  const res = await POST(new Request(url(), { method: 'POST', body, duplex: 'half' } as RequestInit), context())
+  expect(res.status).toBe(413)
+  expect(pulled).toBeLessThan(20)
+  expect(saveLeads).not.toHaveBeenCalled()
+})

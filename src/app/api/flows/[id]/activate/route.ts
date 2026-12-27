@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { databaseErrorResponse } from '@/lib/api/db-error'
 import { createClient } from '@/lib/supabase/server'
 import { requireRole, toErrorResponse } from '@/lib/auth/account'
 import { supabaseAdmin } from '@/lib/flows/admin-client'
@@ -119,7 +120,7 @@ export async function POST(
     .select()
     .maybeSingle()
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    return databaseErrorResponse('flows/[id]/activate', error)
   }
 
   if (status !== 'active') {

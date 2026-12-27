@@ -110,6 +110,40 @@ function readClientIpHeader(request: Request, header: string): string | null {
   return value.trim() || null;
 }
 
+/** The current state of a bucket, without counting a request. */
+function peekRateLimit(key: string, { limit }: RateLimitOptions): RateLimitResult | null {
+  const entry = buckets.get(key);
+  if (!entry || entry.resetAt <= Date.now() || entry.count < limit) return null;
+  return { success: false, remaining: 0, reset: entry.resetAt, limit };
+}
+
+/**
+ * Slows down an address that keeps sending requests we refuse, such as a wrong
+ * API key. Only refusals are counted.
+ *
+ * Not for WhatsApp deliveries or lead links: Meta, IndiaMART and JustDial send
+ * everyone's traffic from shared addresses, so a stranger could point their own
+ * account here and get our deliveries blocked.
+ *
+ * Active only when TRUSTED_CLIENT_IP_HEADER names the header that holds the
+ * caller's address. Without it, an address could be forged or shared by
+ * everyone, and one stranger could block all callers.
+ */
+export function refusedRequestLimit(
+  request: Request,
+  scope: string,
+): { blocked: RateLimitResult | null; record: () => void } {
+  const ip = process.env.TRUSTED_CLIENT_IP_HEADER?.trim()
+    ? getClientIp(request)
+    : UNKNOWN_CLIENT_IP;
+  if (ip === UNKNOWN_CLIENT_IP) return { blocked: null, record: () => {} };
+  const key = `refused:${scope}:${ip}`;
+  return {
+    blocked: peekRateLimit(key, RATE_LIMITS.refusedRequest),
+    record: () => void checkRateLimit(key, RATE_LIMITS.refusedRequest),
+  };
+}
+
 /**
  * Standard 429 response with the headers clients expect (RFC 6585 +
  * draft-ietf-httpapi-ratelimit-headers). Callers just `return` this.
@@ -213,6 +247,8 @@ export const RATE_LIMITS = {
   /** Leads sent to one private link. Far above what a
    *  seller receives, because JustDial may not send a refused lead again. */
   leadCapture: { limit: 600, windowMs: 60_000 },
+  /** Refused requests per address; see `refusedRequestLimit`. */
+  refusedRequest: { limit: 30, windowMs: 60_000 },
   whatsappAdmin: { limit: 30, windowMs: 60_000 },
   whatsappHealth: { limit: 30, windowMs: 60_000 },
   whatsappMedia: { limit: 240, windowMs: 60_000 },

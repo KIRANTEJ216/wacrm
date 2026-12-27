@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { databaseErrorResponse } from '@/lib/api/db-error'
 import { requireRole, toErrorResponse } from '@/lib/auth/account'
 import { supabaseAdmin } from '@/lib/automations/admin-client'
 import { copySteps } from '@/lib/automations/steps-tree'
@@ -37,7 +38,7 @@ export async function POST(
     .eq('id', id)
     .eq('account_id', accountId)
     .maybeSingle()
-  if (origErr) return NextResponse.json({ error: origErr.message }, { status: 500 })
+  if (origErr) return databaseErrorResponse('automations/[id]/duplicate', origErr)
   if (!original) return NextResponse.json({ error: t('common.notFound') }, { status: 404 })
 
   const { data: copy, error: copyErr } = await admin

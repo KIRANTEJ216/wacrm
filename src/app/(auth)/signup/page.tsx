@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -16,6 +16,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { CheckCircle, UsersRound } from "lucide-react";
+import { MIN_PASSWORD_LENGTH } from "@/lib/auth/password";
+import { useCaptcha } from "@/components/auth/captcha";
 import { BrandMark } from "@/components/brand/brand-mark";
 
 // `useSearchParams` opts the component out of static prerendering
@@ -45,7 +47,21 @@ function SignupPageInner() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const { captcha, captchaToken, captchaReady, resetCaptcha } = useCaptcha();
   const supabase = createClient();
+
+  const [inviteOnly, setInviteOnly] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    // On an error the form stays as it was; the database still decides.
+    supabase.rpc("signup_is_invite_only").then(({ data }) => {
+      if (!cancelled) setInviteOnly(data === true);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [supabase]);
 
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -56,8 +72,8 @@ function SignupPageInner() {
       return;
     }
 
-    if (password.length < 6) {
-      setError(t("passwordTooShort"));
+    if (password.length < MIN_PASSWORD_LENGTH) {
+      setError(t("passwordTooShort", { min: MIN_PASSWORD_LENGTH }));
       return;
     }
 
@@ -84,13 +100,22 @@ function SignupPageInner() {
       options: {
         data: {
           full_name: fullName,
+          // Checked and removed by the database; see migration 092.
+          ...(inviteToken ? { invite_token: inviteToken } : {}),
         },
         emailRedirectTo,
+        captchaToken,
       },
     });
 
     if (error) {
-      setError(error.message);
+      // All Supabase says when the invite-only rule refuses someone.
+      setError(
+        inviteOnly && /database error/i.test(error.message)
+          ? t("inviteOnly")
+          : error.message,
+      );
+      resetCaptcha();
       setLoading(false);
       return;
     }
@@ -160,6 +185,11 @@ function SignupPageInner() {
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSignup} className="flex flex-col gap-4">
+            {inviteOnly && !inviteToken && !error && (
+              <div className="rounded-lg border border-amber-500/20 bg-amber-500/10 px-4 py-3 text-sm text-amber-700 dark:text-amber-300">
+                {t("inviteOnly")}
+              </div>
+            )}
             {error && (
               <div className="rounded-lg border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-700 dark:text-red-400">
                 {error}
@@ -203,7 +233,7 @@ function SignupPageInner() {
               <Input
                 id="password"
                 type="password"
-                placeholder={t("passwordPlaceholder")}
+                placeholder={t("passwordPlaceholder", { min: MIN_PASSWORD_LENGTH })}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
@@ -226,9 +256,11 @@ function SignupPageInner() {
               />
             </div>
 
+            {captcha}
+
             <Button
               type="submit"
-              disabled={loading}
+              disabled={loading || !captchaReady}
               className="mt-2 h-10 w-full bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
             >
               {loading ? t("creating") : t("submit")}

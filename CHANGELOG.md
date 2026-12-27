@@ -10,6 +10,28 @@ Versions follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Pre-1.0, `MINOR` bumps cover new modules; `PATCH` bumps cover bug fixes
 and polish.
 
+## [Unreleased] — Account security
+
+> **Migration required:** apply `supabase/migrations/092_account_security.sql`
+> after 091, then restart the app. Applying it makes sign-up invite-only.
+> `docs/account-security.md` explains how to let a new client in, or to
+> open sign-up again.
+
+- **Sign-up is by invitation only.** Team members join through the
+  invitation link as before. The first account on a new installation can
+  always be created, and existing users are not affected.
+- **New passwords need at least 10 characters.** Current passwords keep
+  working until they are changed.
+- **Optional CAPTCHA** (Cloudflare Turnstile) on the sign-in, sign-up and
+  password forms.
+- **Scripts that are not part of the app are blocked** by the browser
+  (Content Security Policy, until now report-only).
+- Repeated requests with a wrong API key or webhook verify token are
+  slowed down once `TRUSTED_CLIENT_IP_HEADER` is set.
+- API key fingerprints can no longer be read from the browser, failed
+  requests no longer show the database's own error text, and
+  `/api/health` no longer reports the version.
+
 ## [Unreleased] — Lead sources
 
 > **Migration required:** apply `supabase/migrations/091_lead_sources.sql`

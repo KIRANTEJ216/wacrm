@@ -15,6 +15,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { CheckCircle, ArrowLeft } from "lucide-react";
+import { useCaptcha } from "@/components/auth/captcha";
 import { BrandMark } from "@/components/brand/brand-mark";
 
 export default function ForgotPasswordPage() {
@@ -23,6 +24,7 @@ export default function ForgotPasswordPage() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const { captcha, captchaToken, captchaReady, resetCaptcha } = useCaptcha();
   const supabase = createClient();
 
   const handleReset = async (e: React.FormEvent) => {
@@ -37,10 +39,12 @@ export default function ForgotPasswordPage() {
     // its Site URL; see docs/auth-emails.md.
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent("/reset-password")}`,
+      captchaToken,
     });
 
     if (error) {
       setError(error.message);
+      resetCaptcha();
       setLoading(false);
       return;
     }
@@ -119,9 +123,11 @@ export default function ForgotPasswordPage() {
               />
             </div>
 
+            {captcha}
+
             <Button
               type="submit"
-              disabled={loading}
+              disabled={loading || !captchaReady}
               className="mt-2 h-10 w-full bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
             >
               {loading ? t("sending") : t("sendLink")}

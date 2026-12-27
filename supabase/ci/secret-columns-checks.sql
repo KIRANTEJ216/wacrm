@@ -10,7 +10,8 @@ BEGIN
       ('whatsapp_config', 'app_secret_binding'),
       ('ai_configs', 'api_key'),
       ('ai_configs', 'embeddings_api_key'),
-      ('webhook_endpoints', 'secret')
+      ('webhook_endpoints', 'secret'),
+      ('api_keys', 'key_hash')
     ) AS s(tbl, col)
   LOOP
     IF has_column_privilege('authenticated', ('public.' || secret.tbl)::regclass, secret.col, 'SELECT') THEN
@@ -22,7 +23,8 @@ BEGIN
     SELECT * FROM (VALUES
       ('whatsapp_config', 'status'),
       ('ai_configs', 'is_active'),
-      ('webhook_endpoints', 'url')
+      ('webhook_endpoints', 'url'),
+      ('api_keys', 'key_prefix')
     ) AS s(tbl, col)
   LOOP
     IF NOT has_column_privilege('authenticated', ('public.' || sample.tbl)::regclass, sample.col, 'SELECT') THEN
@@ -43,6 +45,8 @@ END
 $$;
 
 BEGIN;
+
+UPDATE public.signup_settings SET invite_only = FALSE;
 
 INSERT INTO auth.users (id, email) VALUES
   ('c0000000-0000-4000-8000-000000000031', 'secrets-owner@ci.test');

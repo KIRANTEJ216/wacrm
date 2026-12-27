@@ -34,7 +34,7 @@ import { findActiveKeyByHash, touchLastUsed } from '@/lib/api-keys/store';
 import { hashApiKey, looksLikeApiKey } from '@/lib/api-keys/keys';
 import { hasScope, type ApiScope } from '@/lib/api-keys/scopes';
 import { forbidden, rateLimited, unauthorized } from '@/lib/api/v1/respond';
-import { checkRateLimit, RATE_LIMITS } from '@/lib/rate-limit';
+import { checkRateLimit, refusedRequestLimit, RATE_LIMITS } from '@/lib/rate-limit';
 
 export interface ApiKeyContext {
   /** Discriminant — lets shared logic tell key auth from cookie auth. */
@@ -79,8 +79,12 @@ export async function requireApiKey(
   request: Request,
   scope?: ApiScope
 ): Promise<ApiKeyContext> {
+  const refused = refusedRequestLimit(request, 'api-key');
+  if (refused.blocked) throw rateLimited(refused.blocked);
+
   const presented = extractKey(request);
   if (!presented || !looksLikeApiKey(presented)) {
+    refused.record();
     throw unauthorized();
   }
 
@@ -89,6 +93,7 @@ export async function requireApiKey(
     // Covers unknown, revoked, and expired keys alike — we don't
     // distinguish them on the wire so a probe can't learn whether a
     // key ever existed.
+    refused.record();
     throw unauthorized();
   }
 

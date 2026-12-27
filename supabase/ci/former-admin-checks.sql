@@ -20,6 +20,8 @@ $$;
 
 BEGIN;
 
+UPDATE public.signup_settings SET invite_only = FALSE;
+
 INSERT INTO auth.users (id, email) VALUES
   ('a0000000-0000-4000-8000-000000000061', 'inv-owner@ci.test'),
   ('a0000000-0000-4000-8000-000000000063', 'inv-admin@ci.test');

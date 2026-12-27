@@ -1,5 +1,7 @@
 BEGIN;
 
+UPDATE public.signup_settings SET invite_only = FALSE;
+
 INSERT INTO auth.users (id, email) VALUES
   ('a0000000-0000-4000-8000-000000000001', 'owner-a@ci.test'),
   ('b0000000-0000-4000-8000-000000000002', 'owner-b@ci.test');

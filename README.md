@@ -82,6 +82,7 @@ migrations go in before the new app version and some only after it.
 - [Public API](./docs/public-api.md)
 - [MCP server for AI assistants](./docs/mcp.md)
 - [Auth emails](./docs/auth-emails.md)
+- [Account security](./docs/account-security.md)
 - [Rotating the encryption key](./docs/encryption-key-rotation.md)
 - [Docker](./docs/docker.md)
 - [Development and branding](./CONTRIBUTING.md)
