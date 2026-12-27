@@ -1,0 +1,42 @@
+import { timingSafeEqual } from 'node:crypto'
+import { NextResponse } from 'next/server'
+import { supabaseAdmin } from '@/lib/automations/admin-client'
+import { dispatchDueFollowUps, sendDueReports } from '@/lib/follow-ups/dispatch'
+
+export const maxDuration = 60
+
+function authorized(request: Request, expected: string): boolean {
+  const supplied = Buffer.from(request.headers.get('x-cron-secret') ?? '')
+  const secret = Buffer.from(expected)
+  return supplied.length === secret.length && timingSafeEqual(supplied, secret)
+}
+
+/**
+ * Sends due follow-ups and owner reports, and reminds salespeople. Call it
+ * every minute with the same `x-cron-secret` as the automations cron.
+ */
+export async function GET(request: Request) {
+  const expected = process.env.AUTOMATION_CRON_SECRET
+  if (!expected) return NextResponse.json({ error: 'cron not configured' }, { status: 503 })
+  if (!authorized(request, expected)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+
+  // Independent jobs: one failing must not stop the others.
+  const [messages, reports] = await Promise.allSettled([dispatchDueFollowUps(), sendDueReports()])
+  const reminders = await supabaseAdmin().rpc('remind_due_follow_ups')
+
+  const errors = [messages, reports].flatMap((r) => (r.status === 'rejected' ? [String(r.reason)] : []))
+  if (reminders.error) errors.push(reminders.error.message)
+  if (errors.length > 0) console.error('[follow-ups] cron errors:', errors)
+
+  return NextResponse.json(
+    {
+      ...(messages.status === 'fulfilled' ? messages.value : {}),
+      reports: reports.status === 'fulfilled' ? reports.value : 0,
+      reminders: reminders.data ?? 0,
+      ...(errors.length > 0 ? { errors } : {}),
+    },
+    { status: errors.length > 0 ? 500 : 200 },
+  )
+}

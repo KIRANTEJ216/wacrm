@@ -10,6 +10,29 @@ Versions follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Pre-1.0, `MINOR` bumps cover new modules; `PATCH` bumps cover bug fixes
 and polish.
 
+## [Unreleased] — Follow-ups
+
+A new **Follow-ups** page. It is off until an owner or admin turns it on,
+and the inbox, automations, flows and broadcasts work as before.
+
+> **Migration required:** apply `supabase/migrations/075_follow_ups.sql`
+> after 074, then restart the app. Call `GET /api/follow-ups/cron` every
+> minute with the `x-cron-secret` header (see `docs/docker.md`);
+> nothing is sent without it.
+
+- **Promised dates.** When a lead writes "I'll pay Friday" or "call me
+  after the 5th", AI finds the date and lists it. A person approves it
+  first, unless you choose to send without asking. It uses one short AI
+  call for each customer text message, on the account's own AI key.
+- **Stops by itself.** A reply, a won or lost deal, or a message that
+  says only STOP stops the waiting message. STOP covers Follow-ups
+  only: existing broadcasts and automations don't read it.
+- **WhatsApp's 24-hour rule.** Later than that, your approved template is
+  sent. With no template chosen, the follow-up goes back to a person.
+- **Owner's daily report.** One WhatsApp message a day with the leads
+  waiting over an hour, promises missed and deal value at risk. It needs
+  an approved template with three variables.
+
 ## [Unreleased] — FLA WhatsApp CRM rebrand
 
 - New name, plus the logo, favicon, colours and DM Sans font from the
@@ -24,6 +47,25 @@ and polish.
 - Warnings, errors and badges are readable in light mode.
 - Flows and AI Agents show their own page titles, and deals in the inbox
   sidebar show the currency symbol.
+
+## [Unreleased] — Catalog
+
+> **Migration required:** apply
+> `supabase/migrations/090_catalog_auto_replies.sql`, after every
+> lower-numbered one. Until then the Catalog page can't load; nothing
+> else is affected.
+
+- New **Catalog** page for your services and products, with categories,
+  prices and photos. Switch on automatic replies and customers who
+  message you on WhatsApp get a menu they can browse by tapping, then
+  tap "I'm interested" to ask for your team.
+- The menu goes to a customer's first message, and later when they send
+  a menu word such as "hi" or "catalog", or the name of a category or
+  item. It stays quiet if a teammate is assigned to the chat, or a Flow
+  or automation has already answered. It replies instead of the AI
+  assistant, not as well as it.
+- It is off until you switch it on. Flows, automations and AI replies
+  work as before.
 
 ## [Unreleased] — original project
 
