@@ -2,9 +2,9 @@
   "name": "fla-whatsapp-crm",
   "version": "0.8.0",
   "private": true,
-  "description": "FLA WhatsApp CRM by FloLogix Automations: shared WhatsApp inbox, contacts, sales pipelines, broadcasts, automations and AI agents.",
+  "description": "FLA WhatsApp CRM by Flologix Automations: shared WhatsApp inbox, contacts, sales pipelines, broadcasts, automations and AI agents.",
   "license": "MIT",
-  "author": "FloLogix Automations",
+  "author": "Flologix Automations",
   "homepage": "https://github.com/KIRANTEJ216/wacrm",
   "repository": {
     "type": "git",

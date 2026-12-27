@@ -2,7 +2,7 @@
 
 > Every lead. Every conversation. Every opportunity.
 
-The WhatsApp CRM by **FloLogix Automations**: shared inbox, contacts,
+The WhatsApp CRM by **Flologix Automations**: shared inbox, contacts,
 sales pipelines, broadcasts, no-code automations and AI agents, on the
 official WhatsApp Business API.
 

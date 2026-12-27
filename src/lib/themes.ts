@@ -14,7 +14,7 @@
  */
 
 export const THEME_IDS = [
-  "gold",
+  "flologix",
   "violet",
   "emerald",
   "cobalt",
@@ -24,7 +24,7 @@ export const THEME_IDS = [
 
 export type ThemeId = (typeof THEME_IDS)[number];
 
-export const DEFAULT_THEME: ThemeId = "gold";
+export const DEFAULT_THEME: ThemeId = "flologix";
 
 export const STORAGE_KEY = "fla-whatsapp-crm.theme";
 
@@ -69,10 +69,10 @@ export interface ThemeMeta {
 
 export const THEMES: ReadonlyArray<ThemeMeta> = [
   {
-    id: "gold",
-    name: "Champagne gold",
-    tagline: "The FloLogix default — matte black and gold.",
-    swatch: "oklch(0.81 0.08 85)",
+    id: "flologix",
+    name: "Flologix",
+    tagline: "The brand default: ink, paper and one signal green.",
+    swatch: "#12b886",
   },
   {
     id: "violet",

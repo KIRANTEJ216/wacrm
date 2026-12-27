@@ -66,7 +66,7 @@
  *
  *   1. MODE   (light / dark)  → neutral surfaces. Selected with
  *      `document.documentElement.dataset.mode`. Defaults to dark.
- *   2. ACCENT (gold / …)    → the primary color only. Selected
+ *   2. ACCENT (flologix / …)    → the primary color only. Selected
  *      with `document.documentElement.dataset.theme`.
  *
  * The two compose: any accent works in either mode. Neutral
@@ -76,7 +76,7 @@
  * --sidebar-ring) live in the ACCENT blocks. They set disjoint
  * variables, so cascade order between them doesn't matter.
  *
- * `:root` carries the dark-mode + gold defaults so a visitor
+ * `:root` carries the dark-mode + flologix defaults so a visitor
  * renders correctly before JS runs; the boot script in
  * layout.tsx replays the saved mode + accent before first paint.
  *
@@ -92,32 +92,32 @@
 
 :root,
 html[data-mode="dark"] {
-  --background: oklch(0.13 0.006 85);
+  --background: #111111;
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.18 0.006 85);
-  --card-2: oklch(0.205 0.006 85);
+  --card: oklch(0.205 0 0);
+  --card-2: oklch(0.23 0 0);
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.18 0.006 85);
+  --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.22 0.006 85);
+  --secondary: oklch(0.25 0 0);
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.22 0.006 85);
-  --muted-foreground: oklch(0.65 0.006 85);
-  --accent: oklch(0.22 0.006 85);
+  --muted: oklch(0.25 0 0);
+  --muted-foreground: oklch(0.7 0 0);
+  --accent: oklch(0.25 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.28 0.006 85);
-  --input: oklch(0.28 0.006 85);
+  --border: oklch(0.3 0 0);
+  --input: oklch(0.3 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
-  --sidebar: oklch(0.16 0.006 85);
+  --sidebar: oklch(0.19 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.22 0.006 85);
+  --sidebar-accent: oklch(0.25 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.28 0.006 85);
+  --sidebar-border: oklch(0.3 0 0);
   --status-good: #0ca30c;
   --status-warning: #fab219;
   --status-serious: #ec835a;
@@ -125,32 +125,32 @@ html[data-mode="dark"] {
 }
 
 html[data-mode="light"] {
-  --background: oklch(0.99 0.002 85);
-  --foreground: oklch(0.21 0.006 85);
-  --card: oklch(1 0 0);
-  --card-2: oklch(0.985 0.002 85);
-  --card-foreground: oklch(0.21 0.006 85);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.21 0.006 85);
-  --secondary: oklch(0.967 0.003 85);
-  --secondary-foreground: oklch(0.25 0.006 85);
-  --muted: oklch(0.967 0.003 85);
-  --muted-foreground: oklch(0.52 0.006 85);
-  --accent: oklch(0.96 0.004 85);
-  --accent-foreground: oklch(0.25 0.006 85);
+  --background: oklch(0.99 0 0);
+  --foreground: #111111;
+  --card: #ffffff;
+  --card-2: oklch(0.985 0 0);
+  --card-foreground: #111111;
+  --popover: #ffffff;
+  --popover-foreground: #111111;
+  --secondary: oklch(0.967 0 0);
+  --secondary-foreground: oklch(0.25 0 0);
+  --muted: oklch(0.967 0 0);
+  --muted-foreground: oklch(0.52 0 0);
+  --accent: oklch(0.96 0 0);
+  --accent-foreground: oklch(0.25 0 0);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0.004 85);
-  --input: oklch(0.922 0.004 85);
-  --chart-2: oklch(0.6 0.1 260);
-  --chart-3: oklch(0.7 0.06 260);
-  --chart-4: oklch(0.8 0.04 260);
-  --chart-5: oklch(0.87 0.03 260);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --chart-2: oklch(0.6 0 0);
+  --chart-3: oklch(0.7 0 0);
+  --chart-4: oklch(0.8 0 0);
+  --chart-5: oklch(0.87 0 0);
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0.002 85);
-  --sidebar-foreground: oklch(0.21 0.006 85);
-  --sidebar-accent: oklch(0.96 0.004 85);
-  --sidebar-accent-foreground: oklch(0.25 0.006 85);
-  --sidebar-border: oklch(0.922 0.004 85);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: #111111;
+  --sidebar-accent: oklch(0.96 0 0);
+  --sidebar-accent-foreground: oklch(0.25 0 0);
+  --sidebar-border: oklch(0.922 0 0);
   --status-good: #0b7f0b;
   --status-warning: #946100;
   --status-serious: #c2532a;
@@ -159,33 +159,38 @@ html[data-mode="light"] {
 
 /* ---- ACCENT: primary color ---- */
 
+/* Flologix Brand Guidelines v1.0: ink #111111, paper #ffffff and Node
+ * Green #12b886, with green kept to small highlights. */
 :root,
-html[data-theme="gold"] {
-  --primary: oklch(0.81 0.08 85);
-  --primary-foreground: oklch(0.19 0.02 85);
-  --primary-hover: oklch(0.86 0.075 85);
-  --primary-soft: oklch(0.81 0.08 85 / 0.12);
-  --primary-soft-2: oklch(0.81 0.08 85 / 0.2);
-  --ring: oklch(0.81 0.08 85);
-  --chart-1: oklch(0.81 0.08 85);
-  --sidebar-primary: oklch(0.81 0.08 85);
-  --sidebar-primary-foreground: oklch(0.19 0.02 85);
-  --sidebar-ring: oklch(0.81 0.08 85);
+html[data-theme="flologix"] {
+  --primary: #12b886;
+  --primary-foreground: #111111;
+  --primary-hover: oklch(0.76 0.15 163);
+  --primary-soft: rgb(18 184 134 / 0.12);
+  --primary-soft-2: rgb(18 184 134 / 0.2);
+  --ring: #12b886;
+  --chart-1: #12b886;
+  --sidebar-primary: #12b886;
+  --sidebar-primary-foreground: #111111;
+  --sidebar-ring: #12b886;
 }
 
-/* Pale gold is unreadable as text on white, so light mode uses a
- * deeper bronze-gold that clears 4.5:1 both as text and as a button. */
-html[data-mode="light"][data-theme="gold"] {
-  --primary: oklch(0.5 0.09 78);
-  --primary-foreground: oklch(0.99 0 0);
-  --primary-hover: oklch(0.44 0.085 78);
-  --primary-soft: oklch(0.5 0.09 78 / 0.1);
-  --primary-soft-2: oklch(0.5 0.09 78 / 0.18);
-  --ring: oklch(0.5 0.09 78);
-  --chart-1: oklch(0.5 0.09 78);
-  --sidebar-primary: oklch(0.5 0.09 78);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-ring: oklch(0.5 0.09 78);
+/* Node Green is too pale for text on white (2.6:1), so light mode uses
+ * ink for buttons and text, as the guidelines' website example does,
+ * and keeps green for tints, focus rings and charts. */
+html[data-mode="light"][data-theme="flologix"] {
+  --primary: #111111;
+  --primary-foreground: #ffffff;
+  --primary-hover: oklch(0.32 0 0);
+  --sidebar-primary: #111111;
+  --sidebar-primary-foreground: #ffffff;
+}
+
+/* Dark mode: a whole thread of solid green bubbles would drown the
+ * highlights, so sent messages use a deep tint of it instead. */
+html[data-mode="dark"][data-theme="flologix"] .outgoing-bubble {
+  --primary: color-mix(in srgb, #12b886 35%, #111111);
+  --primary-foreground: #ffffff;
 }
 
 html[data-theme="violet"] {
