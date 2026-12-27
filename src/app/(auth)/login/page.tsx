@@ -16,6 +16,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { UsersRound } from "lucide-react";
+import { useCaptcha } from "@/components/auth/captcha";
 import { BrandLogo } from "@/components/brand/brand-mark";
 
 // `useSearchParams` opts the component out of static prerendering
@@ -52,6 +53,7 @@ function LoginPageInner() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const { captcha, captchaToken, captchaReady, resetCaptcha } = useCaptcha();
   const supabase = createClient();
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -62,10 +64,12 @@ function LoginPageInner() {
     const { error } = await supabase.auth.signInWithPassword({
       email,
       password,
+      options: { captchaToken },
     });
 
     if (error) {
       setError(error.message);
+      resetCaptcha();
       setLoading(false);
       return;
     }
@@ -154,9 +158,11 @@ function LoginPageInner() {
               </Link>
             </div>
 
+            {captcha}
+
             <Button
               type="submit"
-              disabled={loading}
+              disabled={loading || !captchaReady}
               className="mt-2 h-10 w-full bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
             >
               {loading ? t('signingIn') : t('signIn')}

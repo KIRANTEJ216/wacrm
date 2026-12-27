@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { databaseErrorResponse } from '@/lib/api/db-error'
 import { createClient } from '@/lib/supabase/server'
 import { requireRole, toErrorResponse } from '@/lib/auth/account'
 import { supabaseAdmin } from '@/lib/automations/admin-client'
@@ -23,7 +24,7 @@ export async function GET() {
     .from('automations')
     .select('*')
     .order('created_at', { ascending: false })
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+  if (error) return databaseErrorResponse('automations', error)
   return NextResponse.json({ automations: data ?? [] })
 }
 
@@ -131,7 +132,7 @@ export async function POST(request: Request) {
 
   if (effectiveSteps && effectiveSteps.length > 0) {
     const err = await insertSteps(automation.id, effectiveSteps)
-    if (err) return NextResponse.json({ error: err }, { status: 500 })
+    if (err) return databaseErrorResponse('automations', err)
   }
 
   return NextResponse.json({ automation }, { status: 201 })

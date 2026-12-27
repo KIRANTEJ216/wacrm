@@ -5,6 +5,7 @@ import { parseLeads } from '@/lib/leads/parse'
 import { processLeads } from '@/lib/leads/process'
 import { isLeadKind, type LeadSource } from '@/lib/leads/types'
 import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit'
+import { readCappedBody } from '@/lib/whatsapp/webhook-body'
 
 // The private link IndiaMART and JustDial send leads to. The token in the
 // address is the only proof of who is calling: neither site signs requests.
@@ -22,8 +23,8 @@ type Context = { params: Promise<{ kind: string; token: string }> }
 const received = () => new Response('RECEIVED', { headers: { 'cache-control': 'no-store' } })
 
 async function readBody(request: Request): Promise<Record<string, unknown> | null> {
-  const text = await request.text()
-  if (text.length > MAX_BODY_BYTES) return null
+  const text = await readCappedBody(request, MAX_BODY_BYTES)
+  if (text === null) return null
   try {
     const json: unknown = JSON.parse(text)
     return json && typeof json === 'object' ? (json as Record<string, unknown>) : {}

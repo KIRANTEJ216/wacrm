@@ -36,10 +36,9 @@ is included.
 `GET /api/health` needs no sign-in and is never cached. It answers:
 
 ```json
-{ "status": "ok", "version": "0.8.0", "checks": { "database": "ok" } }
+{ "status": "ok", "checks": { "database": "ok" } }
 ```
 
-- `version` is the release from `package.json`.
 - **200** when the app can reach Supabase, **503** with
   `"status": "degraded"` and `"database": "unreachable"` when it
   can't. The response never includes error details.

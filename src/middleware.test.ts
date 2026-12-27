@@ -138,3 +138,40 @@ describe("middleware — every dashboard route requires a session", () => {
     expect(new URL(res.headers.get("location")!).pathname).toBe("/login");
   });
 });
+
+describe("middleware — Content-Security-Policy", () => {
+  const get = (path: string) =>
+    middleware(new NextRequest(new URL(path, "https://crm.test")));
+  const nonceOf = (csp: string | null) => csp?.match(/'nonce-([^']+)'/)?.[1];
+
+  it("gives every page its own nonce and passes it to the app", async () => {
+    const first = await get("/login");
+    const second = await get("/login");
+    const nonce = nonceOf(first.headers.get("content-security-policy"));
+    expect(nonce).toBeTruthy();
+    expect(first.headers.get("x-middleware-request-x-nonce")).toBe(nonce);
+    expect(nonceOf(second.headers.get("content-security-policy"))).not.toBe(nonce);
+  });
+
+  it("still passes the nonce when the session was refreshed", async () => {
+    mockUser = { id: "user-1" };
+    refreshedCookies = [ROTATED];
+    const res = await get("/dashboard");
+    expect(res.headers.get("x-middleware-request-x-nonce")).toBe(
+      nonceOf(res.headers.get("content-security-policy")),
+    );
+  });
+
+  it("allows no inline or eval'd scripts", async () => {
+    const csp = (await get("/login")).headers.get("content-security-policy")!;
+    const scripts = csp.split("; ").find((d) => d.startsWith("script-src"))!;
+    expect(scripts).not.toContain("'unsafe-inline'");
+    expect(scripts).not.toContain("'unsafe-eval'");
+    expect(csp).toContain("https://test.supabase.co wss://test.supabase.co");
+  });
+
+  it("leaves API routes to set their own policy", async () => {
+    const res = await get("/api/whatsapp/media/123");
+    expect(res.headers.get("content-security-policy")).toBeNull();
+  });
+});

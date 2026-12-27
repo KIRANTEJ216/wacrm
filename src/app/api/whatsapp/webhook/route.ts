@@ -23,6 +23,7 @@ import {
   type WebhookSigner,
 } from '@/lib/whatsapp/webhook-signature'
 import { isSignedByAccountApp } from '@/lib/whatsapp/app-binding'
+import { rateLimitResponse, refusedRequestLimit } from '@/lib/rate-limit'
 import { readCappedBody } from '@/lib/whatsapp/webhook-body'
 import { resumeAwaitingReply, runAutomationsForTrigger } from '@/lib/automations/engine'
 import { dispatchInboundToFlows } from '@/lib/flows/engine'
@@ -167,6 +168,9 @@ interface WhatsAppWebhookEntry {
 
 // GET - Webhook verification
 export async function GET(request: Request) {
+  const refused = refusedRequestLimit(request, 'webhook-verify')
+  if (refused.blocked) return rateLimitResponse(refused.blocked)
+
   try {
     const { searchParams } = new URL(request.url)
     const mode = searchParams.get('hub.mode')
@@ -234,6 +238,7 @@ export async function GET(request: Request) {
       })
     }
 
+    refused.record()
     return NextResponse.json(
       { error: 'Verification token mismatch' },
       { status: 403 }

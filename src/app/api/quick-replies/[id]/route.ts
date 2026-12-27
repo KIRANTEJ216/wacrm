@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { databaseErrorResponse } from '@/lib/api/db-error'
 import { requireRole, toErrorResponse } from '@/lib/auth/account'
 import { supabaseAdmin } from '@/lib/automations/admin-client'
 import { isUuid } from '@/lib/api/v1/pagination'
@@ -43,7 +44,7 @@ export async function PATCH(
     .eq('id', id)
     .eq('account_id', ctx.accountId)
     .maybeSingle()
-  if (loadError) return NextResponse.json({ error: loadError.message }, { status: 500 })
+  if (loadError) return databaseErrorResponse('quick-replies/[id]', loadError)
   if (!stored) return notFound()
 
   const patch = resolveQuickReplyPatch(body, stored as StoredQuickReply)
@@ -58,7 +59,7 @@ export async function PATCH(
     .update(patch.update)
     .eq('id', id)
     .eq('account_id', ctx.accountId)
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+  if (error) return databaseErrorResponse('quick-replies/[id]', error)
   return NextResponse.json({ ok: true })
 }
 
@@ -82,7 +83,7 @@ export async function DELETE(
     .eq('id', id)
     .eq('account_id', ctx.accountId)
     .select('id')
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+  if (error) return databaseErrorResponse('quick-replies/[id]', error)
   if (!deleted || deleted.length === 0) return notFound()
   return NextResponse.json({ ok: true })
 }

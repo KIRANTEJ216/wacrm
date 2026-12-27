@@ -209,9 +209,10 @@ export async function PATCH(request: Request, context: TemplateIdContext) {
       .single()
 
     if (updErr) {
+      console.error('[templates] database error:', updErr)
       return NextResponse.json(
         {
-          error: t('templates.editedSaveFailed', { message: updErr.message }),
+          error: t('templates.editedSaveFailed', { message: t('common.internalServerError') }),
         },
         { status: 500 },
       )
@@ -289,9 +290,10 @@ export async function DELETE(_request: Request, context: TemplateIdContext) {
       .eq('id', id)
       .eq('account_id', accountId)
     if (delErr) {
+      console.error('[templates] database error:', delErr)
       return NextResponse.json(
         {
-          error: t('templates.deletedLocalFailed', { message: delErr.message }),
+          error: t('templates.deletedLocalFailed', { message: t('common.internalServerError') }),
         },
         { status: 500 },
       )

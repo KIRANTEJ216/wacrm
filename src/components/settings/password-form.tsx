@@ -5,6 +5,8 @@ import { toast } from 'sonner';
 import { Loader2, KeyRound } from 'lucide-react';
 
 import { createClient } from '@/lib/supabase/client';
+import { useCaptcha } from '@/components/auth/captcha';
+import { MIN_PASSWORD_LENGTH } from '@/lib/auth/password';
 import { useAuth } from '@/hooks/use-auth';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -18,13 +20,12 @@ import {
 } from '@/components/ui/card';
 import { useTranslations } from 'next-intl';
 
-const MIN_PASSWORD = 8;
-
 export function PasswordForm() {
   const t = useTranslations('Settings.profile');
   const { profile } = useAuth();
   const supabase = createClient();
 
+  const { captcha, captchaToken, captchaReady, resetCaptcha } = useCaptcha();
   const [current, setCurrent] = useState('');
   const [next, setNext] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -37,8 +38,8 @@ export function PasswordForm() {
       toast.error(t('cannotChangeNoEmail'));
       return;
     }
-    if (next.length < MIN_PASSWORD) {
-      setConfirmError(t('passwordTooShort', { min: MIN_PASSWORD }));
+    if (next.length < MIN_PASSWORD_LENGTH) {
+      setConfirmError(t('passwordTooShort', { min: MIN_PASSWORD_LENGTH }));
       return;
     }
     if (next !== confirm) {
@@ -56,7 +57,9 @@ export function PasswordForm() {
       const { error: signInError } = await supabase.auth.signInWithPassword({
         email: profile.email,
         password: current,
+        options: { captchaToken },
       });
+      resetCaptcha();
       if (signInError) {
         toast.error(t('currentPasswordIncorrect'));
         return;
@@ -90,7 +93,7 @@ export function PasswordForm() {
           {t('passwordTitle')}
         </CardTitle>
         <CardDescription className="text-muted-foreground">
-          {t('passwordDesc', { min: MIN_PASSWORD })}
+          {t('passwordDesc', { min: MIN_PASSWORD_LENGTH })}
         </CardDescription>
       </CardHeader>
 
@@ -122,7 +125,7 @@ export function PasswordForm() {
                 value={next}
                 onChange={(e) => setNext(e.target.value)}
                 autoComplete="new-password"
-                minLength={MIN_PASSWORD}
+                minLength={MIN_PASSWORD_LENGTH}
                 disabled={saving}
                 required
               />
@@ -137,7 +140,7 @@ export function PasswordForm() {
                 value={confirm}
                 onChange={(e) => setConfirm(e.target.value)}
                 autoComplete="new-password"
-                minLength={MIN_PASSWORD}
+                minLength={MIN_PASSWORD_LENGTH}
                 disabled={saving}
                 required
               />
@@ -150,10 +153,12 @@ export function PasswordForm() {
             </p>
           )}
 
+          {captcha}
+
           <div className="flex justify-end">
             <Button
               type="submit"
-              disabled={saving || !current || !next || !confirm}
+              disabled={saving || !captchaReady || !current || !next || !confirm}
             >
               {saving ? (
                 <>

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { databaseErrorResponse } from '@/lib/api/db-error'
 import { getCurrentAccount, requireRole, toErrorResponse } from '@/lib/auth/account'
 import { supabaseAdmin } from '@/lib/automations/admin-client'
 import { loadCatalogContent, loadCatalogSettings, SETTINGS_COLUMNS } from '@/lib/catalog/load'
@@ -37,7 +38,7 @@ export async function PUT(request: Request) {
       .upsert({ account_id: accountId, ...parsed.value }, { onConflict: 'account_id' })
       .select(SETTINGS_COLUMNS)
       .single()
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+    if (error) return databaseErrorResponse('catalog', error)
     return NextResponse.json({ settings: data })
   } catch (err) {
     return toErrorResponse(err)

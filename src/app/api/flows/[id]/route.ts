@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { databaseErrorResponse } from '@/lib/api/db-error'
 import { createClient } from '@/lib/supabase/server'
 import { requireRole, toErrorResponse } from '@/lib/auth/account'
 import { supabaseAdmin } from '@/lib/flows/admin-client'
@@ -161,7 +162,7 @@ export async function PUT(
       p_flow: flowPatch,
     })
     if (graphErr) {
-      return NextResponse.json({ error: graphErr.message }, { status: 500 })
+      return databaseErrorResponse('flows/[id]', graphErr)
     }
   } else {
     const { error: updErr } = await admin
@@ -170,7 +171,7 @@ export async function PUT(
       .eq('id', id)
       .eq('account_id', accountId)
     if (updErr) {
-      return NextResponse.json({ error: updErr.message }, { status: 500 })
+      return databaseErrorResponse('flows/[id]', updErr)
     }
   }
 
@@ -272,7 +273,7 @@ export async function DELETE(
     .eq('id', id)
     .eq('account_id', accountId)
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    return databaseErrorResponse('flows/[id]', error)
   }
   return NextResponse.json({ ok: true })
 }

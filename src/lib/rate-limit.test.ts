@@ -3,7 +3,9 @@ import {
   __resetRateLimitForTests,
   checkRateLimit,
   getClientIp,
+  RATE_LIMITS,
   rateLimitResponse,
+  refusedRequestLimit,
 } from "./rate-limit";
 
 const OPTS = { limit: 3, windowMs: 60_000 };
@@ -206,5 +208,41 @@ describe("getClientIp with TRUSTED_CLIENT_IP_HEADER", () => {
   it("keeps the default lookup when the setting is blank", () => {
     vi.stubEnv("TRUSTED_CLIENT_IP_HEADER", "  ");
     expect(getClientIp(req({ "x-real-ip": "203.0.113.7" }))).toBe("203.0.113.7");
+  });
+});
+
+describe("refusedRequestLimit", () => {
+  const from = (ip: string) =>
+    new Request("https://crm.test/", { headers: { "cf-connecting-ip": ip } });
+  const refuse = (ip: string, times: number, scope = "webhook") => {
+    for (let i = 0; i < times; i += 1) refusedRequestLimit(from(ip), scope).record();
+  };
+
+  beforeEach(() => __resetRateLimitForTests());
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("blocks an address only after too many refusals", () => {
+    vi.stubEnv("TRUSTED_CLIENT_IP_HEADER", "cf-connecting-ip");
+    refuse("203.0.113.1", RATE_LIMITS.refusedRequest.limit - 1);
+    expect(refusedRequestLimit(from("203.0.113.1"), "webhook").blocked).toBeNull();
+    refuse("203.0.113.1", 1);
+    expect(refusedRequestLimit(from("203.0.113.1"), "webhook").blocked).toMatchObject({
+      success: false,
+      remaining: 0,
+    });
+    expect(refusedRequestLimit(from("203.0.113.2"), "webhook").blocked).toBeNull();
+    expect(refusedRequestLimit(from("203.0.113.1"), "api-key").blocked).toBeNull();
+  });
+
+  it("does not count requests that were not refused", () => {
+    vi.stubEnv("TRUSTED_CLIENT_IP_HEADER", "cf-connecting-ip");
+    for (let i = 0; i < 100; i += 1) {
+      expect(refusedRequestLimit(from("203.0.113.1"), "webhook").blocked).toBeNull();
+    }
+  });
+
+  it("never blocks when the address can't be trusted", () => {
+    refuse("203.0.113.1", 100);
+    expect(refusedRequestLimit(from("203.0.113.1"), "webhook").blocked).toBeNull();
   });
 });
