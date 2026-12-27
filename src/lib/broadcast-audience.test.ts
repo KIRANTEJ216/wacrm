@@ -424,7 +424,27 @@ describe('countAudience', () => {
   it('counts "all" with a head request', async () => {
     const { db, requests } = cappedPostgrest({ contacts: contacts(2812) });
     expect(await countAudience(db, { type: 'all' })).toBe(2812);
-    expect(requests).toEqual([{ table: 'contacts', inValues: 0, head: true }]);
+    expect(requests).toEqual([
+      { table: 'contacts', inValues: 0, head: true },
+      { table: 'follow_up_opt_outs', inValues: 0, head: false },
+    ]);
+  });
+
+  it('leaves out customers who replied STOP, also when sending', async () => {
+    const all = contacts(4);
+    const { db } = cappedPostgrest({
+      contacts: all,
+      contact_tags: tagRows(all, 'tag-big', 't'),
+      follow_up_opt_outs: [{ contact_id: all[1].id }],
+    });
+    const audiences: AudienceConfig[] = [{ type: 'all' }, { type: 'tags', tagIds: ['tag-big'] }];
+    for (const audience of audiences) {
+      expect(await countAudience(db, audience)).toBe(3);
+      const sent = await resolveAudienceContacts(db, audience, noCsv);
+      expect(sent.map((c) => c.id)).toEqual([all[0].id, all[2].id, all[3].id]);
+    }
+    const csv = await resolveAudienceContacts(db, { type: 'csv', csvContacts: [{ phone: '+1' }] }, async () => all.slice(0, 2) as unknown as Contact[]);
+    expect(csv.map((c) => c.id)).toEqual([all[0].id]);
   });
 
   it('subtracts a large exclude list from "all"', async () => {

@@ -210,6 +210,9 @@ export const RATE_LIMITS = {
   /** Promise detection for Follow-ups, per account. Separate from the
    *  auto-reply bucket so neither feature starves the other. */
   aiFollowUpAccount: { limit: 30, windowMs: 60_000 },
+  /** Leads sent to one private link. Far above what a
+   *  seller receives, because JustDial may not send a refused lead again. */
+  leadCapture: { limit: 600, windowMs: 60_000 },
   whatsappAdmin: { limit: 30, windowMs: 60_000 },
   whatsappHealth: { limit: 30, windowMs: 60_000 },
   whatsappMedia: { limit: 240, windowMs: 60_000 },

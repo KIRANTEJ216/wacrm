@@ -1012,8 +1012,8 @@ async function processMessage(
     text: contentText,
   })
 
-  // Follow-ups run last so they can't delay anything above. Never throws,
-  // and does nothing until the account switches the feature on.
+  // Follow-ups run last so they can't delay anything above. Never throws.
+  // Records STOP always; the rest waits until the account switches it on.
   await handleInboundForFollowUps({
     accountId,
     contactId: contactRecord.id,

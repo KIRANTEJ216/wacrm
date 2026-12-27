@@ -18,6 +18,7 @@ import type {
   CreateDealStepConfig,
   AssignConversationStepConfig,
 } from '@/types'
+import { nextInRotation } from '@/lib/assignment/rotation'
 import { supabaseAdmin } from './admin-client'
 import { addContactTagIfAbsent } from '@/lib/contacts/tag-write'
 import { MAX_TAG_CHAIN_DEPTH, getTagChainDepth } from '@/lib/contacts/tag-chain'
@@ -905,15 +906,20 @@ async function runStep(step: AutomationStep, args: ExecuteArgs): Promise<string>
       if (!args.contactId) throw new Error(tErr('needsContact', { step: 'assign_conversation' }))
       let agentId = cfg.agent_id
       if (cfg.mode === 'round_robin') {
-        // Pick any member of the account. The existing implementation
-        // only ever returned the automation's author; preserving that
-        // shape until a real round-robin algorithm replaces it.
-        const { data: profiles } = await db
-          .from('profiles')
-          .select('user_id')
+        // A chat that already has someone stays with them; otherwise an
+        // automation that runs on every message would pass one customer
+        // around the whole team.
+        const { data: current, error } = await db
+          .from('conversations')
+          .select('assigned_agent_id')
           .eq('account_id', args.automation.account_id)
-          .limit(1)
-        agentId = profiles?.[0]?.user_id
+          .eq('contact_id', args.contactId)
+          .maybeSingle()
+        if (error) throw new Error(error.message)
+        if (current?.assigned_agent_id) return `already assigned to ${current.assigned_agent_id}`
+        agentId =
+          (await nextInRotation(db, args.automation.account_id, `automation:${args.automation.id}`)) ??
+          undefined
       }
       if (!agentId) return 'no agent resolved'
       await db

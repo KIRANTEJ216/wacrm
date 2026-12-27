@@ -128,7 +128,7 @@ app reads it from a header your proxy sets. Choose that header with
   back to public in the Supabase dashboard: anyone with a link could
   then read every customer attachment.
 - Nothing inside the container is scheduled. If you use automation
-  Wait steps, flows or Follow-ups, point an external scheduler at
+  Wait steps, flows, Follow-ups or Lead sources, point an external scheduler at
   `GET /api/automations/cron`, `GET /api/flows/cron` and
   `GET /api/follow-ups/cron` (every minute) on this deployment, sending
   the shared secret in the `x-cron-secret` header
