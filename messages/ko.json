@@ -19,6 +19,10 @@
   "Sidebar": {
     "title": "WhatsApp용 CRM 템플릿",
     "primaryNav": "기본 메뉴",
+    "groupWorkspace": "워크스페이스",
+    "groupSales": "영업",
+    "groupMarketing": "마케팅",
+    "groupAutomation": "AI 및 자동화",
     "dashboard": "대시보드",
     "inbox": "인박스",
     "notifications": "알림",

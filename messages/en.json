@@ -19,6 +19,10 @@
   "Sidebar": {
     "title": "FLA WhatsApp CRM",
     "primaryNav": "Primary",
+    "groupWorkspace": "Workspace",
+    "groupSales": "Sales",
+    "groupMarketing": "Marketing",
+    "groupAutomation": "AI and automation",
     "dashboard": "Dashboard",
     "inbox": "Inbox",
     "notifications": "Notifications",

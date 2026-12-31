@@ -19,6 +19,10 @@
   "Sidebar": {
     "title": "Modelo de CRM para WhatsApp",
     "primaryNav": "Principal",
+    "groupWorkspace": "Espaço de trabalho",
+    "groupSales": "Vendas",
+    "groupMarketing": "Marketing",
+    "groupAutomation": "IA e automação",
     "dashboard": "Painel",
     "inbox": "Caixa de entrada",
     "notifications": "Notificações",
