@@ -20,6 +20,34 @@ and polish.
 - Clearer page titles, panels, tables, dialogs and button hover states
   on every screen, in light and dark mode.
 
+## [Unreleased] — Quotations, payments, appointments and reports
+
+> **Migration required:** apply `093_scheduled_broadcasts.sql`,
+> `094_billing.sql`, `095_appointments.sql` and
+> `096_lead_source_report.sql` from `supabase/migrations/`, in that order
+> after 092, then restart the app. Scheduled broadcasts and all reminders
+> are sent by `GET /api/follow-ups/cron`, every minute; there is no new
+> job to set up. Payment links need `NEXT_PUBLIC_SITE_URL`.
+
+- New **Quotes and payments** page. Make a quotation from a deal or a
+  contact, send it as a PDF on WhatsApp, and turn it into an invoice, with
+  GST if you need it. PDFs print Latin letters and the rupee sign; Hindi
+  and other Indian scripts can't be printed yet.
+- **Ask for payment in the chat** with a Razorpay link or a UPI request.
+  Razorpay payments are marked paid on their own, and a teammate marks UPI
+  payments. Reminders are off until you switch them on, and stop when the
+  customer pays.
+- New **Appointments** page. Customers write "appointment", pick a service,
+  a day and a time in the chat, and can move or cancel the visit. Booking in
+  chat is off until you switch it on. Reminders go out before the visit.
+- **Broadcasts can be scheduled** for a date and time, then moved, sent now
+  or cancelled. One that is more than 6 hours late is not sent.
+- **Lead sources has a Report tab:** people, customers, won deals and open
+  deals for each source, and for each ad.
+- **Contacts and leads can be exported** to CSV by owners and admins.
+- Messages outside WhatsApp's 24-hour window use the approved template you
+  choose in each page's settings.
+
 ## [Unreleased] — Account security
 
 > **Migration required:** apply `supabase/migrations/092_account_security.sql`
