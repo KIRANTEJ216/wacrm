@@ -16,7 +16,11 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import { ArrowLeft, Send, Loader2, Users, Save } from 'lucide-react';
+import { ArrowLeft, CalendarClock, Send, Loader2, Users, Save } from 'lucide-react';
+import { format } from 'date-fns';
+import { toast } from 'sonner';
+import { parseScheduleTime } from '@/lib/whatsapp/broadcast-schedule-time';
+import { browserTimeZone } from '@/lib/automations/time-of-day';
 import { useLocale, useTranslations } from 'next-intl';
 
 interface Step4Props {
@@ -24,7 +28,8 @@ interface Step4Props {
   onNameChange: (name: string) => void;
   template: MessageTemplate;
   audience: AudienceConfig;
-  onSend: () => void;
+  /** With a time (ISO), the broadcast is scheduled instead of sent now. */
+  onSend: (scheduledAt?: string) => void;
   onSaveDraft?: () => void;
   onBack: () => void;
   isProcessing: boolean;
@@ -45,6 +50,26 @@ export function Step4ScheduleSend({
   const t = useTranslations('Broadcasts.wizard');
   const locale = useLocale();
   const [showConfirm, setShowConfirm] = useState(false);
+  const [later, setLater] = useState(false);
+  const [sendAt, setSendAt] = useState(() =>
+    format(Date.now() + 86_400_000, "yyyy-MM-dd'T'09:00"),
+  );
+
+  function confirm() {
+    if (!later) {
+      setShowConfirm(false);
+      onSend();
+      return;
+    }
+    // Read when pressed, because the time may have passed in the meantime.
+    const at = parseScheduleTime(sendAt);
+    if (!at) {
+      toast.error(t('scheduleSend.timeInvalid'));
+      return;
+    }
+    setShowConfirm(false);
+    onSend(at);
+  }
   const [estimatedReach, setEstimatedReach] = useState<number>(0);
   const [loadingReach, setLoadingReach] = useState(true);
 
@@ -133,13 +158,56 @@ export function Step4ScheduleSend({
         </div>
       </div>
 
+      {/* Now or later */}
+      <fieldset className="space-y-3" disabled={isProcessing}>
+        <legend className="mb-1.5 text-sm font-medium text-foreground">
+          {t('scheduleSend.when')}
+        </legend>
+        <div className="flex flex-wrap gap-2">
+          {[false, true].map((value) => (
+            <label
+              key={String(value)}
+              className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors has-focus-visible:ring-2 has-focus-visible:ring-ring ${
+                later === value
+                  ? 'border-primary bg-primary/5 font-medium text-foreground'
+                  : 'border-border text-muted-foreground hover:bg-muted'
+              }`}
+            >
+              <input
+                type="radio"
+                name="broadcast-when"
+                className="sr-only"
+                checked={later === value}
+                onChange={() => setLater(value)}
+              />
+              {value ? <CalendarClock className="h-4 w-4" /> : <Send className="h-4 w-4" />}
+              {t(value ? 'scheduleSend.later' : 'scheduleSend.now')}
+            </label>
+          ))}
+        </div>
+        {later && (
+          <div>
+            <Input
+              type="datetime-local"
+              aria-label={t('scheduleSend.sendAt')}
+              value={sendAt}
+              onChange={(e) => setSendAt(e.target.value)}
+              className="max-w-60 border-border bg-muted text-foreground"
+            />
+            <p className="mt-1.5 text-xs text-muted-foreground">
+              {t('scheduleSend.laterHint', { zone: browserTimeZone() })}
+            </p>
+          </div>
+        )}
+      </fieldset>
+
       {/* Processing overlay */}
       {isProcessing && (
         <div className="rounded-xl border border-primary/20 bg-primary/5 p-4">
           <div className="mb-2 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Loader2 className="h-4 w-4 animate-spin text-primary" />
-              <p className="text-sm font-medium text-foreground">{t('scheduleSend.sending')}</p>
+              <p className="text-sm font-medium text-foreground">{t(later ? 'scheduleSend.scheduling' : 'scheduleSend.sending')}</p>
             </div>
             <span className="text-xs font-medium text-primary">{progress}%</span>
           </div>
@@ -185,16 +253,22 @@ export function Step4ScheduleSend({
               />
             }
           >
-            <Send className="h-4 w-4" />
-            {t('scheduleSend.sendNow')}
+            {later ? <CalendarClock className="h-4 w-4" /> : <Send className="h-4 w-4" />}
+            {t(later ? 'scheduleSend.schedule' : 'scheduleSend.sendNow')}
           </DialogTrigger>
           <DialogContent className="border-border bg-popover sm:max-w-md">
             <DialogHeader>
-              <DialogTitle className="text-popover-foreground">{t('scheduleSend.confirmTitle')}</DialogTitle>
+              <DialogTitle className="text-popover-foreground">{t(later ? 'scheduleSend.scheduleTitle' : 'scheduleSend.confirmTitle')}</DialogTitle>
               <DialogDescription className="text-muted-foreground">
-                {t.rich('scheduleSend.confirmDesc', {
+                {t.rich(later ? 'scheduleSend.scheduleDesc' : 'scheduleSend.confirmDesc', {
                   count: estimatedReach,
                   template: template.name,
+                  ...(later && {
+                    when: new Date(sendAt).toLocaleString(locale, {
+                      dateStyle: 'full',
+                      timeStyle: 'short',
+                    }),
+                  }),
                   b: (chunks) => (
                     <span className="font-medium text-popover-foreground">{chunks}</span>
                   ),
@@ -210,14 +284,11 @@ export function Step4ScheduleSend({
                 {t('cancel')}
               </Button>
               <Button
-                onClick={() => {
-                  setShowConfirm(false);
-                  onSend();
-                }}
+                onClick={confirm}
                 className="bg-primary text-primary-foreground hover:bg-primary/90"
               >
-                <Send className="h-4 w-4" />
-                {t('scheduleSend.sendNow')}
+                {later ? <CalendarClock className="h-4 w-4" /> : <Send className="h-4 w-4" />}
+                {t(later ? 'scheduleSend.schedule' : 'scheduleSend.sendNow')}
               </Button>
             </DialogFooter>
           </DialogContent>

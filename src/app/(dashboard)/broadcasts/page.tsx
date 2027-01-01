@@ -17,7 +17,7 @@ import { Radio, Plus, Loader2 } from 'lucide-react';
 import { useCan } from '@/hooks/use-can';
 import { GatedButton } from '@/components/ui/gated-button';
 import { getBroadcastStatus } from '@/lib/broadcast-status';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 /**
  * Poll cadence while any broadcast is sending. Kept modest so we don't
@@ -60,6 +60,7 @@ function RateCell({
 export default function BroadcastsPage() {
   const router = useRouter();
   const t = useTranslations('Broadcasts.page');
+  const locale = useLocale();
   const tStatus = useTranslations('Broadcasts.status');
   const tGate = useTranslations('GatedButton');
   const canCreate = useCan('send-messages');
@@ -243,6 +244,16 @@ export default function BroadcastsPage() {
                   >
                     <TableCell className="font-medium text-foreground">
                       {broadcast.name}
+                      {broadcast.status === 'scheduled' && broadcast.scheduled_at && (
+                        <span className="mt-0.5 block text-xs font-normal text-muted-foreground">
+                          {t('scheduledFor', {
+                            when: new Date(broadcast.scheduled_at).toLocaleString(locale, {
+                              dateStyle: 'medium',
+                              timeStyle: 'short',
+                            }),
+                          })}
+                        </span>
+                      )}
                     </TableCell>
                     <TableCell className="hidden text-muted-foreground md:table-cell">
                       {broadcast.template_name}

@@ -204,7 +204,12 @@ export interface Conversation {
 // Notifications (migration 027)
 // ============================================================
 
-export type NotificationType = 'conversation_assigned' | 'follow_up_due';
+export type NotificationType = 
+  | 'conversation_assigned'
+  | 'follow_up_due'
+  | 'payment_received'
+  | 'appointment_booked'
+  | 'appointment_cancelled';
 
 export interface Notification {
   id: string;
@@ -425,7 +430,8 @@ export interface Broadcast {
   template_language: string;
   template_variables?: Record<string, unknown>;
   audience_filter?: Record<string, unknown>;
-  scheduled_at?: string;
+  scheduled_at?: string | null;
+  header_media_url?: string | null;
   status: BroadcastStatus;
   total_recipients: number;
   sent_count: number;

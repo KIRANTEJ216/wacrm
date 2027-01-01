@@ -39,6 +39,7 @@ import {
   Search,
   Plus,
   Upload,
+  Download,
   MoreHorizontal,
   Pencil,
   Trash2,
@@ -63,6 +64,8 @@ import {
   contactSearchFilter,
   contactSearchPattern,
 } from '@/lib/contacts/search-filter';
+import { contactExportRows } from '@/lib/contacts/export-contacts';
+import { downloadCsv } from '@/lib/export/csv';
 import { pageAfterRangeError, pageAfterShrink } from '@/lib/contacts/page-bounds';
 
 const PAGE_SIZE = 25;
@@ -99,6 +102,7 @@ export default function ContactsPage() {
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<Contact | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [exporting, setExporting] = useState(false);
 
   // Bulk selection (page-scoped — only the loaded rows are selectable)
   const [selected, setSelected] = useState<Set<string>>(new Set());
@@ -340,6 +344,24 @@ export default function ContactsPage() {
     setBulkDeleteOpen(false);
   }
 
+  /** Exports everything the current filters match, not only this page. */
+  async function handleExport() {
+    setExporting(true);
+    try {
+      const rows = await contactExportRows(supabase, {
+        search,
+        tagIds: selectedTagIds,
+        countryCode,
+      });
+      downloadCsv('contacts', rows);
+      toast.success(t('toastExported', { count: rows.length - 1 }));
+    } catch {
+      toast.error(t('toastExportFailed'));
+    } finally {
+      setExporting(false);
+    }
+  }
+
   const totalPages = Math.ceil(totalCount / PAGE_SIZE);
   const hasNext = page < totalPages - 1;
   const hasPrev = page > 0;
@@ -385,6 +407,21 @@ export default function ContactsPage() {
             >
               <SlidersHorizontal className="size-4" />
               {t('customFieldsBtn')}
+            </Button>
+          )}
+          {canEditSettings && (
+            <Button
+              variant="outline"
+              onClick={() => void handleExport()}
+              disabled={exporting || totalCount === 0}
+              className="border-border text-muted-foreground hover:bg-muted"
+            >
+              {exporting ? (
+                <Loader2 className="size-4 animate-spin" />
+              ) : (
+                <Download className="size-4" />
+              )}
+              {t('exportBtn')}
             </Button>
           )}
           <GatedButton

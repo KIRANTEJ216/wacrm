@@ -1,6 +1,12 @@
 import type { Notification } from '@/types';
 import type { Translate } from '@/lib/i18n/translate';
 
+const EVENT_KEYS: Partial<Record<Notification['type'], string>> = {
+  payment_received: 'payment',
+  appointment_booked: 'appointment',
+  appointment_cancelled: 'appointmentCancelled',
+};
+
 /** Localize system notifications without rewriting stored text or personal names. */
 export function notificationText(
   notification: Pick<Notification, 'type' | 'title' | 'body'>,
@@ -14,6 +20,17 @@ export function notificationText(
       body: notification.body
         ? t('followUpBodyTopic', { contact, topic: notification.body })
         : t('followUpBody', { contact }),
+    };
+  }
+  const key = EVENT_KEYS[notification.type];
+  if (key) {
+    return {
+      title: t(`${key}Title`),
+      // The amount, or the service and time.
+      body: t(`${key}Body`, {
+        contact: names.contact || t('unknownContact'),
+        detail: notification.body ?? '',
+      }),
     };
   }
   if (notification.type !== 'conversation_assigned') {

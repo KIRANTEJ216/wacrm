@@ -28,6 +28,7 @@ import { readCappedBody } from '@/lib/whatsapp/webhook-body'
 import { resumeAwaitingReply, runAutomationsForTrigger } from '@/lib/automations/engine'
 import { dispatchInboundToFlows } from '@/lib/flows/engine'
 import { dispatchInboundToAiReply } from '@/lib/ai/auto-reply'
+import { dispatchAppointmentTap, dispatchTextToAppointments } from '@/lib/appointments/chat'
 import { dispatchCatalogTap, dispatchTextToCatalog } from '@/lib/catalog/auto-reply'
 import { dispatchWebhookEvent } from '@/lib/webhooks/deliver'
 import { handleInboundForFollowUps } from '@/lib/follow-ups/inbound'
@@ -860,7 +861,7 @@ async function processMessage(
   // basically for free (one indexed SELECT for the active run).
   // ============================================================
   //
-  // A tap on the catalog menu goes to the catalog first. Its ids are
+  // A tap on the catalog or booking menu goes there first. Their ids are
   // reserved, so no Flow could use the reply, and an active run would
   // answer it with a "please choose an option" re-prompt.
   const catalogRecipient = {
@@ -869,11 +870,10 @@ async function processMessage(
     contactId: contactRecord.id,
     conversationId: conversation.id,
   }
-  const catalogTapConsumed = await dispatchCatalogTap({
-    ...catalogRecipient,
-    replyId: interactiveReplyId,
-  })
-  const flowConsumed = catalogTapConsumed || (await dispatchInboundToFlows({
+  const botTap = { ...catalogRecipient, replyId: interactiveReplyId }
+  const tapConsumed =
+    (await dispatchCatalogTap(botTap)) || (await dispatchAppointmentTap(botTap))
+  const flowConsumed = tapConsumed || (await dispatchInboundToFlows({
     accountId,
     userId: configOwnerUserId,
     contactId: contactRecord.id,
@@ -975,8 +975,13 @@ async function processMessage(
   // Services / products menu. After the automations, so it can tell that
   // one of them has already answered; before the AI, so only one of the
   // two replies.
-  const catalogConsumed =
+  // A request to book comes first: it is the more exact match.
+  const appointmentConsumed =
     !contentConsumed && !interactiveReplyId
+      ? await dispatchTextToAppointments({ ...catalogRecipient, text: inboundText, receivedAt })
+      : false
+  const catalogConsumed =
+    !contentConsumed && !appointmentConsumed && !interactiveReplyId
       ? await dispatchTextToCatalog({
           ...catalogRecipient,
           text: inboundText,
@@ -990,7 +995,7 @@ async function processMessage(
   // the account has enabled it. Awaited inside `after()` (same reason as
   // the webhook dispatch below); `dispatchInboundToAiReply` owns its
   // eligibility gates + try/catch and never throws.
-  if (!contentConsumed && !catalogConsumed && !interactiveReplyId && inboundText.trim()) {
+  if (!contentConsumed && !appointmentConsumed && !catalogConsumed && !interactiveReplyId && inboundText.trim()) {
     await dispatchInboundToAiReply({
       accountId,
       conversationId: conversation.id,

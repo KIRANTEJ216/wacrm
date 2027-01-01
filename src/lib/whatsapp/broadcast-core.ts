@@ -71,6 +71,8 @@ export interface BroadcastPlan {
   phoneNumberId: string;
   accessToken: string;
   templateRow: MessageTemplate | null;
+  /** The header image, video or file chosen for this broadcast. */
+  headerMediaUrl?: string | null;
   planned: PlannedRecipient[];
   /** Phones rejected up front (invalid E.164) — counted as failed. */
   rejected: number;
@@ -270,10 +272,13 @@ export async function createBroadcast(
  */
 export async function deliverBroadcast(
   db: SupabaseClient,
-  plan: BroadcastPlan
+  plan: BroadcastPlan,
+  /** Stop here (epoch ms) and leave the rest 'pending' for another pass. */
+  deadline = Infinity
 ): Promise<void> {
   let optedOut = new Set<string>();
   for (const [index, recipient] of plan.planned.entries()) {
+    if (Date.now() >= deadline) break;
     // Looked up as the send goes along, so a STOP that arrives
     // mid-campaign still counts.
     if (index % OPT_OUT_BATCH === 0) {
@@ -306,6 +311,9 @@ export async function deliverBroadcast(
           language: plan.templateLanguage,
           template: plan.templateRow ?? undefined,
           params: recipient.params,
+          ...(plan.headerMediaUrl
+            ? { messageParams: { headerMediaUrl: plan.headerMediaUrl } }
+            : {}),
         });
         sentMessageId = result.messageId;
         lastError = null;

@@ -640,6 +640,7 @@ export async function sendTemplateMessage(
       headerText: messageParams?.headerText,
       headerMediaUrl: await resolveTemplateHeaderLink(template, messageParams, accountId),
       headerMediaId: messageParams?.headerMediaId,
+      headerFileName: messageParams?.headerFileName,
       buttonParams: messageParams?.buttonParams,
     })
     if (components.length > 0) {
@@ -1062,6 +1063,34 @@ export async function sendInteractiveButtons(
     type: 'interactive',
     payload: interactive,
     contextMessageId,
+  })
+}
+
+export interface SendCtaUrlArgs {
+  phoneNumberId: string
+  accessToken: string
+  to: string
+  bodyText: string
+  /** ≤ 20 chars. */
+  buttonText: string
+  /** Opens in the customer's browser. */
+  url: string
+}
+
+/** Send a message with one button that opens a web address. */
+export async function sendCtaUrl(args: SendCtaUrlArgs): Promise<MetaSendResult> {
+  const { phoneNumberId, accessToken, to, bodyText, buttonText, url } = args
+  validateInteractiveBody(bodyText)
+  return postMessage({
+    phoneNumberId,
+    accessToken,
+    to,
+    type: 'interactive',
+    payload: {
+      type: 'cta_url',
+      body: { text: bodyText },
+      action: { name: 'cta_url', parameters: { display_text: buttonText, url } },
+    },
   })
 }
 

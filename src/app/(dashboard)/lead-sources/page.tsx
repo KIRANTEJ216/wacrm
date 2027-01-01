@@ -4,14 +4,18 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { format } from "date-fns";
-import { Inbox, Loader2 } from "lucide-react";
+import { Download, Inbox, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { messageOf, request } from "@/components/lead-sources/request";
+import { SourceReport } from "@/components/lead-sources/source-report";
 import { SourceCard } from "@/components/lead-sources/source-card";
 import { Button } from "@/components/ui/button";
 import { useCan } from "@/hooks/use-can";
 import { getDateLocale } from "@/i18n/date-locale";
+import { downloadCsv } from "@/lib/export/csv";
+import { leadExportRows } from "@/lib/leads/export-leads";
+import { createClient } from "@/lib/supabase/client";
 import { INDIAMART_TYPES, LEAD_KIND_NAMES, LEAD_KINDS, type Lead, type LeadSourceView } from "@/lib/leads/types";
 import { cn } from "@/lib/utils";
 
@@ -21,8 +25,8 @@ interface PageData {
   recent: Lead[];
 }
 
-type Tab = "open" | "recent";
-const TABS: Tab[] = ["open", "recent"];
+type Tab = "open" | "recent" | "report";
+const TABS: Tab[] = ["open", "recent", "report"];
 const REFRESH_MS = 60_000;
 
 export default function LeadSourcesPage() {
@@ -35,6 +39,7 @@ export default function LeadSourcesPage() {
   const [failed, setFailed] = useState(false);
   const [tab, setTab] = useState<Tab>("open");
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [exporting, setExporting] = useState(false);
 
   const load = useCallback(async () => {
     try {
@@ -63,6 +68,18 @@ export default function LeadSourcesPage() {
     setBusyId(null);
   }
 
+  async function exportLeads() {
+    setExporting(true);
+    try {
+      const rows = await leadExportRows(createClient());
+      downloadCsv("leads", rows);
+      toast.success(t("exported", { count: rows.length - 1 }));
+    } catch {
+      toast.error(t("exportFailed"));
+    }
+    setExporting(false);
+  }
+
   if (!data) {
     return (
       <div className="flex h-64 flex-col items-center justify-center gap-3">
@@ -80,10 +97,18 @@ export default function LeadSourcesPage() {
     );
   }
 
-  const rows = data[tab];
+  const rows = tab === "report" ? [] : data[tab];
   return (
     <div className="space-y-6">
-      <p className="max-w-xl text-sm text-muted-foreground">{t("subtitle")}</p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <p className="max-w-xl text-sm text-muted-foreground">{t("subtitle")}</p>
+        {canEdit && data.recent.length > 0 && (
+          <Button variant="outline" disabled={exporting} onClick={() => void exportLeads()}>
+            {exporting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
+            {t("export")}
+          </Button>
+        )}
+      </div>
 
       <div className="grid grid-cols-1 items-start gap-3 lg:grid-cols-2">
         {LEAD_KINDS.map((kind) => (
@@ -118,7 +143,9 @@ export default function LeadSourcesPage() {
         ))}
       </div>
 
-      {rows.length === 0 ? (
+      {tab === "report" ? (
+        <SourceReport />
+      ) : rows.length === 0 ? (
         <div className="flex h-40 flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border px-4 text-center">
           <Inbox className="h-6 w-6 text-primary" />
           <p className="text-sm text-muted-foreground">{t(`empty.${tab}`)}</p>
