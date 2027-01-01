@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { notificationsAccountFilter } from "@/lib/notifications/unread-count";
 import type { Notification } from "@/types";
-import { Bell, CalendarCheck, CalendarClock, CheckCheck, IndianRupee, Loader2, UserPlus } from "lucide-react";
+import { Bell, CalendarCheck, CalendarClock, CalendarX, CheckCheck, IndianRupee, Loader2, UserPlus } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -21,6 +21,7 @@ const TYPE_ICON: Record<Notification["type"], typeof Bell> = {
   follow_up_due: CalendarClock,
   payment_received: IndianRupee,
   appointment_booked: CalendarCheck,
+  appointment_cancelled: CalendarX,
 };
 
 export default function NotificationsPage() {

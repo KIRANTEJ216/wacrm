@@ -10,6 +10,7 @@ vi.mock('@/lib/billing/payments', () => ({
   checkPendingPayments: vi.fn(async () => 5),
   sendPaymentReminders: vi.fn(async () => 6),
 }))
+vi.mock('@/lib/appointments/book', () => ({ sendAppointmentReminders: vi.fn(async () => 7) }))
 const rpc = vi.hoisted(() => vi.fn(async () => ({ data: 2, error: null })))
 vi.mock('@/lib/automations/admin-client', () => ({ supabaseAdmin: () => ({ rpc }) }))
 
@@ -43,6 +44,7 @@ it('runs every job', async () => {
     broadcasts: 4,
     payments: 5,
     paymentReminders: 6,
+    appointments: 7,
   })
 })
 

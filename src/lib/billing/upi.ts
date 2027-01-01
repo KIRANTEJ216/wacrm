@@ -10,6 +10,9 @@ export function upiLink(payment: Pick<PaymentRequest, 'upi_id' | 'payee_name' | 
     // UPI notes are short and allow few signs.
     tn: payment.description.replace(/[^A-Za-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 50),
   }
-  const query = Object.entries(fields).filter(([, v]) => v).map(([k, v]) => `${k}=${encodeURIComponent(v)}`)
+  const query = Object.entries(fields).filter(([, v]) => v).map(
+    // The ID is checked when it is saved, and some apps refuse %40 in it.
+    ([k, v]) => `${k}=${k === 'pa' ? v : encodeURIComponent(v)}`,
+  )
   return `upi://pay?${query.join('&')}`
 }

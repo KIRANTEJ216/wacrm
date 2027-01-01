@@ -1,6 +1,7 @@
 import { timingSafeEqual } from 'node:crypto'
 import { NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/automations/admin-client'
+import { sendAppointmentReminders } from '@/lib/appointments/book'
 import { checkPendingPayments, sendPaymentReminders } from '@/lib/billing/payments'
 import { dispatchDueFollowUps, sendDueReports } from '@/lib/follow-ups/dispatch'
 import { processUnfinishedLeads } from '@/lib/leads/process'
@@ -15,8 +16,8 @@ function authorized(request: Request, expected: string): boolean {
 }
 
 /**
- * Sends due follow-ups, owner reports, scheduled broadcasts and payment
- * reminders, looks for payments, reminds salespeople, and finishes leads that
+ * Sends due follow-ups, owner reports, scheduled broadcasts, payment and
+ * appointment reminders, looks for payments, reminds salespeople, and finishes leads that
  * were interrupted. Call it every minute with the same `x-cron-secret` as the
  * automations cron.
  */
@@ -28,17 +29,18 @@ export async function GET(request: Request) {
   }
 
   // Independent jobs: one failing must not stop the others.
-  const [messages, reports, leads, broadcasts, payments, paymentReminders] = await Promise.allSettled([
+  const [messages, reports, leads, broadcasts, payments, paymentReminders, appointments] = await Promise.allSettled([
     dispatchDueFollowUps(),
     sendDueReports(),
     processUnfinishedLeads(),
     sendScheduledBroadcasts(),
     checkPendingPayments(),
     sendPaymentReminders(),
+    sendAppointmentReminders(),
   ])
   const reminders = await supabaseAdmin().rpc('remind_due_follow_ups')
 
-  const errors = [messages, reports, leads, broadcasts, payments, paymentReminders].flatMap((r) => (r.status === 'rejected' ? [String(r.reason)] : []))
+  const errors = [messages, reports, leads, broadcasts, payments, paymentReminders, appointments].flatMap((r) => (r.status === 'rejected' ? [String(r.reason)] : []))
   if (reminders.error) errors.push(reminders.error.message)
   if (errors.length > 0) console.error('[follow-ups] cron errors:', errors)
 
@@ -51,6 +53,7 @@ export async function GET(request: Request) {
       broadcasts: broadcasts.status === 'fulfilled' ? broadcasts.value : 0,
       payments: payments.status === 'fulfilled' ? payments.value : 0,
       paymentReminders: paymentReminders.status === 'fulfilled' ? paymentReminders.value : 0,
+      appointments: appointments.status === 'fulfilled' ? appointments.value : 0,
       ...(errors.length > 0 ? { errors } : {}),
     },
     { status: errors.length > 0 ? 500 : 200 },
