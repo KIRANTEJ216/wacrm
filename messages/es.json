@@ -620,7 +620,10 @@
       "toastBulkDeleted": "{count} contactos eliminados",
       "filterByTag": "Filtrar por {name}",
       "removeTagFilter": "Quitar el filtro {name}",
-      "selectContact": "Seleccionar {name}"
+      "selectContact": "Seleccionar {name}",
+      "exportBtn": "Exportar",
+      "toastExported": "{count, plural, one {# contacto exportado} other {# contactos exportados}}",
+      "toastExportFailed": "No se pudieron exportar los contactos. Inténtalo de nuevo."
     },
     "form": {
       "addTitle": "Agregar contacto",
@@ -3409,6 +3412,9 @@
       "linkFirst": "Crea primero el enlace privado.",
       "phoneInvalid": "Escribe un número de móvil con su código de país, como +919876543210.",
       "changed": "Este lead ha cambiado. Actualiza e inténtalo de nuevo."
-    }
+    },
+    "export": "Exportar leads",
+    "exported": "{count, plural, one {# lead exportado} other {# leads exportados}}",
+    "exportFailed": "No se pudieron exportar los leads. Inténtalo de nuevo."
   }
 }

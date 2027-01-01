@@ -620,7 +620,10 @@
       "toastBulkDeleted": "{count} contacts deleted",
       "filterByTag": "Filter by {name}",
       "removeTagFilter": "Remove {name} filter",
-      "selectContact": "Select {name}"
+      "selectContact": "Select {name}",
+      "exportBtn": "Export",
+      "toastExported": "{count, plural, one {# contact exported} other {# contacts exported}}",
+      "toastExportFailed": "The contacts could not be exported. Try again."
     },
     "form": {
       "addTitle": "Add Contact",
@@ -3409,6 +3412,9 @@
       "linkFirst": "Create the private link first.",
       "phoneInvalid": "Enter a mobile number with its country code, such as +919876543210.",
       "changed": "This lead has changed. Refresh and try again."
-    }
+    },
+    "export": "Export leads",
+    "exported": "{count, plural, one {# lead exported} other {# leads exported}}",
+    "exportFailed": "The leads could not be exported. Try again."
   }
 }
