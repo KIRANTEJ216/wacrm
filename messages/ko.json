@@ -3372,7 +3372,8 @@
     },
     "tabs": {
       "open": "확인 필요",
-      "recent": "최근 리드"
+      "recent": "최근 리드",
+      "report": "보고서"
     },
     "empty": {
       "open": "지금 확인할 리드가 없습니다.",
@@ -3457,7 +3458,37 @@
     },
     "export": "리드 내보내기",
     "exported": "리드 {count}개를 내보냈습니다",
-    "exportFailed": "리드를 내보내지 못했습니다. 다시 시도하세요."
+    "exportFailed": "리드를 내보내지 못했습니다. 다시 시도하세요.",
+    "report": {
+      "intro": "어떤 경로가 문의뿐 아니라 실제 고객을 데려오는지 확인하세요.",
+      "period": "기간",
+      "periods": {
+        "30": "최근 30일",
+        "90": "최근 90일",
+        "365": "최근 12개월",
+        "all": "전체 기간"
+      },
+      "columns": {
+        "source": "경로",
+        "people": "사람",
+        "customers": "고객",
+        "rate": "고객 전환율",
+        "won": "성사된 거래",
+        "open": "진행 중 거래"
+      },
+      "sources": {
+        "indiamart": "IndiaMART",
+        "justdial": "JustDial",
+        "ad": "Facebook 및 Instagram 광고",
+        "whatsapp": "WhatsApp으로 직접 문의",
+        "added": "가져오기 또는 팀 추가"
+      },
+      "unnamedAd": "제목 없는 광고",
+      "note": "성사된 거래나 결제가 있는 사람을 고객으로 셉니다. 각 사람은 CRM이 처음 확인한 경로에 한 번만 집계됩니다.",
+      "failed": "보고서를 불러올 수 없습니다",
+      "retry": "다시 시도",
+      "empty": "이 기간에 추가된 연락처가 없습니다."
+    }
   },
   "ContactPicker": {
     "label": "고객",

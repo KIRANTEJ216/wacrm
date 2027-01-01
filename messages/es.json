@@ -3372,7 +3372,8 @@
     },
     "tabs": {
       "open": "Te necesitan",
-      "recent": "Leads recientes"
+      "recent": "Leads recientes",
+      "report": "Informe"
     },
     "empty": {
       "open": "Nada te necesita ahora mismo.",
@@ -3457,7 +3458,37 @@
     },
     "export": "Exportar leads",
     "exported": "{count, plural, one {# lead exportado} other {# leads exportados}}",
-    "exportFailed": "No se pudieron exportar los leads. Inténtalo de nuevo."
+    "exportFailed": "No se pudieron exportar los leads. Inténtalo de nuevo.",
+    "report": {
+      "intro": "Mira qué fuente trae clientes, no solo consultas.",
+      "period": "Periodo",
+      "periods": {
+        "30": "Últimos 30 días",
+        "90": "Últimos 90 días",
+        "365": "Últimos 12 meses",
+        "all": "Todo el tiempo"
+      },
+      "columns": {
+        "source": "Fuente",
+        "people": "Personas",
+        "customers": "Clientes",
+        "rate": "Se hicieron clientes",
+        "won": "Negocios ganados",
+        "open": "Negocios abiertos"
+      },
+      "sources": {
+        "indiamart": "IndiaMART",
+        "justdial": "JustDial",
+        "ad": "Anuncios de Facebook e Instagram",
+        "whatsapp": "Escribieron por WhatsApp",
+        "added": "Importados o añadidos por tu equipo"
+      },
+      "unnamedAd": "Anuncio sin título",
+      "note": "Un cliente tiene un negocio ganado o un pago recibido. Cada persona cuenta una vez, en la primera fuente que vio el CRM.",
+      "failed": "No se pudo cargar el informe",
+      "retry": "Reintentar",
+      "empty": "No se añadieron contactos en este periodo."
+    }
   },
   "ContactPicker": {
     "label": "Cliente",

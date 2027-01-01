@@ -8,6 +8,7 @@ import { Download, Inbox, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { messageOf, request } from "@/components/lead-sources/request";
+import { SourceReport } from "@/components/lead-sources/source-report";
 import { SourceCard } from "@/components/lead-sources/source-card";
 import { Button } from "@/components/ui/button";
 import { useCan } from "@/hooks/use-can";
@@ -24,8 +25,8 @@ interface PageData {
   recent: Lead[];
 }
 
-type Tab = "open" | "recent";
-const TABS: Tab[] = ["open", "recent"];
+type Tab = "open" | "recent" | "report";
+const TABS: Tab[] = ["open", "recent", "report"];
 const REFRESH_MS = 60_000;
 
 export default function LeadSourcesPage() {
@@ -96,7 +97,7 @@ export default function LeadSourcesPage() {
     );
   }
 
-  const rows = data[tab];
+  const rows = tab === "report" ? [] : data[tab];
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -142,7 +143,9 @@ export default function LeadSourcesPage() {
         ))}
       </div>
 
-      {rows.length === 0 ? (
+      {tab === "report" ? (
+        <SourceReport />
+      ) : rows.length === 0 ? (
         <div className="flex h-40 flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border px-4 text-center">
           <Inbox className="h-6 w-6 text-primary" />
           <p className="text-sm text-muted-foreground">{t(`empty.${tab}`)}</p>

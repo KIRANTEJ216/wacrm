@@ -3372,7 +3372,8 @@
     },
     "tabs": {
       "open": "Precisam de você",
-      "recent": "Leads recentes"
+      "recent": "Leads recentes",
+      "report": "Relatório"
     },
     "empty": {
       "open": "Nada precisa de você agora.",
@@ -3457,7 +3458,37 @@
     },
     "export": "Exportar leads",
     "exported": "{count, plural, one {# lead exportado} other {# leads exportados}}",
-    "exportFailed": "Não foi possível exportar os leads. Tente novamente."
+    "exportFailed": "Não foi possível exportar os leads. Tente novamente.",
+    "report": {
+      "intro": "Veja qual origem traz clientes, e não só consultas.",
+      "period": "Período",
+      "periods": {
+        "30": "Últimos 30 dias",
+        "90": "Últimos 90 dias",
+        "365": "Últimos 12 meses",
+        "all": "Todo o período"
+      },
+      "columns": {
+        "source": "Origem",
+        "people": "Pessoas",
+        "customers": "Clientes",
+        "rate": "Viraram clientes",
+        "won": "Negócios ganhos",
+        "open": "Negócios abertos"
+      },
+      "sources": {
+        "indiamart": "IndiaMART",
+        "justdial": "JustDial",
+        "ad": "Anúncios do Facebook e Instagram",
+        "whatsapp": "Escreveram no WhatsApp",
+        "added": "Importados ou adicionados pela equipe"
+      },
+      "unnamedAd": "Anúncio sem título",
+      "note": "Um cliente tem um negócio ganho ou um pagamento recebido. Cada pessoa conta uma vez, na primeira origem vista pelo CRM.",
+      "failed": "Não foi possível carregar o relatório",
+      "retry": "Tentar de novo",
+      "empty": "Nenhum contato foi adicionado neste período."
+    }
   },
   "ContactPicker": {
     "label": "Cliente",
