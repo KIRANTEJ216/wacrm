@@ -944,7 +944,8 @@
       },
       "errorLoad": "Error al cargar las difusiones",
       "broadcastInProgress": "Difusión en curso",
-      "retry": "Reintentar"
+      "retry": "Reintentar",
+      "scheduledFor": "Sale el {when}"
     },
     "status": {
       "draft": "Borrador",
@@ -1006,7 +1007,23 @@
       "toastResumeStartedCapped": "Enviando a {count} destinatarios en segundo plano. Otros {remaining} necesitarán otra ejecución.",
       "toastResumeFailed": "No se pudo reanudar: {error}",
       "unknownError": "Error desconocido",
-      "unknownContact": "Desconocido"
+      "unknownContact": "Desconocido",
+      "schedule": {
+        "goesOut": "Sale el {when}",
+        "notScheduled": "Sin programar",
+        "recipients": "{count, plural, one {# persona} other {# personas}} en la lista. Horas en {zone}.",
+        "overdue": "Esto ya debería haber salido. La tarea que envía las difusiones programadas no está en marcha; pide a quien gestiona tu servidor que llame a /api/follow-ups/cron cada minuto.",
+        "newTime": "Nueva fecha y hora",
+        "changeTime": "Cambiar hora",
+        "schedule": "Programar",
+        "sendNow": "Enviar ahora",
+        "cancel": "Cancelar programación",
+        "saved": "Programación guardada",
+        "sendingSoon": "El envío empieza en menos de un minuto",
+        "cancelled": "Programación cancelada. Vuelve a ser un borrador.",
+        "tooLate": "No se pudo hacer. Puede que la difusión ya haya empezado.",
+        "timeInvalid": "Elige una hora entre 5 minutos y 180 días a partir de ahora."
+      }
     },
     "new": {
       "title": "Nueva difusión",
@@ -1024,7 +1041,8 @@
       "toastDraftSaved": "Borrador guardado",
       "broadcastFailed": "Falló la difusión",
       "toastSendTakenOver": "Otro envío tomó el control de esta difusión, así que esta pestaña dejó de enviar. Abre la difusión para seguir su progreso.",
-      "toastSendInterrupted": "El envío se detuvo porque se perdió la conexión con el servidor. Abre la difusión y usa Reanudar envío para enviar a los destinatarios restantes. El botón aparece en un máximo de 5 minutos."
+      "toastSendInterrupted": "El envío se detuvo porque se perdió la conexión con el servidor. Abre la difusión y usa Reanudar envío para enviar a los destinatarios restantes. El botón aparece en un máximo de 5 minutos.",
+      "toastScheduled": "Difusión programada"
     },
     "wizard": {
       "next": "Siguiente",
@@ -1139,7 +1157,17 @@
         "estimatedReach": "Alcance estimado",
         "language": "Idioma",
         "confirmTitle": "Confirmar difusión",
-        "confirmDesc": "Estás a punto de enviar esta difusión a <b>{count, number}</b> {count, plural, =1 {contacto} other {contactos}} con la plantilla <b>{template}</b>. Esta acción no se puede deshacer."
+        "confirmDesc": "Estás a punto de enviar esta difusión a <b>{count, number}</b> {count, plural, =1 {contacto} other {contactos}} con la plantilla <b>{template}</b>. Esta acción no se puede deshacer.",
+        "when": "¿Cuándo debe salir?",
+        "now": "Ahora",
+        "later": "En una fecha y hora",
+        "sendAt": "Fecha y hora",
+        "laterHint": "Tu zona horaria: {zone}. La lista de personas queda fija ahora; quien responda STOP antes queda fuera.",
+        "timeInvalid": "Elige una hora entre 5 minutos y 180 días a partir de ahora.",
+        "schedule": "Programar difusión",
+        "scheduling": "Guardando la programación...",
+        "scheduleTitle": "¿Programar esta difusión?",
+        "scheduleDesc": "Se enviará a <b>{count, number}</b> {count, plural, =1 {contacto} other {contactos}} con la plantilla <b>{template}</b> el <b>{when}</b>. Puedes cambiarla o cancelarla hasta entonces."
       }
     },
     "sending": {
@@ -1154,7 +1182,8 @@
       "fetchRecipientsFailed": "No se pudieron obtener los destinatarios de la difusión",
       "apiRequestFailed": "Falló la solicitud a la API de difusión",
       "noPhoneOnContact": "El contacto no tiene número de teléfono",
-      "unknownError": "Error desconocido"
+      "unknownError": "Error desconocido",
+      "scheduleFailed": "La difusión se guardó como borrador, pero no se programó: {error}"
     }
   },
   "Catalog": {

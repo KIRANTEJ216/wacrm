@@ -944,7 +944,8 @@
       },
       "errorLoad": "Failed to load broadcasts",
       "broadcastInProgress": "Broadcast in progress",
-      "retry": "Retry"
+      "retry": "Retry",
+      "scheduledFor": "Goes out {when}"
     },
     "status": {
       "draft": "Draft",
@@ -1006,7 +1007,23 @@
       "toastResumeStartedCapped": "Sending {count} recipients in the background. {remaining} more will need another run.",
       "toastResumeFailed": "Could not resume: {error}",
       "unknownError": "Unknown error",
-      "unknownContact": "Unknown"
+      "unknownContact": "Unknown",
+      "schedule": {
+        "goesOut": "Goes out {when}",
+        "notScheduled": "Not scheduled",
+        "recipients": "{count, plural, one {# person} other {# people}} on the list. Times are in {zone}.",
+        "overdue": "This should have gone out already. The background job that sends scheduled broadcasts is not running; ask whoever runs your server to call /api/follow-ups/cron every minute.",
+        "newTime": "New date and time",
+        "changeTime": "Change time",
+        "schedule": "Schedule",
+        "sendNow": "Send now",
+        "cancel": "Cancel schedule",
+        "saved": "Schedule saved",
+        "sendingSoon": "Sending starts within a minute",
+        "cancelled": "Schedule cancelled. It is a draft again.",
+        "tooLate": "That did not work. The broadcast may have started already.",
+        "timeInvalid": "Choose a time from 5 minutes to 180 days from now."
+      }
     },
     "new": {
       "title": "New Broadcast",
@@ -1024,7 +1041,8 @@
       "toastDraftSaved": "Draft saved",
       "broadcastFailed": "Broadcast failed",
       "toastSendTakenOver": "Another delivery took over this broadcast, so this tab stopped sending. Open the broadcast to follow its progress.",
-      "toastSendInterrupted": "Sending stopped because the connection to the server dropped. Open the broadcast and select Resume sending to reach the remaining recipients. The button appears within 5 minutes."
+      "toastSendInterrupted": "Sending stopped because the connection to the server dropped. Open the broadcast and select Resume sending to reach the remaining recipients. The button appears within 5 minutes.",
+      "toastScheduled": "Broadcast scheduled"
     },
     "wizard": {
       "next": "Next",
@@ -1139,7 +1157,17 @@
         "estimatedReach": "Estimated Reach",
         "language": "Language",
         "confirmTitle": "Confirm Broadcast",
-        "confirmDesc": "You are about to send this broadcast to <b>{count, number}</b> {count, plural, =1 {contact} other {contacts}} using the <b>{template}</b> template. This action cannot be undone."
+        "confirmDesc": "You are about to send this broadcast to <b>{count, number}</b> {count, plural, =1 {contact} other {contacts}} using the <b>{template}</b> template. This action cannot be undone.",
+        "when": "When should it go out?",
+        "now": "Now",
+        "later": "At a date and time",
+        "sendAt": "Date and time",
+        "laterHint": "Your time zone: {zone}. The list of people is fixed now; anyone who replies STOP before then is left out.",
+        "timeInvalid": "Choose a time from 5 minutes to 180 days from now.",
+        "schedule": "Schedule broadcast",
+        "scheduling": "Saving the schedule...",
+        "scheduleTitle": "Schedule this broadcast?",
+        "scheduleDesc": "It goes to <b>{count, number}</b> {count, plural, =1 {contact} other {contacts}} with the <b>{template}</b> template on <b>{when}</b>. You can change or cancel it until then."
       }
     },
     "sending": {
@@ -1154,7 +1182,8 @@
       "fetchRecipientsFailed": "Failed to fetch broadcast recipients",
       "apiRequestFailed": "Broadcast API request failed",
       "noPhoneOnContact": "No phone number on contact",
-      "unknownError": "Unknown error"
+      "unknownError": "Unknown error",
+      "scheduleFailed": "The broadcast was saved as a draft but not scheduled: {error}"
     }
   },
   "Catalog": {

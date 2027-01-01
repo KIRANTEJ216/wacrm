@@ -944,7 +944,8 @@
       },
       "errorLoad": "Falha ao carregar os disparos",
       "broadcastInProgress": "Disparo em andamento",
-      "retry": "Tentar novamente"
+      "retry": "Tentar novamente",
+      "scheduledFor": "Será enviada em {when}"
     },
     "status": {
       "draft": "Rascunho",
@@ -1006,7 +1007,23 @@
       "toastResumeStartedCapped": "Enviando para {count} destinatários em segundo plano. Outros {remaining} precisarão de mais uma execução.",
       "toastResumeFailed": "Não foi possível retomar: {error}",
       "unknownError": "Erro desconhecido",
-      "unknownContact": "Desconhecido"
+      "unknownContact": "Desconhecido",
+      "schedule": {
+        "goesOut": "Será enviada em {when}",
+        "notScheduled": "Não agendada",
+        "recipients": "{count, plural, one {# pessoa} other {# pessoas}} na lista. Horários em {zone}.",
+        "overdue": "Isto já deveria ter sido enviado. A tarefa que envia transmissões agendadas não está em execução; peça a quem cuida do servidor para chamar /api/follow-ups/cron a cada minuto.",
+        "newTime": "Nova data e hora",
+        "changeTime": "Alterar horário",
+        "schedule": "Agendar",
+        "sendNow": "Enviar agora",
+        "cancel": "Cancelar agendamento",
+        "saved": "Agendamento salvo",
+        "sendingSoon": "O envio começa em até um minuto",
+        "cancelled": "Agendamento cancelado. Voltou a ser rascunho.",
+        "tooLate": "Não foi possível. A transmissão pode já ter começado.",
+        "timeInvalid": "Escolha um horário entre 5 minutos e 180 dias a partir de agora."
+      }
     },
     "new": {
       "title": "Novo disparo",
@@ -1024,7 +1041,8 @@
       "toastDraftSaved": "Rascunho salvo",
       "broadcastFailed": "Falha no disparo",
       "toastSendTakenOver": "Outro envio assumiu esta transmissão, então esta aba parou de enviar. Abra a transmissão para acompanhar o progresso.",
-      "toastSendInterrupted": "O envio parou porque a conexão com o servidor caiu. Abra a transmissão e use Retomar envio para enviar aos destinatários restantes. O botão aparece em até 5 minutos."
+      "toastSendInterrupted": "O envio parou porque a conexão com o servidor caiu. Abra a transmissão e use Retomar envio para enviar aos destinatários restantes. O botão aparece em até 5 minutos.",
+      "toastScheduled": "Transmissão agendada"
     },
     "wizard": {
       "next": "Avançar",
@@ -1139,7 +1157,17 @@
         "estimatedReach": "Alcance estimado",
         "language": "Idioma",
         "confirmTitle": "Confirmar disparo",
-        "confirmDesc": "Você está prestes a enviar este disparo para <b>{count, number}</b> {count, plural, =1 {contato} other {contatos}} usando o modelo <b>{template}</b>. Esta ação não pode ser desfeita."
+        "confirmDesc": "Você está prestes a enviar este disparo para <b>{count, number}</b> {count, plural, =1 {contato} other {contatos}} usando o modelo <b>{template}</b>. Esta ação não pode ser desfeita.",
+        "when": "Quando deve ser enviada?",
+        "now": "Agora",
+        "later": "Em data e hora",
+        "sendAt": "Data e hora",
+        "laterHint": "Seu fuso horário: {zone}. A lista de pessoas é definida agora; quem responder STOP antes disso fica de fora.",
+        "timeInvalid": "Escolha um horário entre 5 minutos e 180 dias a partir de agora.",
+        "schedule": "Agendar transmissão",
+        "scheduling": "Salvando o agendamento...",
+        "scheduleTitle": "Agendar esta transmissão?",
+        "scheduleDesc": "Será enviada para <b>{count, number}</b> {count, plural, =1 {contato} other {contatos}} com o modelo <b>{template}</b> em <b>{when}</b>. Você pode alterar ou cancelar até lá."
       }
     },
     "sending": {
@@ -1154,7 +1182,8 @@
       "fetchRecipientsFailed": "Falha ao buscar os destinatários do disparo",
       "apiRequestFailed": "Falha na requisição à API de disparo",
       "noPhoneOnContact": "O contato não tem número de telefone",
-      "unknownError": "Erro desconhecido"
+      "unknownError": "Erro desconhecido",
+      "scheduleFailed": "A transmissão foi salva como rascunho, mas não foi agendada: {error}"
     }
   },
   "Catalog": {

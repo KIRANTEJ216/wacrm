@@ -52,6 +52,8 @@ interface BroadcastPayload {
    * falls back to the template's stored URL only when this is empty.
    */
   headerMediaUrl?: string;
+  /** ISO time to send at. Left out, the broadcast goes out now. */
+  scheduledAt?: string;
 }
 
 export type BroadcastSendInterruption = 'lease_lost' | 'lease_error';
@@ -321,6 +323,15 @@ export function useBroadcastSending(): UseBroadcastSendingReturn {
         throw new Error(t('noContactsForAudience'));
       }
 
+      const headerType = payload.template.header_type;
+      const isMediaHeader =
+        headerType === 'image' ||
+        headerType === 'video' ||
+        headerType === 'document';
+      const headerMediaUrl = isMediaHeader
+        ? payload.headerMediaUrl?.trim() || null
+        : null;
+
       // ── Step 2: Create broadcast row ──────────────────────────────
       setProgress(10);
       const { data: broadcast, error: broadcastError } = await supabase
@@ -339,7 +350,10 @@ export function useBroadcastSending(): UseBroadcastSendingReturn {
             excludeTagIds: payload.audience.excludeTagIds,
             countryCode: payload.audience.countryCode,
           },
-          status: 'sending',
+          header_media_url: headerMediaUrl,
+          scheduled_at: payload.scheduledAt ?? null,
+          // A scheduled one stays a draft until every recipient is saved.
+          status: payload.scheduledAt ? 'draft' : 'sending',
           total_recipients: contacts.length,
           sent_count: 0,
           delivered_count: 0,
@@ -416,6 +430,18 @@ export function useBroadcastSending(): UseBroadcastSendingReturn {
         }
       }
 
+      if (payload.scheduledAt) {
+        const { error: scheduleError } = await supabase
+          .from('broadcasts')
+          .update({ status: 'scheduled' })
+          .eq('id', broadcast.id);
+        if (scheduleError) {
+          throw new Error(t('scheduleFailed', { error: scheduleError.message }));
+        }
+        setProgress(100);
+        return { broadcastId: broadcast.id, interruption: null };
+      }
+
       // ── Step 4: Fetch recipients back (joined contact) ────────────
       setProgress(30);
       let recipients: BroadcastRecipient[];
@@ -440,14 +466,7 @@ export function useBroadcastSending(): UseBroadcastSendingReturn {
       // URL on every send. Collected in the personalize step and applied
       // to all recipients; falls back to the template's stored URL on the
       // server when omitted.
-      const headerType = payload.template.header_type;
-      const isMediaHeader =
-        headerType === 'image' ||
-        headerType === 'video' ||
-        headerType === 'document';
-      const headerMediaUrl = payload.headerMediaUrl?.trim();
-      const messageParams =
-        isMediaHeader && headerMediaUrl ? { headerMediaUrl } : undefined;
+      const messageParams = headerMediaUrl ? { headerMediaUrl } : undefined;
 
       let heldLease: string | null = null;
       const keepDeliveryLease = async () => {
