@@ -10,6 +10,16 @@ Versions follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Pre-1.0, `MINOR` bumps cover new modules; `PATCH` bumps cover bug fixes
 and polish.
 
+## [Unreleased] — New look and grouped sidebar
+
+- **The sidebar is sorted into groups:** Workspace, Sales, Marketing, and
+  AI and automation. Settings stays pinned at the bottom. Page addresses
+  are unchanged.
+- **The sidebar is black in light mode too,** with a green dot marking
+  the page you are on.
+- Clearer page titles, panels, tables, dialogs and button hover states
+  on every screen, in light and dark mode.
+
 ## [Unreleased] — Account security
 
 > **Migration required:** apply `supabase/migrations/092_account_security.sql`

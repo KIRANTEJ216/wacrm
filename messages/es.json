@@ -19,6 +19,10 @@
   "Sidebar": {
     "title": "Plantilla de CRM para WhatsApp",
     "primaryNav": "Principal",
+    "groupWorkspace": "Espacio de trabajo",
+    "groupSales": "Ventas",
+    "groupMarketing": "Marketing",
+    "groupAutomation": "IA y automatización",
     "dashboard": "Panel",
     "inbox": "Bandeja de entrada",
     "notifications": "Notificaciones",

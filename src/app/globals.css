@@ -90,8 +90,11 @@
 
 /* ---- MODE: neutral surfaces ---- */
 
+/* `[data-surface="ink"]` is the sidebar: it keeps the dark neutrals in
+ * light mode too, so the app always has one ink edge. */
 :root,
-html[data-mode="dark"] {
+html[data-mode="dark"],
+[data-surface="ink"] {
   --background: #111111;
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
@@ -113,19 +116,24 @@ html[data-mode="dark"] {
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
-  --sidebar: oklch(0.19 0 0);
+  --sidebar: #0b0b0b;
   --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.25 0 0);
+  --sidebar-accent: oklch(0.255 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(0.3 0 0);
   --status-good: #0ca30c;
   --status-warning: #fab219;
   --status-serious: #ec835a;
   --status-critical: #e05252;
+  --shadow-card: inset 0 1px 0 rgb(255 255 255 / 0.035);
+}
+
+[data-surface="ink"] {
+  --border: oklch(0.255 0 0);
 }
 
 html[data-mode="light"] {
-  --background: oklch(0.99 0 0);
+  --background: #fafaf8;
   --foreground: #111111;
   --card: #ffffff;
   --card-2: oklch(0.985 0 0);
@@ -155,6 +163,8 @@ html[data-mode="light"] {
   --status-warning: #946100;
   --status-serious: #c2532a;
   --status-critical: #c43232;
+  --shadow-card:
+    0 1px 2px rgb(17 17 17 / 0.04), 0 6px 16px -10px rgb(17 17 17 / 0.1);
 }
 
 /* ---- ACCENT: primary color ---- */
@@ -182,8 +192,13 @@ html[data-mode="light"][data-theme="flologix"] {
   --primary: #111111;
   --primary-foreground: #ffffff;
   --primary-hover: oklch(0.32 0 0);
-  --sidebar-primary: #111111;
-  --sidebar-primary-foreground: #ffffff;
+}
+
+/* The sidebar is ink in light mode as well, so there green reads fine. */
+html[data-theme="flologix"] [data-surface="ink"] {
+  --primary: #12b886;
+  --primary-foreground: #111111;
+  --primary-hover: oklch(0.76 0.15 163);
 }
 
 /* Dark mode: a whole thread of solid green bubbles would drown the
@@ -274,5 +289,61 @@ html[data-theme="rose"] {
   }
   html {
     @apply font-sans;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.012em;
+  }
+  /* Panels: both the Card component and the hand-written ones. In the
+   * base layer, so any shadow-* utility on an element still wins. */
+  [data-slot="card"],
+  .rounded-xl.border.bg-card {
+    box-shadow: var(--shadow-card);
+  }
+}
+
+/* Sidebar groups borrow the logo's idea: one line, and a node where you
+ * are. The line runs beside a group's rows; the current row, and any row
+ * being hovered or focused, gets its dot on that line. */
+@layer components {
+  .nav-line {
+    position: relative;
+  }
+  .nav-line::before {
+    content: "";
+    position: absolute;
+    inset-block: 0.5rem;
+    left: 0.6875rem;
+    width: 1px;
+    background: var(--sidebar-border);
+  }
+  .nav-row {
+    position: relative;
+  }
+  .nav-row::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: calc(0.6875rem + 0.5px);
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background: var(--sidebar-border);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 150ms ease-out;
+  }
+  .nav-row:is(:hover, :focus-visible)::before {
+    transform: translate(-50%, -50%) scale(0.75);
+    background: var(--muted-foreground);
+  }
+  .nav-row[aria-current="page"]::before {
+    transform: translate(-50%, -50%) scale(1);
+    background: var(--sidebar-primary);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nav-row::before {
+      transition: none;
+    }
   }
 }

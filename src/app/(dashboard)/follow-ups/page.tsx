@@ -137,7 +137,7 @@ export default function FollowUpsPage() {
       </div>
 
       {!settings.is_enabled && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/40 bg-primary/5 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-ring/30 bg-primary-soft p-4">
           <p className="text-sm text-foreground">{t("offNotice")}</p>
           {canEditSettings && (
             <Button size="sm" onClick={() => setSettingsOpen(true)}>
