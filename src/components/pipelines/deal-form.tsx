@@ -31,6 +31,7 @@ import { Textarea } from "@/components/ui/textarea";
 import {
   Check,
   X,
+  FileText,
   Trash2,
   MessageSquare,
   DollarSign,
@@ -417,6 +418,17 @@ export function DealForm({
                 className="min-h-[100px] border-border bg-muted text-foreground"
               />
             </div>
+
+            {deal?.contact_id && (
+              <Button
+                variant="outline"
+                nativeButton={false}
+                render={<Link href={`/billing?new=quotation&deal=${deal.id}`} />}
+              >
+                <FileText className="h-4 w-4" />
+                {t("createQuotation")}
+              </Button>
+            )}
 
             {deal && (
               <div className="space-y-2 rounded-lg border border-border bg-muted/50 p-3">

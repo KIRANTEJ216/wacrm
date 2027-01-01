@@ -48,7 +48,8 @@
     "defaultAvatar": "Avatar",
     "menuProfile": "Perfil",
     "menuSettings": "Configurações",
-    "menuSignOut": "Sair"
+    "menuSignOut": "Sair",
+    "billing": "Orçamentos e pagamentos"
   },
   "Header": {
     "dashboard": "Painel",
@@ -70,7 +71,8 @@
     "defaultAvatar": "Avatar",
     "menuProfile": "Perfil",
     "menuSettings": "Configurações",
-    "menuSignOut": "Sair"
+    "menuSignOut": "Sair",
+    "billing": "Orçamentos e pagamentos"
   },
   "ModeToggle": {
     "switchMode": "Mudar para o modo {mode}"
@@ -557,7 +559,9 @@
       "removeTag": "Remover {tag}",
       "tagUpdateFailed": "Não foi possível atualizar as tags do contato.",
       "noDeals": "Sem negócios",
-      "addNotePlaceholder": "Adicionar uma nota..."
+      "addNotePlaceholder": "Adicionar uma nota...",
+      "requestPayment": "Pedir pagamento",
+      "bookAppointment": "Marcar horário"
     },
     "aiBanner": {
       "pausedTitle": "O assistente de IA está pausado aqui",
@@ -883,7 +887,8 @@
       "toastMarkedLost": "Marcado como perdido",
       "toastReopened": "Negócio reaberto",
       "toastFailedDelete": "Falha ao excluir o negócio",
-      "toastDeleted": "Negócio excluído"
+      "toastDeleted": "Negócio excluído",
+      "createQuotation": "Criar orçamento"
     },
     "settings": {
       "managePipeline": "Gerenciar pipeline",
@@ -2533,7 +2538,11 @@
     "unread": "Não lidas",
     "followUpTitle": "Acompanhamento pendente",
     "followUpBody": "Está na hora de falar com {contact}",
-    "followUpBodyTopic": "Está na hora de falar com {contact} sobre {topic}"
+    "followUpBodyTopic": "Está na hora de falar com {contact} sobre {topic}",
+    "paymentTitle": "Pagamento recebido",
+    "paymentBody": "{contact} pagou {detail}",
+    "appointmentTitle": "Horário marcado",
+    "appointmentBody": "{contact} marcou {detail}"
   },
   "Agents": {
     "title": "Agentes de IA",
@@ -3445,5 +3454,262 @@
     "export": "Exportar leads",
     "exported": "{count, plural, one {# lead exportado} other {# leads exportados}}",
     "exportFailed": "Não foi possível exportar os leads. Tente novamente."
+  },
+  "ContactPicker": {
+    "label": "Cliente",
+    "search": "Busque por nome ou número",
+    "choose": "Escolha um contato",
+    "change": "Trocar",
+    "failed": "Não foi possível carregar os contatos"
+  },
+  "TemplateSelect": {
+    "none": "Sem modelo",
+    "failed": "Não foi possível carregar os modelos"
+  },
+  "PayPage": {
+    "title": "Pedido de pagamento",
+    "notFound": "Este link de pagamento não existe. Peça um novo à empresa.",
+    "payTo": "Pague a {name}",
+    "openApp": "Pagar com um app UPI",
+    "scan": "Escaneie com qualquer app UPI",
+    "upiId": "Ou pague para este ID UPI",
+    "after": "Depois de pagar, responda na conversa do WhatsApp. A empresa confirma quando o dinheiro chegar.",
+    "paid": "Já está pago. Obrigado.",
+    "closed": "Este pedido foi encerrado. Pergunte à empresa se ainda precisa pagar."
+  },
+  "Billing": {
+    "subtitle": "Envie orçamentos e faturas em PDF pelo WhatsApp e peça o pagamento na conversa.",
+    "loadFailed": "Não foi possível carregar orçamentos e pagamentos",
+    "retry": "Tentar de novo",
+    "close": "Fechar",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "saveFailed": "Não foi possível salvar. Tente de novo.",
+    "updated": "Atualizado",
+    "unknownContact": "Contato excluído",
+    "unprintable": "Algumas letras não podem ser impressas no PDF, como hindi ou telugu. Confira o PDF antes de enviar.",
+    "savedToast": "{number} salvo",
+    "sentToast": "{number} enviado",
+    "savedNotSent": "{number} foi salvo, mas não enviado. {reason}",
+    "sentAt": "Enviado em {date}",
+    "notSentYet": "Ainda não enviado",
+    "paidAt": "Pago em {date}",
+    "paidByHand": "Marcado como pago em {date}",
+    "nextReminder": "Próximo lembrete {date}",
+    "due_quotation": "Válido até {date}",
+    "due_invoice": "Vence em {date}",
+    "tabs": {
+      "quotation": "Orçamentos",
+      "invoice": "Faturas",
+      "payments": "Pagamentos"
+    },
+    "new": {
+      "quotation": "Novo orçamento",
+      "invoice": "Nova fatura",
+      "payments": "Pedir pagamento"
+    },
+    "empty": {
+      "quotation": "Ainda não há orçamentos. Comece aqui ou abra um negócio e escolha Criar orçamento.",
+      "invoice": "Ainda não há faturas. Comece aqui ou transforme um orçamento em fatura.",
+      "payments": "Ainda não há pedidos de pagamento. Adicione seu ID UPI ou conta Razorpay em Configurações e envie o primeiro."
+    },
+    "documentStatus": {
+      "quotation": {
+        "open": "Aberto",
+        "accepted": "Aceito",
+        "paid": "Pago",
+        "cancelled": "Cancelado"
+      },
+      "invoice": {
+        "open": "Não paga",
+        "accepted": "Aceita",
+        "paid": "Paga",
+        "cancelled": "Cancelada"
+      }
+    },
+    "paymentStatus": {
+      "pending": "Aguardando",
+      "paid": "Pago",
+      "cancelled": "Cancelado",
+      "expired": "Expirado"
+    },
+    "methods": {
+      "razorpay": "Link do Razorpay",
+      "upi": "UPI"
+    },
+    "taxModes": {
+      "none": "Sem imposto",
+      "cgst_sgst": "CGST + SGST (mesmo estado)",
+      "igst": "IGST (outro estado)"
+    },
+    "actions": {
+      "pdf": "Abrir PDF",
+      "send": "Enviar no WhatsApp",
+      "sendAgain": "Enviar de novo",
+      "remind": "Enviar lembrete",
+      "more": "Mais ações",
+      "toInvoice": "Criar fatura",
+      "askPayment": "Pedir pagamento",
+      "markPaid": "Marcar como pago",
+      "cancel": "Cancelar",
+      "copyLink": "Copiar link",
+      "check": "Consultar no Razorpay"
+    },
+    "confirm": {
+      "invoicePaid": "Marcar {number} como paga? Faça isso só depois de ver o dinheiro. Os pedidos de pagamento abertos serão encerrados.",
+      "cancelDocument": "Cancelar {number}? O número continua usado e os pedidos de pagamento abertos serão encerrados.",
+      "paymentPaid": "Marcar como pago? Faça isso só depois de ver o dinheiro na conta. Um print não é prova.",
+      "cancelPayment": "Cancelar este pedido de pagamento? Os lembretes param e o link é encerrado."
+    },
+    "party": {
+      "name": "Nome do cliente",
+      "gstin": "GSTIN (opcional)",
+      "phone": "Telefone",
+      "email": "E-mail",
+      "address": "Endereço"
+    },
+    "form": {
+      "title_quotation": "Novo orçamento",
+      "title_invoice": "Nova fatura",
+      "description": "Recebe o próximo número ao salvar e não pode mais ser editado.",
+      "date": "Data",
+      "due_quotation": "Válido até",
+      "due_invoice": "Vencimento",
+      "currency": "Moeda",
+      "tax": "GST",
+      "notes": "Observações e condições",
+      "save": "Salvar",
+      "saveAndSend": "Salvar e enviar no WhatsApp"
+    },
+    "items": {
+      "description": "Item ou serviço",
+      "hsn": "HSN/SAC",
+      "quantity": "Quantidade",
+      "price": "Preço",
+      "tax": "GST %",
+      "add": "Adicionar linha",
+      "remove": "Remover linha"
+    },
+    "totals": {
+      "subtotal": "Subtotal",
+      "total": "Total"
+    },
+    "payment": {
+      "title": "Pedir pagamento",
+      "description": "O cliente recebe uma mensagem no WhatsApp com um link de pagamento.",
+      "noMethod": "Primeiro adicione seu ID UPI ou conta Razorpay em Configurações. Um proprietário ou administrador pode fazer isso.",
+      "amount": "Valor (₹)",
+      "method": "Forma de pagamento",
+      "purpose": "Para que é?",
+      "purposePlaceholder": "Adiantamento da visita",
+      "invoicePurpose": "Fatura {number}",
+      "hint_razorpay": "O Razorpay avisa o CRM quando for pago.",
+      "hint_upi": "O UPI não avisa o CRM quando for pago, então marque como pago quando vir o dinheiro.",
+      "remindersOn": "Os lembretes são enviados até ser pago ou cancelado.",
+      "remindersOff": "Os lembretes automáticos estão desligados.",
+      "send": "Enviar pedido",
+      "sent": "Pedido de pagamento enviado",
+      "notSent": "O link está pronto, mas a mensagem não foi enviada. O motivo aparece no pedido. Você pode copiar o link e compartilhar.",
+      "isPaid": "Já está pago",
+      "stillWaiting": "Ainda não foi pago"
+    },
+    "settings": {
+      "button": "Configurações",
+      "title": "Configurações de orçamentos e pagamentos",
+      "description": "Estes dados são impressos nos novos orçamentos e faturas.",
+      "adminOnly": "Só proprietários e administradores podem mudar estas configurações.",
+      "saved": "Configurações salvas",
+      "save": "Salvar configurações",
+      "business": "Sua empresa",
+      "business_name": "Nome da empresa",
+      "gstin": "GSTIN",
+      "phone": "Telefone",
+      "email": "E-mail",
+      "address": "Endereço",
+      "quotation_prefix": "O número do orçamento começa com",
+      "invoice_prefix": "O número da fatura começa com",
+      "terms": "Observações e condições padrão",
+      "termsHint": "Preenchidas em cada novo documento. Você pode mudar a cada vez.",
+      "documentTemplate": "Modelo para enviar PDFs",
+      "documentTemplateHint": "Necessário quando o cliente não escreveu nas últimas 24 horas. Precisa ter um cabeçalho de documento. {v1} é o nome, {v2} o número e {v3} o total.",
+      "payments": "Recebimentos",
+      "upi_id": "ID UPI",
+      "upiHint": "Os clientes recebem uma página com seu QR code e um botão que abre o app UPI.",
+      "paymentTemplate": "Modelo para pedidos de pagamento",
+      "paymentTemplateHint": "Necessário quando o cliente não escreveu nas últimas 24 horas, então a maioria dos lembretes precisa dele. Deve usar os quatro: {v1} nome, {v2} valor, {v3} motivo e {v4} link de pagamento.",
+      "reminders": "Lembretes",
+      "remindersEnabled": "Lembrar clientes que não pagaram",
+      "remindersHint": "Param quando for pago ou cancelado, ou quando o cliente enviar STOP.",
+      "reminderDays": "Dias após o envio",
+      "reminderTime": "Hora",
+      "timezone": "Fuso horário"
+    },
+    "razorpay": {
+      "title": "Razorpay",
+      "testMode": "Modo de teste",
+      "live": "Conectado",
+      "hint": "Os clientes podem pagar por UPI, cartão ou internet banking, e o CRM marca como pago sozinho. Encontre as chaves no Razorpay em Account and settings, API keys.",
+      "keyId": "Key ID",
+      "keySecret": "Key secret",
+      "saved": "Salvo. Digite para substituir.",
+      "webhookSecret": "Webhook secret",
+      "webhookHint": "No Razorpay, adicione um webhook com o endereço abaixo, o evento payment_link.paid e um segredo criado por você. Digite o mesmo segredo aqui. Sem ele, os pagamentos aparecem em cerca de 10 minutos, e não na hora.",
+      "webhookLater": "Você pode adicionar depois de conectar. O endereço para o Razorpay aparecerá aqui.",
+      "webhookUrl": "Endereço do webhook",
+      "connect": "Conectar Razorpay",
+      "update": "Atualizar Razorpay",
+      "connected": "Razorpay conectado",
+      "remove": "Remover",
+      "removed": "Razorpay removido",
+      "removeConfirm": "Remover o Razorpay? Os links já enviados continuam abertos, mas o CRM não verá quando forem pagos."
+    },
+    "messages": {
+      "customer": "cliente",
+      "quotation": "Olá {name}, aqui está seu orçamento {number} de {total}. Responda aqui se tiver dúvidas.",
+      "invoice": "Olá {name}, aqui está sua fatura {number} de {total}. Obrigado.",
+      "payment": "Olá {name}, pague {amount} por {purpose} pelo link abaixo.",
+      "reminder": "Olá {name}, lembramos que {amount} por {purpose} ainda está pendente. Você pode pagar pelo link abaixo. Se já pagou, ignore esta mensagem.",
+      "payButton": "Pagar agora"
+    },
+    "errors": {
+      "invalid": "Algo no formulário não é válido. Confira e tente de novo.",
+      "tooLong": "Um dos campos está longo demais.",
+      "contactRequired": "Escolha um contato primeiro.",
+      "contactGone": "Este contato foi excluído, então nada pode ser enviado.",
+      "customerName": "Digite o nome do cliente.",
+      "gstinInvalid": "Esse GSTIN não é válido. Ele tem 15 caracteres, como 36AAPFU0939F1ZV.",
+      "dateInvalid": "Essa data não é válida.",
+      "dueBeforeIssue": "A segunda data não pode ser anterior à primeira.",
+      "itemCount": "Adicione entre 1 e 50 linhas.",
+      "itemDescription": "Cada linha precisa de uma descrição.",
+      "itemQuantity": "Cada linha precisa de uma quantidade maior que 0.",
+      "itemPrice": "Confira os preços.",
+      "itemTax": "O GST deve estar entre 0 e 100 por cento.",
+      "totalInvalid": "O total deve ser maior que 0.",
+      "prefixInvalid": "O prefixo tem de 1 a 5 letras ou números.",
+      "upiInvalid": "Esse ID UPI não é válido. Ele é como yourshop@bank.",
+      "reminderDays": "Use até 5 dias de lembrete, de 1 a 90.",
+      "timeInvalid": "Confira a hora e o fuso horário.",
+      "amountInvalid": "Digite um valor de pelo menos ₹1.",
+      "purposeRequired": "Diga para que é o pagamento.",
+      "documentTemplate": "Esse modelo não pode enviar PDFs. Escolha um aprovado com cabeçalho de documento e no máximo três variáveis.",
+      "paymentTemplate": "Esse modelo não pode pedir pagamento. Escolha um aprovado com exatamente quatro variáveis.",
+      "changed": "Isto já tinha mudado. A lista está atualizada agora.",
+      "alreadyInvoiced": "Este orçamento já tem uma fatura.",
+      "notFound": "Não encontrado.",
+      "sendFailed": "O WhatsApp não aceitou a mensagem.",
+      "documentWindowClosed": "O cliente não escreveu nas últimas 24 horas, então o WhatsApp exige um modelo aprovado. Escolha um em Configurações.",
+      "paymentWindowClosed": "O cliente não escreveu nas últimas 24 horas, então o WhatsApp exige um modelo de pagamento aprovado. Escolha um em Configurações ou copie o link.",
+      "rupeesOnly": "Os pedidos de pagamento funcionam só em rúpias.",
+      "overInvoice": "Os pedidos abertos e pagos somariam mais que esta fatura. Cancele um primeiro.",
+      "justPaid": "O cliente acabou de pagar pelo Razorpay, então nada foi mudado à mão.",
+      "razorpayMissing": "O Razorpay não está conectado. Adicione em Configurações.",
+      "razorpayFailed": "O Razorpay não aceitou isto.",
+      "upiMissing": "Primeiro adicione seu ID UPI em Configurações.",
+      "siteUrlMissing": "O CRM não sabe o próprio endereço. Configure NEXT_PUBLIC_SITE_URL.",
+      "keyInvalid": "O Key ID do Razorpay começa com rzp_live_ ou rzp_test_.",
+      "secretRequired": "Digite o Key secret deste Key ID.",
+      "keysRefused": "O Razorpay não reconhece estas chaves. Confira as duas e tente de novo."
+    }
   }
 }

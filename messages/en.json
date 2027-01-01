@@ -48,7 +48,8 @@
     "defaultAvatar": "Avatar",
     "menuProfile": "Profile",
     "menuSettings": "Settings",
-    "menuSignOut": "Sign out"
+    "menuSignOut": "Sign out",
+    "billing": "Quotes and payments"
   },
   "Header": {
     "dashboard": "Dashboard",
@@ -70,7 +71,8 @@
     "defaultAvatar": "Avatar",
     "menuProfile": "Profile",
     "menuSettings": "Settings",
-    "menuSignOut": "Sign out"
+    "menuSignOut": "Sign out",
+    "billing": "Quotes and payments"
   },
   "ModeToggle": {
     "switchMode": "Switch to {mode} mode"
@@ -557,7 +559,9 @@
       "removeTag": "Remove {tag}",
       "tagUpdateFailed": "Could not update contact tags.",
       "noDeals": "No deals",
-      "addNotePlaceholder": "Add a note..."
+      "addNotePlaceholder": "Add a note...",
+      "requestPayment": "Request payment",
+      "bookAppointment": "Book appointment"
     },
     "aiBanner": {
       "pausedTitle": "AI assistant is paused here",
@@ -883,7 +887,8 @@
       "toastMarkedLost": "Marked as lost",
       "toastReopened": "Deal reopened",
       "toastFailedDelete": "Failed to delete deal",
-      "toastDeleted": "Deal deleted"
+      "toastDeleted": "Deal deleted",
+      "createQuotation": "Create quotation"
     },
     "settings": {
       "managePipeline": "Manage Pipeline",
@@ -2533,7 +2538,11 @@
     "unread": "Unread",
     "followUpTitle": "Follow-up due",
     "followUpBody": "{contact} is due a follow-up",
-    "followUpBodyTopic": "{contact} is due a follow-up about {topic}"
+    "followUpBodyTopic": "{contact} is due a follow-up about {topic}",
+    "paymentTitle": "Payment received",
+    "paymentBody": "{contact} paid {detail}",
+    "appointmentTitle": "Appointment booked",
+    "appointmentBody": "{contact} booked {detail}"
   },
   "Agents": {
     "title": "AI Agents",
@@ -3445,5 +3454,262 @@
     "export": "Export leads",
     "exported": "{count, plural, one {# lead exported} other {# leads exported}}",
     "exportFailed": "The leads could not be exported. Try again."
+  },
+  "ContactPicker": {
+    "label": "Customer",
+    "search": "Search by name or number",
+    "choose": "Choose a contact",
+    "change": "Change",
+    "failed": "Couldn't load contacts"
+  },
+  "TemplateSelect": {
+    "none": "No template",
+    "failed": "Couldn't load templates"
+  },
+  "PayPage": {
+    "title": "Payment request",
+    "notFound": "This payment link doesn't exist. Ask the business for a new one.",
+    "payTo": "Pay {name}",
+    "openApp": "Pay with a UPI app",
+    "scan": "Scan with any UPI app",
+    "upiId": "Or pay to this UPI ID",
+    "after": "After paying, reply in the WhatsApp chat. The business confirms once the money arrives.",
+    "paid": "This is paid. Thank you.",
+    "closed": "This request was closed. Ask the business if you still need to pay."
+  },
+  "Billing": {
+    "subtitle": "Send quotations and invoices as PDFs on WhatsApp, and ask for payment in the chat.",
+    "loadFailed": "Couldn't load quotes and payments",
+    "retry": "Try again",
+    "close": "Close",
+    "copy": "Copy",
+    "copied": "Copied",
+    "saveFailed": "Couldn't save. Try again.",
+    "updated": "Updated",
+    "unknownContact": "Deleted contact",
+    "unprintable": "Some letters can't be printed in the PDF, such as Hindi or Telugu. Check the PDF before you send it.",
+    "savedToast": "{number} saved",
+    "sentToast": "{number} sent",
+    "savedNotSent": "{number} is saved but was not sent. {reason}",
+    "sentAt": "Sent {date}",
+    "notSentYet": "Not sent yet",
+    "paidAt": "Paid {date}",
+    "paidByHand": "Marked paid {date}",
+    "nextReminder": "Next reminder {date}",
+    "due_quotation": "Valid until {date}",
+    "due_invoice": "Due {date}",
+    "tabs": {
+      "quotation": "Quotations",
+      "invoice": "Invoices",
+      "payments": "Payments"
+    },
+    "new": {
+      "quotation": "New quotation",
+      "invoice": "New invoice",
+      "payments": "Request payment"
+    },
+    "empty": {
+      "quotation": "No quotations yet. Start one here, or open a deal and choose Create quotation.",
+      "invoice": "No invoices yet. Start one here, or turn a quotation into an invoice.",
+      "payments": "No payment requests yet. Add your UPI ID or Razorpay account in Settings, then send the first one."
+    },
+    "documentStatus": {
+      "quotation": {
+        "open": "Open",
+        "accepted": "Accepted",
+        "paid": "Paid",
+        "cancelled": "Cancelled"
+      },
+      "invoice": {
+        "open": "Unpaid",
+        "accepted": "Accepted",
+        "paid": "Paid",
+        "cancelled": "Cancelled"
+      }
+    },
+    "paymentStatus": {
+      "pending": "Waiting",
+      "paid": "Paid",
+      "cancelled": "Cancelled",
+      "expired": "Expired"
+    },
+    "methods": {
+      "razorpay": "Razorpay link",
+      "upi": "UPI"
+    },
+    "taxModes": {
+      "none": "No tax",
+      "cgst_sgst": "CGST + SGST (same state)",
+      "igst": "IGST (other state)"
+    },
+    "actions": {
+      "pdf": "Open PDF",
+      "send": "Send on WhatsApp",
+      "sendAgain": "Send again",
+      "remind": "Send reminder",
+      "more": "More actions",
+      "toInvoice": "Create invoice",
+      "askPayment": "Request payment",
+      "markPaid": "Mark as paid",
+      "cancel": "Cancel",
+      "copyLink": "Copy link",
+      "check": "Check with Razorpay"
+    },
+    "confirm": {
+      "invoicePaid": "Mark {number} as paid? Do this only after you see the money. Open payment requests for it will be closed.",
+      "cancelDocument": "Cancel {number}? Its number stays used, and open payment requests for it will be closed.",
+      "paymentPaid": "Mark as paid? Do this only after you see the money in your account. A screenshot is not proof.",
+      "cancelPayment": "Cancel this payment request? Reminders stop and the link closes."
+    },
+    "party": {
+      "name": "Customer name",
+      "gstin": "GSTIN (optional)",
+      "phone": "Phone",
+      "email": "Email",
+      "address": "Address"
+    },
+    "form": {
+      "title_quotation": "New quotation",
+      "title_invoice": "New invoice",
+      "description": "It gets the next number when you save, and can't be edited after that.",
+      "date": "Date",
+      "due_quotation": "Valid until",
+      "due_invoice": "Due date",
+      "currency": "Currency",
+      "tax": "GST",
+      "notes": "Notes and terms",
+      "save": "Save",
+      "saveAndSend": "Save and send on WhatsApp"
+    },
+    "items": {
+      "description": "Item or service",
+      "hsn": "HSN/SAC",
+      "quantity": "Quantity",
+      "price": "Price",
+      "tax": "GST %",
+      "add": "Add line",
+      "remove": "Remove line"
+    },
+    "totals": {
+      "subtotal": "Subtotal",
+      "total": "Total"
+    },
+    "payment": {
+      "title": "Request payment",
+      "description": "The customer gets a WhatsApp message with a payment link.",
+      "noMethod": "Add your UPI ID or Razorpay account in Settings first. An owner or admin can do this.",
+      "amount": "Amount (₹)",
+      "method": "Payment method",
+      "purpose": "What is it for?",
+      "purposePlaceholder": "Advance for site visit",
+      "invoicePurpose": "Invoice {number}",
+      "hint_razorpay": "Razorpay tells the CRM when it is paid.",
+      "hint_upi": "UPI doesn't tell the CRM when it is paid, so mark it paid once you see the money.",
+      "remindersOn": "Reminders go out until it is paid or cancelled.",
+      "remindersOff": "Automatic reminders are off.",
+      "send": "Send request",
+      "sent": "Payment request sent",
+      "notSent": "The link is ready but the message was not sent. The reason is shown on the request. You can copy the link and share it.",
+      "isPaid": "This is paid",
+      "stillWaiting": "Not paid yet"
+    },
+    "settings": {
+      "button": "Settings",
+      "title": "Quotes and payments settings",
+      "description": "These details are printed on new quotations and invoices.",
+      "adminOnly": "Only owners and admins can change these settings.",
+      "saved": "Settings saved",
+      "save": "Save settings",
+      "business": "Your business",
+      "business_name": "Business name",
+      "gstin": "GSTIN",
+      "phone": "Phone",
+      "email": "Email",
+      "address": "Address",
+      "quotation_prefix": "Quotation number starts with",
+      "invoice_prefix": "Invoice number starts with",
+      "terms": "Standard notes and terms",
+      "termsHint": "Filled in on every new document. You can change them each time.",
+      "documentTemplate": "Template for sending PDFs",
+      "documentTemplateHint": "Needed when the customer has not written in the last 24 hours. It must have a document header. {v1} is the name, {v2} the number and {v3} the total.",
+      "payments": "Getting paid",
+      "upi_id": "UPI ID",
+      "upiHint": "Customers get a page with your QR code and a button that opens their UPI app.",
+      "paymentTemplate": "Template for payment requests",
+      "paymentTemplateHint": "Needed when the customer has not written in the last 24 hours, so most reminders need it. It must use all four: {v1} name, {v2} amount, {v3} what it is for and {v4} payment link.",
+      "reminders": "Reminders",
+      "remindersEnabled": "Remind customers who haven't paid",
+      "remindersHint": "They stop when it is paid or cancelled, or when the customer sends STOP.",
+      "reminderDays": "Days after sending",
+      "reminderTime": "Time",
+      "timezone": "Time zone"
+    },
+    "razorpay": {
+      "title": "Razorpay",
+      "testMode": "Test mode",
+      "live": "Connected",
+      "hint": "Customers can pay by UPI, card or net banking, and the CRM marks it paid by itself. Find the keys in Razorpay under Account and settings, API keys.",
+      "keyId": "Key ID",
+      "keySecret": "Key secret",
+      "saved": "Saved. Type to replace.",
+      "webhookSecret": "Webhook secret",
+      "webhookHint": "In Razorpay, add a webhook with the address below, the event payment_link.paid and a secret you make up. Type the same secret here. Without it, payments show up within about 10 minutes instead of at once.",
+      "webhookLater": "You can add this after connecting. The address for Razorpay appears here then.",
+      "webhookUrl": "Webhook address",
+      "connect": "Connect Razorpay",
+      "update": "Update Razorpay",
+      "connected": "Razorpay connected",
+      "remove": "Remove",
+      "removed": "Razorpay removed",
+      "removeConfirm": "Remove Razorpay? Links you already sent stay open, but the CRM won't see when they are paid."
+    },
+    "messages": {
+      "customer": "there",
+      "quotation": "Hi {name}, here is your quotation {number} for {total}. Reply here if you have any questions.",
+      "invoice": "Hi {name}, here is your invoice {number} for {total}. Thank you.",
+      "payment": "Hi {name}, please pay {amount} for {purpose} using the link below.",
+      "reminder": "Hi {name}, a reminder that {amount} for {purpose} is still due. You can pay using the link below. If you have paid already, please ignore this.",
+      "payButton": "Pay now"
+    },
+    "errors": {
+      "invalid": "Something in the form isn't valid. Check it and try again.",
+      "tooLong": "One of the fields is too long.",
+      "contactRequired": "Choose a contact first.",
+      "contactGone": "This contact was deleted, so nothing can be sent.",
+      "customerName": "Enter the customer's name.",
+      "gstinInvalid": "That GSTIN isn't valid. It has 15 characters, like 36AAPFU0939F1ZV.",
+      "dateInvalid": "That date isn't valid.",
+      "dueBeforeIssue": "The second date can't be before the first.",
+      "itemCount": "Add between 1 and 50 lines.",
+      "itemDescription": "Every line needs a description.",
+      "itemQuantity": "Every line needs a quantity above 0.",
+      "itemPrice": "Check the prices.",
+      "itemTax": "GST must be between 0 and 100 percent.",
+      "totalInvalid": "The total must be above 0.",
+      "prefixInvalid": "A number prefix has 1 to 5 letters or digits.",
+      "upiInvalid": "That UPI ID isn't valid. It looks like yourshop@bank.",
+      "reminderDays": "Use up to 5 reminder days, each from 1 to 90.",
+      "timeInvalid": "Check the time and time zone.",
+      "amountInvalid": "Enter an amount of at least ₹1.",
+      "purposeRequired": "Say what the payment is for.",
+      "documentTemplate": "That template can't send PDFs. Choose an approved one with a document header and at most three variables.",
+      "paymentTemplate": "That template can't ask for payment. Choose an approved one with exactly four variables.",
+      "changed": "This was changed already. The list is up to date now.",
+      "alreadyInvoiced": "This quotation already has an invoice.",
+      "notFound": "Not found.",
+      "sendFailed": "WhatsApp didn't accept the message.",
+      "documentWindowClosed": "The customer hasn't written in the last 24 hours, so WhatsApp needs an approved template. Choose one in Settings.",
+      "paymentWindowClosed": "The customer hasn't written in the last 24 hours, so WhatsApp needs an approved payment template. Choose one in Settings, or copy the link.",
+      "rupeesOnly": "Payment requests work only in rupees.",
+      "overInvoice": "Open and paid requests would add up to more than this invoice. Cancel one first.",
+      "justPaid": "The customer has just paid through Razorpay, so nothing was changed by hand.",
+      "razorpayMissing": "Razorpay isn't connected. Add it in Settings.",
+      "razorpayFailed": "Razorpay didn't accept this.",
+      "upiMissing": "Add your UPI ID in Settings first.",
+      "siteUrlMissing": "The CRM doesn't know its own web address. Set NEXT_PUBLIC_SITE_URL.",
+      "keyInvalid": "A Razorpay key ID starts with rzp_live_ or rzp_test_.",
+      "secretRequired": "Enter the key secret that belongs to this key ID.",
+      "keysRefused": "Razorpay doesn't recognise these keys. Check both and try again."
+    }
   }
 }

@@ -53,6 +53,10 @@ const nextConfig: NextConfig = {
     turbopackPluginRuntimeStrategy: "workerThreads",
     cpus: 4,
   },
+  // Read from disk when a PDF is drawn, so the standalone server needs them.
+  outputFileTracingIncludes: {
+    "/api/billing/documents/**": ["./src/assets/fonts/*"],
+  },
   // Stop `next dev` from overwriting the repo's hand-written AGENTS.md.
   agentRules: false,
 

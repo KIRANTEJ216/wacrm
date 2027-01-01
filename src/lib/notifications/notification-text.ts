@@ -16,6 +16,17 @@ export function notificationText(
         : t('followUpBody', { contact }),
     };
   }
+  if (notification.type === 'payment_received' || notification.type === 'appointment_booked') {
+    const key = notification.type === 'payment_received' ? 'payment' : 'appointment';
+    return {
+      title: t(`${key}Title`),
+      // The amount, or the service and time.
+      body: t(`${key}Body`, {
+        contact: names.contact || t('unknownContact'),
+        detail: notification.body ?? '',
+      }),
+    };
+  }
   if (notification.type !== 'conversation_assigned') {
     return { title: notification.title, body: notification.body };
   }

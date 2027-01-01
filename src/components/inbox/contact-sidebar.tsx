@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { canSendMessages } from "@/lib/auth/roles";
@@ -18,6 +19,8 @@ import {
   StickyNote,
   Plus,
   X,
+  CalendarPlus,
+  Wallet,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -40,6 +43,11 @@ import { addContactTag, deleteContactTag } from "@/lib/contacts/tag-api";
 interface ContactSidebarProps {
   contact: Contact | null;
 }
+
+const QUICK_LINKS = [
+  { key: "requestPayment", path: "/billing?new=payment&contact=", icon: Wallet },
+  { key: "bookAppointment", path: "/appointments?contact=", icon: CalendarPlus },
+] as const;
 
 export function ContactSidebar({ contact }: ContactSidebarProps) {
   const tSidebar = useTranslations("Inbox.sidebar");
@@ -223,6 +231,21 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
               </div>
             )}
           </div>
+
+          {canManageContactTags && (
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              {QUICK_LINKS.map(({ key, path, icon: Icon }) => (
+                <Link
+                  key={key}
+                  href={`${path}${contact.id}`}
+                  className="flex flex-col items-center gap-1.5 rounded-lg border border-border px-2 py-2.5 text-center text-xs font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-muted"
+                >
+                  <Icon className="h-4 w-4 text-primary" />
+                  {tSidebar(key)}
+                </Link>
+              ))}
+            </div>
+          )}
 
           {/* Divider */}
           <div className="my-4 border-t border-border" />

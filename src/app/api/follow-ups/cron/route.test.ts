@@ -6,6 +6,10 @@ vi.mock('@/lib/follow-ups/dispatch', () => ({
 }))
 vi.mock('@/lib/leads/process', () => ({ processUnfinishedLeads: vi.fn(async () => 3) }))
 vi.mock('@/lib/whatsapp/broadcast-schedule', () => ({ sendScheduledBroadcasts: vi.fn(async () => 4) }))
+vi.mock('@/lib/billing/payments', () => ({
+  checkPendingPayments: vi.fn(async () => 5),
+  sendPaymentReminders: vi.fn(async () => 6),
+}))
 const rpc = vi.hoisted(() => vi.fn(async () => ({ data: 2, error: null })))
 vi.mock('@/lib/automations/admin-client', () => ({ supabaseAdmin: () => ({ rpc }) }))
 
@@ -30,7 +34,16 @@ it('needs the secret', async () => {
 it('runs every job', async () => {
   const res = await call('right')
   expect(res.status).toBe(200)
-  expect(await res.json()).toEqual({ sent: 1, failed: 0, reports: 1, reminders: 2, leads: 3, broadcasts: 4 })
+  expect(await res.json()).toEqual({
+    sent: 1,
+    failed: 0,
+    reports: 1,
+    reminders: 2,
+    leads: 3,
+    broadcasts: 4,
+    payments: 5,
+    paymentReminders: 6,
+  })
 })
 
 it('still sends reports and reminders when messages fail', async () => {

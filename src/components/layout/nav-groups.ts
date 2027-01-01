@@ -7,6 +7,7 @@ import {
   LayoutDashboard,
   MessageSquare,
   Radio,
+  ReceiptText,
   Store,
   Users,
   Workflow,
@@ -56,6 +57,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/contacts", labelKey: "contacts", icon: Users },
       { href: "/pipelines", labelKey: "pipelines", icon: GitBranch },
       { href: "/follow-ups", labelKey: "followUps", icon: CalendarClock },
+      { href: "/billing", labelKey: "billing", icon: ReceiptText },
     ],
   },
   {
